@@ -1,0 +1,97 @@
+[
+  {
+    "path": "assets/runtime/board.jpg",
+    "bytes": 330382,
+    "sha256": "f26d22b4957f9036f6ec28f29cafd817f267627b3d84fc07e29efd90d36d3388"
+  },
+  {
+    "path": "assets/runtime/escape-banner.jpg",
+    "bytes": 742273,
+    "sha256": "59533fc3a3aaf45064104601de935a50a448313c2900c33488849c2b19d16857"
+  },
+  {
+    "path": "assets/runtime/escape-horror-bg.jpg",
+    "bytes": 695634,
+    "sha256": "0f29dceed8ba8010130e6746cf465a414261eed3c644b22778a744e63309ad2e"
+  },
+  {
+    "path": "assets/runtime/cards/urban.jpg",
+    "bytes": 464495,
+    "sha256": "0651f1ea05e13fc4d91aa773f85f3608603e1fd164779cd07ebd86908d642174"
+  },
+  {
+    "path": "assets/runtime/cards/pool.jpg",
+    "bytes": 539000,
+    "sha256": "777b17b489f92595ff6fde129ec8073b97f0efb9219c209012bcb8dbad1a2897"
+  },
+  {
+    "path": "assets/runtime/cards/retro.jpg",
+    "bytes": 541990,
+    "sha256": "46df45c8aca09d942144ba2e1a4b7eeecdb9d7110ae1a035d759fe9dd9e35bbd"
+  },
+  {
+    "path": "assets/runtime/cards/y2k.jpg",
+    "bytes": 499021,
+    "sha256": "9c5d629d4d71dcbdf717d90edb5a5bb31f4a049bf47bd0e91af1faf7ad5d5cc4"
+  },
+  {
+    "path": "assets/runtime/cards/cyber.jpg",
+    "bytes": 517105,
+    "sha256": "194b234f50e69d8c35cfdce71968c1224bed15b342526a4a2795c70ae3ef7ca1"
+  },
+  {
+    "path": "assets/runtime/roles/adventurer.jpg",
+    "bytes": 107016,
+    "sha256": "f5d99561528f929b3c58c69f2e9878c2d340b4537669c2592d05025e11a52993"
+  },
+  {
+    "path": "assets/runtime/roles/prospector.jpg",
+    "bytes": 296606,
+    "sha256": "37116b9395f8efd3f7f8d75ff52d928ffb05922199a4ecdef268ec71561608d5"
+  },
+  {
+    "path": "assets/runtime/roles/locksmith.jpg",
+    "bytes": 352486,
+    "sha256": "2b4f89ded9e0f8df0503adfbcb9a2e4ab47ac96961eed217b4764d857fd769f4"
+  },
+  {
+    "path": "assets/runtime/roles/clown.jpg",
+    "bytes": 213349,
+    "sha256": "e409140ec93370e64d54259243027ffc4efad061497e5400f0ab3f40947511f9"
+  },
+  {
+    "path": "assets/runtime/roles/back.jpg",
+    "bytes": 334997,
+    "sha256": "2ef41a7285232e73c874f63e2553b41af047e88c42061bc138da36c202f1bac0"
+  },
+  {
+    "path": "assets/runtime/models/urban.glb",
+    "bytes": 4915284,
+    "sha256": "fe975208fbbaddc8f7c3614f3fe43c2b03c4f9ff68b4f6a62a6606bfac239cdf"
+  },
+  {
+    "path": "assets/runtime/models/pool.glb",
+    "bytes": 4098584,
+    "sha256": "8273ea03d4ddc7a00748b55b1b42b5e43f840ff698911578de2c8f8642c0f3e5"
+  },
+  {
+    "path": "assets/runtime/models/retro.glb",
+    "bytes": 4456584,
+    "sha256": "2c1205e4470384a4f2cad0f42bb602ca7139981b9f8375268421442240e94ffa"
+  },
+  {
+    "path": "assets/runtime/models/y2k.glb",
+    "bytes": 5492232,
+    "sha256": "fc873b55908404dd0910dbf41d7ed13395d0c4b35c4d83660f4dabc9dca22099"
+  },
+  {
+    "path": "assets/runtime/models/cyber.glb",
+    "bytes": 4800732,
+    "sha256": "a20d2a7b2839cd36d1d964805e213bec5517ed2a7cb9ab0785409dadcfd6727b"
+  },
+  {
+    "path": "assets/runtime/models/model-viewer.min.js",
+    "bytes": 979139,
+    "sha256": "8367184a607fbe07a78b650c0d359e5ebbd96f7e2b22f95f761f559b63430386"
+  }
+]

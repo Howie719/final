@@ -1,0 +1,1789 @@
+<!doctype html>
+<html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ESCAPE — 閾限之間 · 5×5 棋盤</title>
+<style>
+:root{--ink:#101211;--deep:#080a09;--paper:#ebe7da;--red:#ff392e;--dim:#aaa99e;--line:#3a3d36;--mono:ui-monospace,Menlo,monospace}
+*{box-sizing:border-box}body{margin:0;color:var(--paper);background:#111311;font:15px/1.6 system-ui,sans-serif}button{font:inherit;color:inherit;cursor:pointer}button:focus-visible{outline:2px solid #fff;outline-offset:3px}.wrap{max-width:1240px;margin:auto;padding:24px clamp(14px,4vw,54px) 40px}.mast{position:relative;isolation:isolate;overflow:hidden;border-top:5px solid var(--red);border-bottom:1px solid var(--line);padding:22px 0 24px;margin-bottom:22px}.mast:before{content:"";position:absolute;z-index:-1;inset:0 0 0 38%;opacity:.63;background:linear-gradient(90deg,#111311,transparent 35%),linear-gradient(90deg,transparent 43%,#c1261d 43% 57%,transparent 57%),linear-gradient(0deg,#202420 25%,#da2d23 25% 52%,#262b28 52%);clip-path:polygon(0 0,100% 0,100% 100%,15% 100%)}.mast:after,.cell:after{content:"";position:absolute;inset:0;pointer-events:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Cpath fill='%23fff' filter='url(%23n)' opacity='.45' d='M0 0h160v160H0z'/%3E%3Cpath stroke='%239a9f96' opacity='.35' stroke-width='.6' d='m0 125 143-33M30 45l120-13M5 150l88-12M87 3l-10 153M11 73l60-14'/%3E%3C/svg%3E");mix-blend-mode:screen;opacity:.27}.kicker,.mono,.axes{font-family:var(--mono);letter-spacing:.12em}.kicker{font-size:11px;color:#ff786e}.mast h1{font-family:Impact,Haettenschweiler,'Arial Narrow',sans-serif;font-size:clamp(61px,12vw,128px);letter-spacing:-.045em;line-height:.82;margin:15px 0 14px;text-shadow:3px 3px #090b09}.mast p{margin:0;font-weight:650}.tools{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:13px}.tools button{background:#1b1e1a;border:1px solid var(--line);padding:7px 12px;font-size:13px}.tools button[aria-pressed=true]{background:var(--red);border-color:var(--red);color:#100b09;font-weight:800}.tools button:hover{border-color:var(--red)}.layout{display:grid;grid-template-columns:minmax(0,700px) minmax(230px,1fr);gap:25px;align-items:start}.plate{min-width:0}.axes{display:grid;grid-template-columns:23px repeat(5,1fr);text-align:center;color:var(--dim);font-size:11px}.boardwrap{display:grid;grid-template-columns:23px 1fr}.rowaxis{display:grid;grid-template-rows:repeat(5,1fr);align-items:center;color:var(--dim);font:11px var(--mono);text-align:center}.board{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));grid-template-rows:repeat(5,minmax(0,1fr));aspect-ratio:1;gap:3px;background:#272a24;border:1px solid #4b4d43;padding:3px}.cell{position:relative;isolation:isolate;overflow:hidden;display:flex;flex-direction:column;justify-content:space-between;text-align:left;padding:clamp(4px,1vw,12px);border:1px solid #51564b;background:#20231f;color:var(--paper);min-width:0}.cell:before{content:"";z-index:-1;position:absolute;inset:0;background:var(--pattern,linear-gradient(135deg,#242925,#111510));opacity:.72}.cell:focus-visible{outline-offset:-3px;z-index:2}.coord{font:clamp(8px,1.3vw,11px) var(--mono);letter-spacing:.04em;color:#ddd9c7}.cell strong{display:block;font-size:clamp(10px,1.75vw,20px);line-height:1.1;overflow-wrap:anywhere}.cell small{display:block;font:clamp(7px,.95vw,10px) var(--mono);margin-top:4px;color:#e3d7c8}.glyph{align-self:flex-end;font:clamp(15px,3.1vw,36px)/1 var(--mono);opacity:.83}.pool{--pattern:linear-gradient(155deg,#10252380,#0c1614),repeating-linear-gradient(0deg,transparent 0 12px,#b9d6ca55 12px 13px),repeating-linear-gradient(90deg,#36534c 0 12px,#bed9cc 12px 13px)}.y2k{--pattern:linear-gradient(155deg,#28231910,#120c0c),repeating-linear-gradient(135deg,#55433c 0 16px,#77644a 17px 18px,#2f2c27 19px 30px)}.urban{--pattern:linear-gradient(90deg,#2c2c26 22%,#514d3b 22% 25%,#171913 25% 65%,#3d3e32 65% 69%,#282a22 69%)}.cyber{--pattern:linear-gradient(105deg,transparent 30%,#b52520 32% 34%,transparent 36%),repeating-linear-gradient(90deg,#271d1e 0 11px,#632523 12px 15px,#201e1a 16px 23px)}.retro{--pattern:radial-gradient(ellipse at 100% 80%,#1a1c18 30%,#6a6254 31% 38%,#38342d 39% 54%,#706456 55% 61%,#25241f 62%)}.hidden{--pattern:repeating-linear-gradient(135deg,#292d28 0 8px,#20231f 8px 16px)}.start{background:#d9d7c8;color:#141613;border-color:#e7e4d7;--pattern:repeating-linear-gradient(130deg,transparent 0 14px,#413d302a 15px 17px)}.exit{background:#f3382b;color:#130b08;border-color:#ff746a;--pattern:repeating-linear-gradient(132deg,transparent 0 12px,#741a1a55 14px 17px)}.start .coord,.exit .coord,.start small,.exit small{color:inherit}.caption{color:var(--dim);font-size:12px;margin:9px 0 0 23px}.side{border-top:3px solid var(--red);background:#1b1e19;padding:16px 18px}.side h2{font-size:24px;margin:3px 0 7px}.side p{margin:5px 0 11px}.side .mono{font-size:11px;color:#ff786e}.effect{border-top:1px solid var(--line);padding:8px 0;font-size:13px}.effect b{color:#ff8a7e;margin-right:7px}.legend{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 12px;border-top:1px solid var(--line);padding-top:12px;margin-top:12px;font-size:12px}.legend[hidden]{display:none}.legend span{display:flex;justify-content:space-between;gap:5px}.legend i{font-style:normal;color:#ff8a7e}.rules{margin-top:13px;border-top:1px solid var(--line);padding-top:10px;font-size:13px;color:#d0cec1}.rules summary{cursor:pointer;color:var(--paper);font-weight:700}.printnote{display:none}@media(max-width:780px){.layout{grid-template-columns:1fr;gap:18px}.side{margin-left:23px}.wrap{padding-top:12px}.cell strong{font-size:clamp(9px,2.65vw,19px)}.mast{padding:17px 0}.mast h1{margin:12px 0}.cell small{font-size:8px}}@media(max-width:400px){.cell small{display:none}.board{gap:2px;padding:2px}.cell .glyph{font-size:15px}}@page{size:A4 portrait;margin:10mm}@media print{html,body{background:#fff!important;color:#171717}.wrap{width:190mm;padding:0}.mast{padding:8px 0;margin-bottom:5mm;background:#121411;color:#eee;print-color-adjust:exact;-webkit-print-color-adjust:exact}.mast h1{font-size:43px;margin:8px 0}.tools,.side,.caption{display:none}.layout{display:block}.board{width:174mm;print-color-adjust:exact;-webkit-print-color-adjust:exact}.boardwrap{grid-template-columns:8mm 174mm}.axes{width:182mm;grid-template-columns:8mm repeat(5,1fr)}.cell{padding:9px;print-color-adjust:exact;-webkit-print-color-adjust:exact}.cell strong{font-size:17px}.cell[aria-pressed=true]{box-shadow:none}.printnote{display:block;margin:3mm 0 0 8mm;font-size:10pt}}
+
+.model-open,.model-close{background:#241b19;border:1px solid #a74b43;padding:7px 12px;color:#f5e9db}
+.model-open{width:100%;margin-top:5px;text-align:left;font-weight:700}.model-open[hidden]{display:none}
+.model-open:hover,.model-close:hover{background:#742822}
+.model-dialog{width:min(920px,calc(100% - 24px));max-height:calc(100% - 24px);padding:0;border:1px solid #7b3b34;border-top:4px solid var(--red);color:var(--paper);background:#171816;overscroll-behavior:contain}
+.model-dialog::backdrop{background:#080908db}.model-head,.model-foot{padding:10px 16px;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.model-head h2{margin:0;font-size:clamp(19px,4vw,29px)}.model-head .mono{color:#ff8a7e;font-size:11px}
+.model-stage{background:#101211;position:relative;isolation:isolate}.model-stage model-viewer{display:block;width:100%;height:clamp(225px,57dvh,587px);border:0}
+.model-foot{color:#cbc8bc;font-size:13px}.model-foot a{color:#ffa199}.model-foot p{margin:0}
+@media print{.model-dialog{display:none!important}}
+
+/* Board art supplied by the project team. The hit grid follows the painted tile edges. */
+body{background:#101211}
+.mast{
+ display:flex;flex-direction:column;justify-content:center;
+ min-height:86px;padding:9px 14px;margin-bottom:12px;
+ border-top:2px solid var(--red);background:#111412;
+}
+.mast:before{
+ inset:0;opacity:1;clip-path:none;
+ background-image:linear-gradient(90deg,#111412 0%,#111412d9 23%,#11141230 54%,transparent 70%),var(--escape-print);
+ background-repeat:no-repeat;
+ background-position:center,right center;
+ background-size:100% 100%,clamp(245px,62%,525px) auto;
+}
+.mast:after{display:none}
+.mast h1{
+ font-family:system-ui,sans-serif;font-size:clamp(21px,3.6vw,31px);
+ line-height:1.12;letter-spacing:.07em;margin:0;text-shadow:0 2px 5px #090b09;
+}
+.mast p{font-size:11px;margin-top:4px;color:#e6d9ce;letter-spacing:.1em}
+@media(max-width:520px){.mast{min-height:70px;padding-inline:10px}}
+@media print{.mast{min-height:60px;margin-bottom:4mm}}
+.layout{grid-template-columns:minmax(0,760px) minmax(230px,1fr)}
+:root{--board-art:url("../assets/runtime/board.jpg");--escape-print:url("../assets/runtime/escape-banner.jpg")}
+.boardwrap{position:relative;display:block;width:100%;aspect-ratio:1;background:#181a17 var(--board-art) center/100% 100% no-repeat}
+.board{position:absolute;inset:9.97% 9.17% 9.57% 8.93%;grid-template-columns:repeat(5,minmax(0,1fr));grid-template-rows:repeat(5,minmax(0,1fr));gap:0.79%;width:auto;height:auto;aspect-ratio:auto;padding:0;border:0;background:transparent}
+.cell{display:flex;flex-direction:column;align-items:center;justify-content:center;padding:2px;text-align:center;color:#f2ede3;background:transparent;border:0;box-shadow:none}
+.cell:before,.cell:after,.cell .coord,.cell .glyph,.cell small{display:none}
+.cell strong{font-size:clamp(9px,1.65vw,17px);font-weight:650;line-height:1.16;text-shadow:0 1px 3px #000,0 2px 8px #000}
+.cell:not(.start,.exit,.hidden){background:#090a0a14}
+.cell.hidden strong{display:none}
+.cell[aria-pressed=true]:not(.occupied){background:#ab483420}
+.caption{margin-left:0}
+@media(max-width:780px){
+ .layout{grid-template-columns:1fr}
+ .side{margin-left:0}
+ .cell strong{font-size:clamp(8px,2.55vw,17px)}
+}
+@media print{
+ .boardwrap{width:174mm;display:block;print-color-adjust:exact;-webkit-print-color-adjust:exact}
+ .board{width:auto}
+ .cell strong{font-size:11pt}
+ .cell[aria-pressed=true],.cell.hidden[aria-pressed=true]{background:transparent;border-color:transparent;box-shadow:none}
+ .printnote{margin-left:0}
+}
+
+/* Lettering is sized to the tile and uses local fonts so the board also works offline. */
+.cell{container-type:inline-size}
+.cell strong{
+ display:grid;justify-items:center;gap:.13em;
+ font-family:Impact,Haettenschweiler,'Arial Narrow','Liberation Sans Narrow',sans-serif;
+ font-size:clamp(8px,1.65vw,20px);font-size:clamp(7px,14cqi,21px);
+ font-weight:900;line-height:1;letter-spacing:.075em;
+ color:#e6e1d4;
+ text-shadow:0 2px #10110f,0 0 7px #000;
+}
+.cell .tile-line{white-space:nowrap;padding-inline-start:.075em}
+.cell .tile-line + .tile-line{font-size:.87em;color:#c4beae;letter-spacing:.115em;padding-inline-start:.115em}
+.cell.hidden strong{display:none}
+
+.demo-panel{display:grid;grid-template-columns:minmax(80px,104px) minmax(0,1fr);gap:10px;align-items:center;padding:9px 12px;margin-bottom:15px;border-bottom:1px solid var(--line);background:#131513}
+.dice-stage{height:92px;display:grid;place-items:center;position:relative}
+.dice-stage:before{content:"";position:absolute;width:60px;height:12px;bottom:17px;border-radius:50%;background:#000;box-shadow:0 0 12px 6px #000;opacity:.8;pointer-events:none}
+.dice-cube{display:block;width:min(100%,136px);height:auto;position:relative;pointer-events:none}
+.demo-title{color:#e58b78;font:10px var(--mono);letter-spacing:.18em}
+.demo-actions{display:flex;flex-wrap:wrap;gap:5px;margin:5px 0}
+.demo-actions button{border:1px solid #5a4239;background:#24201c;padding:5px 9px;font-size:13px}
+.demo-actions button:first-child{background:#852c24;border-color:#ad4c3e;color:#fff2de;font-weight:700}
+.demo-actions button:not(:disabled):hover{border-color:#ffac8b}
+.demo-actions button:disabled{opacity:.62;cursor:default}
+.dice-result,.pawn-status{margin:0;color:#e0d7c6;font-size:12px}
+.dice-result{font-weight:700;color:#ffad95}
+
+.move-panel{margin-top:12px;padding:12px 14px;background:#181a17;border-top:2px solid #a7473b;color:var(--paper);font-size:13px}
+.move-controls,.effect-controls{display:flex;gap:6px 8px;align-items:center;flex-wrap:wrap;margin:6px 0}
+.move-panel button,.move-panel select{background:#26211d;color:#f1e8d9;border:1px solid #62483f;padding:5px 8px;font:inherit}
+.move-panel button:disabled,.move-panel select:disabled{opacity:.45;cursor:default}
+.move-panel button:not(:disabled):hover{border-color:#ff8c74}
+.move-panel p{margin:4px 0}.move-panel input{accent-color:#d8624d;vertical-align:middle}
+.move-panel details{margin-top:8px;border-top:1px solid #454037;padding-top:6px}
+.move-panel summary{cursor:pointer;width:fit-content;color:#f1ceb8}
+.move-panel [hidden]{display:none!important}
+.move-caption{color:#d2c8bb}
+.cell:disabled{cursor:default}
+.tile-lock{position:absolute;inset:3px auto auto 4px;color:#f6c29b;font:8px var(--mono)}
+@media print{.move-panel{display:none}.cell.can-move{box-shadow:none;background:transparent}.cell.can-move:after,.tile-lock{display:none}.cell.locked{outline:none}}
+
+.room-gallery{margin:0 0 20px}
+.room-gallery h2{font-size:15px;margin:0 0 8px;letter-spacing:.12em}
+.room-card-row{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:7px}
+.room-gallery-card{position:relative;min-width:0;overflow:hidden;display:grid;grid-template-rows:auto 1fr;padding:0;background:#1c1b18;border:1px solid #49443b;text-align:left}
+.room-gallery-card:hover,.room-gallery-card[data-drawn=true]{border-color:#ec8068}
+.room-gallery-card img{display:block;width:100%;aspect-ratio:2.1;object-fit:cover;object-position:50% 35%}
+.room-gallery-card span{display:block;padding:6px 7px;color:#f5e7d3;font:700 clamp(8px,1.35vw,13px)/1.2 var(--mono);overflow-wrap:anywhere}
+.draw-dialog{width:min(480px,calc(100% - 28px));max-height:calc(100% - 20px);overflow:auto;padding:14px;background:#171512;color:#f7e8d8;border:1px solid #865449;border-top:3px solid #dc604b}
+.draw-dialog::backdrop{background:#090806c9}
+.draw-header{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px}
+.draw-header p,.draw-header h2{margin:0}
+.draw-header p{font:11px var(--mono);color:#ed917d}
+.draw-header h2{font-size:clamp(17px,4vw,27px)}
+.draw-dialog form{margin:0}
+.draw-hit{display:grid;justify-items:center;gap:0;width:min(100%,calc(100dvh - 146px),395px);min-width:min(220px,100%);margin:auto;padding:0;background:#1b1410;border:1px solid #99695a}
+.draw-hit:hover{border-color:#ffa18c}
+.draw-hit img{display:block;width:100%;height:auto;aspect-ratio:1}
+.draw-hit span{width:100%;padding:9px;background:#45241d;font-weight:700}
+.draw-dialog[open] .draw-hit{animation:room-card-flip .67s cubic-bezier(.18,.8,.29,1) both}
+@keyframes room-card-flip{
+ 0%{opacity:0;transform:perspective(850px) translateY(36px) rotateY(-96deg) scale(.82)}
+ 45%{opacity:1}
+ 75%{transform:perspective(850px) translateY(-5px) rotateY(5deg) scale(1.02)}
+ 100%{opacity:1;transform:perspective(850px) rotateY(0)}
+}
+@media(max-width:520px){.room-card-row{gap:4px}.room-gallery-card img{aspect-ratio:1.25}.room-gallery-card span{padding:5px 3px}}
+@media(prefers-reduced-motion:reduce){.draw-dialog[open] .draw-hit{animation:none}}
+@media print{.room-gallery,.draw-dialog{display:none!important}}
+
+.model-stage model-viewer{background:radial-gradient(ellipse at 50% 44%,#39312a 0%,#191714 67%,#101211 100%);--progress-bar-color:#f58d75}
+.model-stage .tripo-message{margin:0;padding:22px;color:#f2e0cf}
+
+/* identity draw, character spotlights, and the playable turn flow */
+.identity-intro{position:fixed;inset:0;z-index:40;overflow:auto;display:grid;place-items:center;padding:26px 18px;background:radial-gradient(ellipse at 50% 42%,#30251e 0,#171713 48%,#090b0a 100%);color:#f1e8d7}
+.identity-intro[hidden]{display:none}
+.intro-inner{position:relative;width:min(1080px,100%);text-align:center}.intro-inner h1{margin:8px 0 0;font:clamp(34px,6vw,70px)/1 Impact,Haettenschweiler,sans-serif;letter-spacing:.08em;color:#f2e8d6;text-shadow:4px 4px #791f1a}.intro-sub{margin:10px auto 0;max-width:620px;color:#c9c0b1;font-size:14px}.deal-table{position:relative;min-height:clamp(250px,40vw,400px);display:flex;align-items:center;justify-content:center;margin:12px auto 0}.card-deck{position:relative;width:min(920px,100%);height:clamp(235px,34vw,345px);perspective:1200px}.identity-card{position:absolute;top:0;left:50%;width:clamp(72px,18vw,190px);height:100%;padding:0;border:1px solid #d29a72;background:#090908;box-shadow:0 14px 36px #000a;transform-style:preserve-3d;transition:transform .72s cubic-bezier(.2,.75,.2,1),left .65s cubic-bezier(.2,.75,.2,1),filter .25s;cursor:pointer;overflow:visible}.identity-card:focus-visible{outline:2px solid #fff}.identity-card .card-face{position:absolute;inset:0;backface-visibility:hidden;overflow:hidden;transition:transform .68s cubic-bezier(.2,.75,.2,1)}.identity-card .card-face img{width:100%;height:100%;display:block;object-fit:cover}.identity-card .card-face.back{transform:rotateY(0deg)}.identity-card .card-face.front{transform:rotateY(180deg)}.identity-card .role-caption{position:absolute;left:0;right:0;bottom:-42px;text-align:center;color:#f0e5d2;font:700 clamp(9px,1.3vw,13px)/1.2 var(--mono);letter-spacing:.09em;opacity:0;transition:opacity .4s}.identity-card[data-flipped=true] .role-caption{opacity:1}.card-deck:not([data-dealt=true]) .identity-card{left:50%;transform:translateX(-50%) rotate(calc((var(--stack) - 1.5)*3deg)) translateY(calc(var(--stack)*-2px));z-index:calc(10 - var(--stack));width:clamp(94px,15vw,168px)}.card-deck:not([data-dealt=true]) .identity-card .front{visibility:hidden}.card-deck[data-dealt=true] .identity-card{left:calc((var(--slot) + .5)*25%);transform:translateX(-50%) rotate(calc((var(--slot) - 1.5)*-2deg));animation:deal-in .68s both;animation-delay:calc(var(--slot)*.12s)}.card-deck[data-dealt=true] .identity-card .back{transform:rotateY(180deg)}.card-deck[data-dealt=true] .identity-card .front{transform:rotateY(0)}.identity-card.flash{filter:brightness(1.8) drop-shadow(0 0 20px #ffe5bc);animation:card-flash .48s ease-in-out}.identity-card:hover{filter:brightness(1.12)}
+@keyframes deal-in{0%{margin-left:0;top:35px;filter:blur(2px)}70%{margin-left:calc((var(--slot) - 1.5)*-4px);top:-9px}100%{margin-left:0;top:0;filter:none}}@keyframes card-flash{50%{filter:brightness(2.1) drop-shadow(0 0 24px #ffe7bd)}}
+.deal-hand{position:absolute;z-index:4;width:clamp(110px,19vw,205px);right:clamp(0px,8vw,90px);bottom:-5px;opacity:0;transform:translate(36px,20px) rotate(-12deg);filter:drop-shadow(0 10px 8px #0009);pointer-events:none}.card-deck[data-dealt=true]+.deal-hand{animation:hand-deal .82s .08s ease-out both}@keyframes hand-deal{0%{opacity:0;transform:translate(48px,30px) rotate(-18deg)}25%{opacity:.98}72%{transform:translate(-45px,-5px) rotate(7deg)}100%{opacity:0;transform:translate(-80px,-16px) rotate(12deg)}}
+.deal-status{min-height:26px;color:#e3d2bc;font:12px var(--mono);letter-spacing:.08em}.deal-actions{display:flex;justify-content:center;gap:10px;flex-wrap:wrap}.deal-actions button,.winner-dialog button{border:1px solid #b9473b;background:#8f3028;color:#f8eddf;padding:10px 20px;font-weight:800;letter-spacing:.05em}.deal-actions button:hover,.winner-dialog button:hover{background:#b83b2f}
+@media(max-width:580px){.identity-intro{padding:18px 9px}.deal-table{min-height:245px}.card-deck{height:230px}.identity-card{width:clamp(61px,21vw,112px)}.deal-hand{right:0;bottom:-11px;width:106px}.role-caption{bottom:-36px!important}.intro-sub{font-size:12px}}
+.character-dialog,.winner-dialog{width:min(720px,calc(100% - 24px));max-height:calc(100% - 24px);padding:0;border:0;background:#171612;color:#f4eadb;text-align:center;overflow:auto}
+.character-dialog::backdrop,.winner-dialog::backdrop{background:#050605e8}
+.character-head{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 16px;text-align:left}
+.character-head p,.character-head h2{margin:0}
+.character-head p{color:#e68e74;font:10px var(--mono);letter-spacing:.15em}
+.character-head h2{font-size:25px}
+.winner-dialog{padding:24px 24px 20px}
+.winner-art{display:block;width:min(230px,58vw);height:clamp(190px,35vh,320px);object-fit:cover;object-position:center 24%;margin:8px auto 10px;box-shadow:0 12px 38px #000b}
+.winner-identity{margin:0;color:#eac6a5;font:12px var(--mono);letter-spacing:.16em}
+.winner-dialog h2{font:clamp(37px,9vw,70px)/1 Impact,sans-serif;letter-spacing:.1em;margin:8px 0}
+.winner-dialog #winnerSub{color:#dfd0bc;margin:4px}
+.final-ranking{list-style:none;padding:0;margin:16px auto;max-width:420px;text-align:left}
+.final-ranking li{display:grid;grid-template-columns:40px 1fr auto;gap:10px;padding:8px 10px;color:#e5ddce;font-variant-numeric:tabular-nums}
+.final-ranking li:first-child{color:#ffc4aa}
+.final-ranking small{color:#b9ae9e}
+.turn-panel{margin-bottom:14px;padding:12px 14px;background:#131513;border:1px solid #393831;border-top:2px solid #b34b3d}.round-label{margin:4px 0 7px;color:#e7d2bd;font:12px var(--mono)}.turn-order{display:flex;gap:5px;flex-wrap:wrap}.turn-chip{flex:1;min-width:90px;padding:6px;border:1px solid #47443b;background:#1c1d19;color:#bbb3a4;font-size:12px;text-align:center}.turn-chip[data-active=true]{border-color:var(--role);color:#fff;background:color-mix(in srgb,var(--role) 28%,#181714);box-shadow:0 0 14px color-mix(in srgb,var(--role) 42%,transparent)}.turn-chip i{display:block;font:9px var(--mono);font-style:normal;opacity:.78}.side-turn{margin:7px 0 0;font-size:12px;color:#e6bca8}.move-controls button,.move-controls select{font-size:12px}.ability-status{color:#e3c3a9;font-size:12px}.player-summary{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px;margin-top:8px}.player-chip{border-left:3px solid var(--role);padding:5px 7px;background:#121411;font-size:11px}.player-chip[data-active=true]{background:#29231d;box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--role) 48%,transparent)}.player-chip strong{display:block;color:#f1d9c0}.event-log{max-height:190px;overflow:auto;color:#c9bead;font-size:12px}.event-log p{border-top:1px solid #33332d;margin:0;padding:5px 0}.rules-copy p{margin:7px 0}.rules-copy b{color:#ff9c88}
+.room-roll-console{padding:12px 16px 14px;border-top:1px solid #564039;background:#171613}.room-roll-row{display:grid;grid-template-columns:110px 1fr;gap:12px;align-items:center}.room-roll-row .dice-stage{height:95px}.room-roll-copy p{margin:4px 0}.room-roll-console .demo-actions{margin:5px 0}.room-roll-console .demo-actions button{border:1px solid #704d3d;background:#29231d;padding:6px 12px}.room-roll-console .demo-actions button:first-child{background:#8e3026;border-color:#b14f3d}.room-roll-console button:disabled{opacity:.48;cursor:default}.room-rule-reveal{border-top:1px solid #4a3b31;margin-top:10px;padding:10px 4px 0;color:#e8ddcd}.room-rule-reveal h3{margin:0 0 5px;color:#ffae97;font:12px var(--mono);letter-spacing:.14em}.room-rule-reveal p{margin:4px 0;font-size:13px}.room-rule-reveal .dice-band{color:#f4c1a5;font:11px var(--mono)}.gambler-controls,.adventurer-controls{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:8px;padding:8px;background:#201d18;border:1px solid #40352a;font-size:12px}.gambler-controls button,.adventurer-controls button{background:#432721;border:1px solid #884337;padding:4px 9px}.gambler-controls small,.adventurer-controls small{color:#d0baa0}.gambler-controls select,.effect-controls select{background:#22211c;color:#eee1d1;border:1px solid #625246;padding:3px}
+@media(max-width:580px){.room-roll-row{grid-template-columns:86px 1fr;gap:6px}.turn-chip{min-width:calc(50% - 5px)}.player-summary{grid-template-columns:1fr}.room-gallery-card span{font-size:7px}}
+@media(prefers-reduced-motion:reduce){.identity-card,.deal-hand,.character-model img{animation:none!important;transition:none!important}}
+
+.deal-table{min-height:305px}.deal-status{margin-top:13px;min-height:38px;line-height:1.5}.identity-card .role-caption{bottom:-50px;display:grid;justify-items:center;gap:3px;width:100%;white-space:normal}.role-label{font-size:clamp(9px,1.15vw,12px);color:#fff0dc}.role-code{font:8px/1.1 var(--mono);color:#c9b59e;letter-spacing:.06em;overflow-wrap:anywhere}.card-deck[data-dealt=true] .identity-card .role-caption{opacity:1}
+@media(max-width:580px){.deal-table{min-height:292px}.card-deck{height:225px}.identity-card .role-caption{bottom:-48px!important}.role-label{font-size:9px}.role-code{font-size:7px}.deal-status{margin-top:10px;min-height:42px;font-size:11px}}
+.room-roll-console [hidden],[hidden]{display:none!important}.deal-table{min-height:325px}.deal-status{margin-top:20px}.identity-card .role-caption{width:calc(100% + 8px);left:-4px}.peek-dialog{width:min(480px,calc(100% - 26px));padding:0 14px 12px;background:#171612;color:#f4eadb;border:1px solid #6c4d3d}.peek-dialog::backdrop{background:#050605d9}.peek-cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:12px}.peek-card{padding:9px;border:1px solid #665041;background:#201d18}.peek-card b{display:block;color:#ff9a7f;font:10px var(--mono);letter-spacing:.13em}.peek-card span{display:block;margin-top:4px}.peek-note{font-size:11px;color:#c8baa7}@media(max-width:580px){.deal-table{min-height:315px}.deal-status{margin-top:17px}}
+
+/* The original poster supplies the black, vermilion, and paper palette. */
+:root{
+ --red:#b74b3f;
+ --paper:#e6e0d5;
+ --line:#363632;
+ --table-ink:#090b0b;
+ --table-surface:#201815;
+ --table-control:#372623;
+ --table-control-hover:#4d3430;
+ --table-copy:#f4e7d8;
+ --table-muted:#d4c5b9;
+ --table-accent:#ffd3c1;
+ --table-focus:#ffe1d1;
+ --horror-image:url("../assets/runtime/escape-horror-bg.jpg");
+}
+body{background:var(--table-ink);color:var(--paper)}
+::selection{background:#893d32;color:var(--table-copy)}
+.language-switch{display:flex;justify-content:center;gap:6px;margin:0 auto 24px;position:relative;z-index:2}
+.language-switch button{padding:7px 15px;border:0;background:transparent;color:var(--table-muted);font-size:12px}
+.language-switch button[aria-pressed=true]{color:var(--table-copy);font-weight:700}
+.identity-intro{align-items:safe center}.intro-inner{padding:12px 0 18px}
+.identity-intro .deal-table{min-height:0;display:block;padding:16px 0 90px;margin:20px auto 0}
+.identity-intro .card-deck{margin:0 auto;height:clamp(220px,30vw,320px)}
+.identity-intro .identity-card .role-caption{bottom:-56px!important;min-height:42px;width:100%;left:0;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:5px;line-height:1.35}
+.identity-intro .deal-status{position:relative;margin:0 auto 17px;padding:5px 12px;min-height:0;max-width:900px;line-height:1.9;letter-spacing:.035em;word-break:keep-all;overflow-wrap:break-word}
+.identity-intro .deal-status:empty{margin:0;padding:0}
+.identity-intro .deal-table:has(.card-deck[data-dealt=false]){padding-bottom:35px}
+html[lang=en] .intro-inner h1{font-size:clamp(30px,5vw,58px);letter-spacing:.015em}html[lang=en] .identity-card .role-code{display:none}html[lang=en] .identity-card .role-label{font-size:clamp(9px,1.15vw,13px);overflow-wrap:anywhere}
+@media(max-width:580px){.identity-intro .deal-table{padding:16px 0 84px;margin-top:20px}.identity-intro .card-deck{height:210px}.identity-intro .deal-status{font-size:11px;line-height:1.8}.language-switch{margin-bottom:18px}.identity-intro .identity-card .role-caption{bottom:-57px!important}.identity-intro .intro-sub{padding-inline:10px}}
+#gameMain.wrap{
+ --table-gutter:clamp(12px,1.7vw,24px);
+ --table-edge:clamp(16px,2.4vw,36px);
+ --table-rail:clamp(288px,27vw,372px);
+ --table-columns:var(--table-rail) minmax(0,1fr);
+ --table-map-limit:clamp(440px,calc(100dvh - 191px),776px);
+ max-width:calc(var(--table-map-limit) + var(--table-rail) + var(--table-gutter) + 2 * var(--table-edge));
+ margin-inline:auto;padding:20px var(--table-edge) 28px;font-family:var(--type-panel);color:var(--table-copy);
+}
+.game-shell{position:relative;isolation:isolate}
+.game-top{
+ display:grid;grid-template-columns:var(--table-columns);gap:var(--table-gutter);
+ align-items:center;min-height:44px;margin-bottom:8px;
+}
+.game-brand{margin:0;padding-inline-start:10px;font-size:clamp(29px,3.45vw,49px);line-height:1.1;letter-spacing:.055em}
+.game-meta{display:flex;justify-content:space-between;align-items:center;gap:12px;padding-inline:8.93% 9.17%}
+#mapRound{color:var(--table-muted);font-size:13px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.quiet-button{background:transparent;border:0;color:var(--table-muted);font-size:13px;padding:8px 12px;white-space:nowrap}
+.game-top .quiet-button,.language-switch button{min-height:44px}
+.quiet-button:hover{color:var(--table-accent)}
+.quiet-button:focus-visible,.language-switch button:focus-visible{outline:2px solid var(--table-focus);outline-offset:2px}
+.game-layout{
+ position:relative;container-type:inline-size;
+ display:grid;grid-template-columns:var(--table-columns);
+ grid-template-areas:"turn map" "controls map" "history map" ". order";
+ grid-template-rows:auto auto 1fr auto;gap:16px var(--table-gutter);
+ align-items:start;
+}
+.game-layout>*{min-width:0}
+.map-panel{grid-area:map}
+.turn-context{
+ grid-area:turn;position:relative;z-index:2;min-height:clamp(203px,31dvh,304px);
+ display:flex;align-items:end;padding:24px 10px 10px;
+}
+.player-controls{grid-area:controls;--control-min:44px;padding:0 10px 8px}
+.order-block{grid-area:order;margin:-8px 9.17% 0 8.93%}
+.history-block{grid-area:history;padding-inline:10px}
+
+.table-scene{
+ --scene-art:var(--escape-print);
+ --scene-size:217% auto;
+ --scene-position:86% bottom;
+ --scene-shade:linear-gradient(180deg,#1c1614aa,#1b15132c 27%,#1a1413b5 59%,#1a1412ef 93%);
+ --scene-side:linear-gradient(90deg,#1a151391,#1b15133f 64%,transparent);
+ position:relative;grid-area:turn;align-self:stretch;margin-inline:-12px -6px;
+ background-image:var(--scene-shade),var(--scene-side),var(--scene-art);
+ background-size:100% 100%,100% 100%,var(--scene-size);
+ background-position:center,center,var(--scene-position);
+ background-repeat:no-repeat;
+ mask-image:linear-gradient(180deg,transparent,#000 10%,#000 82%,transparent),
+            linear-gradient(90deg,transparent,#000 7%,#000 88%,transparent);
+ mask-composite:intersect;
+ pointer-events:none;
+}
+.table-scene[data-location=hidden]{--scene-size:234% auto;--scene-position:left bottom}
+.table-scene[data-location=exit]{--scene-size:240% auto;--scene-position:93% bottom}
+.table-scene[data-revealed]{--scene-size:116% auto;--scene-position:center 14%}
+.table-scene:is([data-revealed],[data-location=exit]){
+ background-color:#c2b6ae;background-blend-mode:normal,normal,multiply;
+}
+
+@media screen{
+ /* Register the facade and its foreground crop to the same print. */
+ .table-scene[data-location=start]{
+  --entry-width:calc(var(--table-rail) + var(--table-gutter) + (100cqi - var(--table-rail) - var(--table-gutter)) * .06);
+  --entry-print-width:calc(var(--entry-width) * 2.16);
+  --entry-shift:.865;
+  --entry-anchor:calc(var(--entry-shift) * 100%);
+  --entry-print-top:calc(var(--entry-anchor) - var(--entry-print-width) * var(--entry-shift));
+  position:absolute;grid-area:1 / 1 / 2 / -1;inset:0 auto 0 0;z-index:1;
+  inline-size:var(--entry-width);margin:0;opacity:1;
+  mix-blend-mode:lighten;
+  /* Two passes of the print's luminance retain the scratches at the outer cut. */
+  mask-image:var(--scene-art),var(--scene-art);
+  mask-mode:luminance;mask-composite:add;
+  mask-size:175% auto;mask-position:73% 93%;mask-repeat:no-repeat;
+  clip-path:polygon(0 61%,15% 36%,30% 21%,46% 9%,60% 2%,77% 1%,
+   89% 9%,100% 14%,100% 73%,91% 78%,83% 86%,69% 91%,48% 98%,25% 99%,8% 94%,0 87%);
+ }
+ .table-scene[data-location=start],.table-scene[data-location=start]::after{
+  background:var(--scene-art) 34% var(--entry-anchor)/var(--entry-print-width) auto no-repeat #c7a6a1;
+  background-blend-mode:multiply;
+ }
+ .table-scene[data-location=start]::before{
+  content:"";position:absolute;inset-block:0;inset-inline-start:46%;
+  inline-size:43%;
+  background:var(--identity-back-art) center 14%/100% auto no-repeat;
+  /* The original black ink prints over the red already in the cover. */
+  filter:grayscale(1) brightness(3.1) contrast(1.2);
+  mix-blend-mode:multiply;
+  clip-path:inset(0 0 0 12%);
+ }
+ .table-scene[data-location=start]::after{
+  content:"";position:absolute;inset:0;
+  /* Trace the original roof and column at their scaled photo coordinates. */
+  clip-path:polygon(
+   0 100%,0 calc(var(--entry-print-top) + var(--entry-print-width) * .699),
+   25% calc(var(--entry-print-top) + var(--entry-print-width) * .611),
+   54% calc(var(--entry-print-top) + var(--entry-print-width) * .744),
+   66% calc(var(--entry-print-top) + var(--entry-print-width) * .768),
+   81% calc(var(--entry-print-top) + var(--entry-print-width) * .705),
+   81% 0,100% 0,100% 100%);
+ }
+ .map-panel .boardwrap{background-color:transparent}
+ /* The lower corner of the original poster carries its wall and ink scuffs into the table. */
+ .game-shell::before{
+  content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
+  background:var(--horror-image) left 80%/max(1120px,235vw,112vh) auto no-repeat;
+  opacity:.31;mix-blend-mode:screen;
+ }
+ @supports(mask-composite:intersect){
+  .map-panel .boardwrap{background-image:none}
+  .map-panel .boardwrap::before{
+   content:"";position:absolute;inset:0;pointer-events:none;
+   background:var(--board-art) center/100% 100% no-repeat;
+   mask-image:linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent),
+              linear-gradient(180deg,transparent,#000 5%,#000 95%,transparent);
+   mask-composite:intersect;
+  }
+ }
+}
+.identity-heading{
+ --portrait-width:clamp(68px,6.4vw,93px);
+ display:flex;gap:18px;align-items:center;
+}
+.identity-heading .portrait-restraint{
+ width:var(--portrait-width);height:calc(var(--portrait-width) * 1.76);box-shadow:0 9px 24px #090605aa;
+}
+.identity-heading .portrait-restraint img{object-position:center top}
+.identity-caption{min-width:0}
+.identity-heading h2{font-size:clamp(25px,3.1vw,43px);letter-spacing:.025em;line-height:1.12;margin:0 0 5px}
+.identity-heading p{margin:0;line-height:1.5}
+#activePosition{color:var(--table-copy);font-size:13px;font-variant-numeric:tabular-nums;text-wrap:balance}
+#currentInstruction{margin-top:12px;color:var(--table-accent);font-size:15px;font-weight:600;text-wrap:pretty}
+.skill-heading{
+ display:flex;justify-content:space-between;align-items:baseline;gap:12px;
+ margin:0 0 8px;
+}
+.skill-heading h2,.order-block h2,.history-block h2{margin:0;color:var(--table-copy);font-size:14px;font-weight:700}
+.skill-heading span{font-size:12px;color:var(--table-accent);text-align:right}
+#skillCopy p{font-size:14px;line-height:1.65;color:var(--table-muted);margin:4px 0}
+.identity-actions{display:grid;gap:8px;margin-top:14px}
+.identity-actions:empty{display:none}
+.identity-actions button,#takeExtraMove{
+ width:100%;background:var(--table-control);border:0;min-height:44px;
+ padding:10px 12px;text-align:left;font-size:13px;line-height:1.4;
+}
+.identity-actions button:disabled{opacity:.55;cursor:default}
+.player-controls .horror-control:not(#endTurn){--control-stock:var(--table-control)}
+.identity-actions button:not(:disabled):hover,#takeExtraMove:hover{background:var(--table-control-hover)}
+.gold-fields{display:grid;grid-template-columns:minmax(0,1fr) minmax(74px,.43fr);gap:8px}
+.gold-fields label{font-size:12px;color:var(--table-muted);display:grid;gap:4px}
+.gold-fields select{width:100%;min-width:0;min-height:44px;padding:6px;background:var(--table-surface);color:var(--table-copy);border:0;font:inherit}
+:is(.gold-fields,.focused-dice) select:focus-visible{outline:2px solid var(--table-focus);outline-offset:2px}
+#takeExtraMove{margin-top:12px;color:var(--table-accent)}
+#currentStates{display:flex;flex-wrap:wrap;gap:5px 12px;margin-top:12px}
+#currentStates:empty{display:none}
+#currentStates span{color:var(--table-accent);font-size:12px}
+#endMount{margin-top:16px}
+#endTurn{min-width:130px;padding:11px 18px;font-size:14px;text-align:center}
+
+.order-block h2,.history-block h2{margin-bottom:12px}
+#turnOrder.turn-order{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:0}
+.compact-turn{
+ display:grid;grid-template:"portrait counter" auto "portrait name" auto / 31px minmax(0,1fr);
+ align-items:center;gap:2px 8px;color:var(--table-muted);font-size:13px;line-height:1.2;
+}
+.order-portrait{grid-area:portrait;width:100%;height:42px;object-fit:cover;object-position:center top;opacity:.62;filter:saturate(.67)}
+.order-number{grid-area:counter;font-size:11px;font-variant-numeric:tabular-nums;align-self:end}
+.order-name{grid-area:name;align-self:start;overflow-wrap:anywhere}
+.compact-turn[data-active=true]{color:var(--table-copy)}
+.compact-turn[data-active=true] .order-portrait{opacity:1;filter:none}
+.compact-turn[data-active=true] .order-number{color:color-mix(in srgb,var(--role) 36%,var(--table-copy))}
+.compact-turn[data-active=true] .order-name{font-weight:750}
+#eventLog{
+ max-height:118px;overflow:auto;scrollbar-width:thin;scrollbar-color:#886057 transparent;
+ margin:0;padding:0;font-size:12px;line-height:1.6;color:var(--table-muted);overflow-wrap:anywhere;
+}
+#eventLog p{margin:0;padding:4px 0;border:0}
+#eventLog p:first-child{padding-top:0;color:var(--table-copy)}
+
+@media(prefers-reduced-motion:no-preference){
+ #gameMain:not([hidden]) .game-shell{animation:table-arrive .26s cubic-bezier(.22,.75,.25,1)}
+ @keyframes table-arrive{from{opacity:.75}}
+}
+
+.focused-dice{
+ --scene-floor:#221b18;
+ position:fixed;flex-direction:column;
+ height:min(884px,calc(100dvh - 28px));width:min(1170px,calc(100% - 32px));max-height:calc(100dvh - 20px);
+ overflow:auto;border:0;border-radius:0;background:var(--table-surface);box-shadow:0 20px 64px #090605bd;
+}
+.focused-dice[data-room=pool]{--scene-floor:#24271f}
+.focused-dice[data-room=urban]{--scene-floor:#2d241b}
+.focused-dice[data-room=retro]{--scene-floor:#24241f}
+.focused-dice[data-room=y2k]{--scene-floor:#2d221e}
+.focused-dice[data-room=cyber]{--scene-floor:#2a2227}
+.focused-dice[open]{display:flex}
+.focused-dice .model-head{flex:none;padding:13px 22px;border:0;gap:12px}
+.focused-dice .model-head h2{font-size:22px;letter-spacing:.04em;margin:0}
+.encounter-split{flex:1;min-height:0;display:flex;flex-direction:column;align-items:stretch}
+.room-showcase{
+ display:flex;flex-direction:column;flex:1 0 auto;min-width:0;
+ min-height:clamp(300px,57dvh,625px);
+}
+.room-scene{position:relative;isolation:isolate;display:flex;flex:1;min-height:0}
+.focused-dice .room-showcase .model-stage{
+ position:relative;flex:1;min-height:0;overflow:hidden;background:var(--scene-floor);
+ display:flex;align-items:center;justify-content:center;
+}
+.focused-dice .room-showcase .model-stage model-viewer{
+ position:absolute;inset:0;min-height:0;width:100%;height:100%;background:transparent;
+ --progress-bar-color:var(--red);--progress-bar-height:2px;
+}
+.focused-dice .tripo-message{position:relative;z-index:1;margin:auto;padding:24px;text-align:center;color:#c4b6a6;font-size:13px}
+.scene-hint{margin:0;padding:8px 18px 10px;color:#b4a79b;font-size:11px;text-align:center}
+.room-card-transition{
+ position:absolute;z-index:2;inset:0;display:grid;place-items:center;overflow:hidden;
+ background:var(--scene-floor);pointer-events:none;
+}
+.room-reveal-card{
+ width:min(344px,55vw,52dvh);max-width:calc(100% - 24px);
+ margin:0;overflow:hidden;background:var(--table-control);
+ box-shadow:0 14px 34px #0007;
+}
+.room-reveal-art{width:100%;height:auto;aspect-ratio:1;display:block;object-fit:contain}
+.room-reveal-position{margin:0;padding:6px 10px;color:#ddd0be;font:10px/1.45 var(--mono)}
+
+.focused-dice .room-roll-console{
+ flex:none;display:flex;flex-flow:row wrap;align-items:center;gap:0 12px;min-width:0;
+ padding:7px 22px;border:0;background:transparent;
+}
+.focused-dice .dice-focus{
+ flex:1 1 320px;min-height:0;min-width:0;padding:0;display:grid;
+ grid-template-columns:136px minmax(0,1fr);align-items:center;gap:13px;text-align:left;
+}
+.dice-feedback{display:grid;gap:5px;min-width:0}
+.focused-dice .dice-stage,.focused-dice[data-result=true] .dice-stage{width:136px;height:119px;transform:none;margin:0}
+.focused-dice .dice-stage[aria-disabled=false]{cursor:pointer}
+.focused-dice .dice-stage[role=button]:focus-visible{outline:2px solid var(--table-focus);outline-offset:-4px}
+.focused-dice .dice-result{font-size:13px;color:#e5d4be;margin:0}
+.focused-dice[data-result=true] .dice-result{font-size:22px;font-weight:650}
+.focused-dice .room-rule-reveal{background:none;border:0;padding:0;margin:0;max-width:58ch}
+.result-band{font:10px var(--mono);color:#d0a88d}
+.focused-dice .room-rule-reveal p{font-size:14px;line-height:1.5;margin:4px 0;color:#e7dac8}
+.focused-dice .dice-actions{flex:none;padding:0;background:none;border:0}
+.focused-dice .dice-actions:not(:has(button:not([hidden]))){display:none}
+.focused-dice .dice-actions button{min-width:110px;padding:8px 14px;font-size:12px}
+.focused-dice #rollDice{display:none!important}
+.focused-dice .effect-controls{margin:0;border:0;background:transparent;padding:0;font-size:12px}
+.focused-dice select{background:var(--table-control);color:var(--table-copy);border:1px solid #886057;padding:6px;font-size:12px}
+.reaction-details{font-size:11px;width:100%;color:#c5ad97;padding-top:7px}
+.reaction-details summary{cursor:pointer}
+.focused-dice .gambler-controls,.focused-dice .adventurer-controls{padding:8px 0 0;background:none;border:0;margin:0;font-size:11px}
+.focused-dice .gambler-controls button,.focused-dice .adventurer-controls button{font-size:11px;padding:7px;background:var(--table-control);color:var(--table-copy);border:0}
+.focused-dice .gambler-controls>span,.focused-dice .adventurer-controls small{display:none}
+.focused-dice[data-stage=rolling] .dice-stage:before{animation:die-shadow 1.25s ease-in-out}
+.focused-dice[data-stage=rolling] .dice-result{font:11px var(--mono);color:#d3a28a}
+.focused-dice[data-stage=rolling] .room-rule-reveal,.focused-dice[data-stage=rolling] .effect-controls,.focused-dice[data-stage=rolling] .reaction-details,.focused-dice[data-stage=rolling] .adventurer-controls,.focused-dice[data-stage=rolling] .dice-actions{display:none!important}
+@keyframes die-shadow{
+ 0%,100%{transform:scale(.72);opacity:.42;filter:blur(3px)}
+ 38%{transform:scale(1.18);opacity:.92;filter:blur(7px)}
+ 72%{transform:scale(.88);opacity:.6;filter:blur(5px)}
+}
+@media(max-width:800px){
+ #gameMain.wrap{--table-edge:clamp(10px,3vw,24px);--table-columns:minmax(0,1fr);max-width:648px;padding-block:12px 24px}
+ .game-top{grid-template-columns:minmax(0,1fr) auto;gap:8px;margin-bottom:16px}
+ .game-meta{gap:8px;padding-inline:0}
+ .game-brand{padding-inline-start:0;font-size:25px;letter-spacing:.04em}
+ .game-layout{grid-template-areas:"turn" "map" "controls" "order" "history";grid-template-rows:none;row-gap:20px}
+ .turn-context{min-height:0;padding:0 4px}
+ .table-scene{
+  --scene-shade:linear-gradient(90deg,#1c1614 6%,#1c1614e6 57%,#1c161440 82%);
+  --scene-side:none;
+  grid-area:turn;align-self:stretch;margin-inline:33% -4px;opacity:.86;
+  mask-image:linear-gradient(90deg,transparent,#000 44%,#000 91%,transparent),
+             linear-gradient(180deg,transparent,#000 17%,#000 82%,transparent);
+ }
+ .identity-heading{--portrait-width:46px;gap:14px}
+ .identity-caption{max-inline-size:clamp(160px,46vw,220px)}
+ #currentInstruction{margin-top:4px;font-size:14px}
+ .player-controls,.history-block{padding-inline:4px}
+ .player-controls{padding-bottom:0}
+ .order-block{margin:0 4px}
+ .compact-turn{grid-template:"portrait counter" auto "name name" auto / 23px minmax(0,1fr);gap:5px 6px;font-size:12px}
+ .order-portrait{height:33px}
+ .order-number{align-self:center}
+ html[lang=en] .game-brand{font-size:18px}
+}
+@media screen and (max-width:800px){
+ .table-scene[data-location=start]{
+  --entry-width:100cqi;
+  --entry-shift:.76;
+  grid-area:1 / 1 / 3 / -1;inset:0 0 calc(100cqi * .93);
+  inline-size:auto;
+  mask-size:151% auto;mask-position:92% 83%;
+  /* Leave the board's ceiling light clear where the two prints overlap. */
+  clip-path:polygon(0 93%,30% 79%,44% 39%,61% 3%,80% 1%,92% 9%,100% 23%,
+   100% 70%,91% 77%,82% 81%,74% 87%,65% 95%,51% 100%,26% 97%,12% 93%,0 100%);
+ }
+ .table-scene[data-location=start]::before{
+  inline-size:45%;
+  background-position:center 36%;
+ }
+}
+@media print{
+ .table-scene{display:none}
+}
+@media(max-width:740px){
+ .focused-dice{width:calc(100% - 16px);height:calc(100dvh - 20px)}
+ .focused-dice .model-head{padding:11px 14px}
+ .focused-dice .model-head h2{font-size:18px}
+ .room-showcase{min-height:clamp(240px,47dvh,510px)}
+ .focused-dice .room-roll-console{padding:5px 11px 9px}
+ .focused-dice .dice-focus{grid-template-columns:104px minmax(0,1fr);gap:6px}
+ .focused-dice .dice-stage,.focused-dice[data-result=true] .dice-stage{width:104px}
+ .focused-dice .dice-actions{margin-left:auto}
+}
+@media(prefers-reduced-motion:reduce){
+ .focused-dice[data-stage=rolling] .dice-stage:before{animation:none!important;transform:scale(.85);opacity:.7}
+}
+
+/* A flat ink tint retains the poster's original shading. */
+.identity-intro{
+ background:var(--horror-image) center 42%/cover no-repeat #6b5b54;
+ background-blend-mode:multiply;
+}
+.draw-dialog,.character-dialog,.winner-dialog{
+ background:var(--horror-image) center 42%/cover no-repeat #3b302b;
+ background-blend-mode:multiply;
+}
+:is(.draw-dialog,.character-dialog,.winner-dialog,.peek-dialog){border:0;box-shadow:0 18px 48px #080605a6}
+.peek-card{border:0}
+.character-model{position:relative;width:min(350px,80%);height:min(52dvh,480px);margin:14px auto 17px;display:flex;justify-content:center}
+.character-model img{height:100%;max-width:100%;object-fit:contain;box-shadow:0 10px 32px #0008}
+.character-dialog[open] .character-model img{animation:portrait-reveal .22s ease-out both}
+.character-info{padding:0 22px 22px}
+.character-info p{max-width:520px;margin:0 auto;font-size:14px;line-height:1.65;color:#ddd0bb}
+@keyframes portrait-reveal{from{opacity:.85;transform:translateY(4px)}}
+@media(max-width:740px){
+ .character-model{height:48dvh}
+}
+
+:root{
+ --type-sign:"DIN Condensed","Roboto Condensed",Impact,"Arial Narrow",sans-serif;
+ --type-stamp:"Songti TC","Noto Serif TC","Source Han Serif TC","PMingLiU",serif;
+ --type-panel:"DIN Alternate","Helvetica Neue","PingFang TC","Noto Sans TC","Microsoft JhengHei",system-ui,sans-serif;
+ --mono:"SFMono-Regular",Menlo,Consolas,"Liberation Mono",monospace;
+}
+
+.intro-inner h1{
+ margin:0;font:900 clamp(46px,7.3vw,98px)/1.1 var(--type-stamp);
+ letter-spacing:.09em;padding-inline-start:.09em;color:#f3e4cc;
+ text-shadow:0 3px 14px #090705bb;
+}
+html[lang=en] .intro-inner h1{
+ font-family:var(--type-sign);
+ font-size:clamp(36px,7.1vw,76px);
+ letter-spacing:.035em;
+ padding-inline-start:.035em;
+ text-transform:uppercase;
+}
+.intro-sub,.scene-hint,.focused-dice .room-rule-reveal p{font-family:var(--type-panel)}
+.game-brand,.identity-heading h2,.character-head h2,.focused-dice .model-head h2{
+ font-family:var(--type-stamp);font-weight:900;color:#f5e6d1;
+}
+html[lang=en] :is(.game-brand,.identity-heading h2,.character-head h2,.focused-dice .model-head h2),
+.winner-dialog h2{font-family:var(--type-sign);font-weight:700;text-transform:uppercase}
+.winner-dialog h2{color:#f3dcc2;text-shadow:0 3px 12px #090604b8}
+.cell strong{font-family:var(--type-sign);font-weight:700;letter-spacing:.1em;font-size:clamp(8px,14cqi,21px)}
+.cell.pool strong{font-size:clamp(7px,12.5cqi,19px)}
+.cell .tile-line,.cell .tile-line + .tile-line{padding-inline-start:.1em}
+html[lang=en] .identity-card .role-label{font-family:var(--type-sign);font-weight:700;font-size:clamp(12px,1.65vw,18px);text-transform:uppercase}
+
+:is(button.horror-control,#endTurn.horror-control,#takeExtraMove.horror-control){
+ --cut:7px;
+ --control-stock:#372c24;
+ border:0;
+ border-radius:0;
+ background:var(--control-stock);
+ clip-path:polygon(0 0,calc(100% - var(--cut)) 0,100% var(--cut),100% 100%,var(--cut) 100%,0 calc(100% - var(--cut)));
+ min-height:var(--control-min,34px);
+ font-family:var(--type-panel);
+ font-weight:700;
+ line-height:1.4;
+ letter-spacing:.045em;
+ color:#f0e2d2;
+ transition:background-color .16s,filter .16s;
+}
+.horror-control:is(#dealRoles,#enterBoard,#endTurn,#executeEffect,#playAgain){
+ --cut:10px;
+ --control-stock:#893d32;
+ color:#fff1de;
+ min-height:44px;
+}
+.deal-actions .horror-control{padding-inline:clamp(16px,4vw,28px)}
+html[lang=en] .horror-control{font-family:var(--type-sign);font-size:max(.9rem,1em);letter-spacing:.08em;text-transform:uppercase}
+.horror-control:focus-visible{outline:none;box-shadow:inset 0 0 0 2px var(--table-focus)}
+.horror-control:disabled{background:#2b241e;color:#baa992;cursor:default;opacity:.72}
+#endTurn.horror-control:disabled{background:#2a241e;color:#b7aa98;opacity:1}
+
+.identity-card{-webkit-tap-highlight-color:transparent}
+.identity-card:is(:hover,.flash){filter:none}
+.card-deck[data-dealt=true] .identity-card:active .card-face.front{filter:brightness(1.09)}
+.identity-card.flash .card-face.front{animation:card-confirm .24s ease-out}
+.horror-control.control-impact{animation:control-tap .16s ease-out}
+@media(hover:hover){
+ .horror-control:hover:not(:disabled){filter:brightness(1.16)}
+ .focused-dice .dice-stage[aria-disabled=false]:hover .dice-cube{filter:brightness(1.1)}
+ .card-deck[data-dealt=true] .identity-card:hover .card-face.front{filter:brightness(1.08)}
+}
+@keyframes control-tap{38%{transform:translateY(1px);filter:brightness(.94)}}
+@keyframes card-confirm{36%{filter:brightness(1.2)}}
+
+@media(prefers-reduced-motion:reduce){
+ .horror-control,.identity-card.flash .card-face.front{animation:none!important;transition:none!important}
+}
+@media print{.cell strong,.cell.pool strong{font-size:10pt}}
+
+.boardwrap{isolation:isolate}
+.board{z-index:2}
+.map-fragments{
+ position:absolute;inset:0;z-index:1;overflow:hidden;contain:strict;
+ pointer-events:none;--fragment-scale:1;
+}
+.map-fragments [data-tone=oxide]{--fleck-ink:#cc725d}
+.map-fragments [data-tone=ash]{--fleck-ink:#887167}
+.map-fragments [data-tone=chalk]{--fleck-ink:#d6bda5}
+.map-fragment{
+ position:absolute;inset-block:0;left:var(--start);width:1px;opacity:0;
+ transform-origin:50% 100%;
+ animation:map-drift var(--duration) var(--delay) linear infinite;
+}
+.map-fragment::before,.map-fleck{
+ width:calc(var(--size)*var(--fragment-scale));height:calc(var(--size)*var(--fragment-scale)*1.55);
+ background:var(--fleck-ink);
+ clip-path:polygon(19% 0,94% 27%,72% 82%,18% 100%,0 57%);
+}
+.map-fragment::before{content:"";position:absolute;left:0;bottom:-12px}
+.map-fragment:nth-child(2n)::before,.map-fleck:nth-child(2n){
+ clip-path:polygon(9% 33%,69% 0,100% 52%,47% 100%,0 75%);
+}
+.map-fleck{position:absolute;opacity:0}
+@keyframes map-drift{
+ 0%{transform:translate3d(0,0,0) rotate(var(--roll));opacity:0}
+ 20%{opacity:var(--ink-opacity)}
+ 53%{transform:translate3d(calc(var(--drift)*.38),-54%,0) rotate(calc(var(--roll) + 45deg));opacity:calc(var(--ink-opacity)*.7)}
+ 81%{opacity:var(--ink-opacity)}
+ 100%{transform:translate3d(var(--drift),-106%,0) rotate(calc(var(--roll) - 32deg));opacity:0}
+}
+
+.cell[data-room-print]::before{
+ display:block;opacity:.89;
+ background:var(--tile-print) 54% 13%/158% auto no-repeat #897973;
+ background-blend-mode:multiply;
+}
+.cell:active{z-index:4}
+@media screen{
+ /* Each covered space shows its part of one registered crop of the original poster. */
+ .board .cell{--print-x:42%;--print-y:61.5%;--floor-column:0;--floor-row:0}
+ .board .cell:nth-child(5n+2){--print-x:51.6%;--floor-column:1}
+ .board .cell:nth-child(5n+3){--print-x:61.2%;--floor-column:2}
+ .board .cell:nth-child(5n+4){--print-x:70.8%;--floor-column:3}
+ .board .cell:nth-child(5n+5){--print-x:80.4%;--floor-column:4}
+ .board .cell:nth-child(n+6){--print-y:71.2%;--floor-row:1}
+ .board .cell:nth-child(n+11){--print-y:80.8%;--floor-row:2}
+ .board .cell:nth-child(n+16){--print-y:90.4%;--floor-row:3}
+ .board .cell:nth-child(n+21){--print-y:100%;--floor-row:4}
+ .board .cell.hidden::before{
+  content:"";position:absolute;inset:0;display:block;pointer-events:none;
+  background:var(--escape-print) var(--print-x) var(--print-y)/1140% 1140% no-repeat #a09a93;
+  background-blend-mode:multiply;opacity:.57;transition:opacity .16s ease-out;
+ }
+ .board .cell.hidden.can-move::before{
+  background-color:transparent;background-blend-mode:normal;mix-blend-mode:multiply;
+  filter:grayscale(.49) brightness(2.5) contrast(.63);opacity:.50;
+ }
+ .board .cell[data-room-print].can-move::before{
+  background-color:#c8bfb4;mix-blend-mode:screen;filter:saturate(.55) contrast(.92);opacity:.71;
+ }
+ .cell.occupied{justify-content:flex-start;padding-top:clamp(4px,.7vw,10px)}
+ .cell.occupied strong{font-size:clamp(7px,11cqi,16px)}
+ .cell:is(.start,.exit){justify-content:flex-start;padding-top:clamp(1px,.5vw,8px)}
+ .cell:is(.start,.exit) strong{
+  font-size:clamp(10px,12.5cqi,18px);font-weight:750;letter-spacing:.13em;
+  color:#f0e0c4;text-shadow:0 2px 4px #080705;
+ }
+ .board .cell{transition:background-color .16s ease-out}
+ .board .cell.can-move{
+  --move-stock:#786c61;
+  --move-hover:color-mix(in srgb,var(--move-stock),var(--table-copy) 15%);
+  background:var(--board-art) no-repeat var(--move-stock);
+  /* Crop the whole board from each cell using the grid's insets and gaps. */
+  background-size:630.422% 641.705%;
+  background-position:calc(10.6136% + var(--floor-column) * 19.6219%)
+                      calc(11.8105% + var(--floor-row) * 19.2132%);
+  background-blend-mode:screen;
+ }
+ .board .cell.hidden.can-move{
+  --move-stock:#a39889;
+ }
+ .board .cell.can-move :is(strong,.tile-line,.tile-lock){color:#160f0d;text-shadow:none}
+ .board .cell.can-move .room-chain{display:none}
+ .cell.can-move::after{
+  content:"";position:absolute;display:block;inset:0 0 auto auto;width:clamp(10px,1.2vw,14px);height:clamp(10px,1.2vw,14px);
+  background:#29120f;clip-path:polygon(0 0,100% 0,100% 100%);mix-blend-mode:normal;opacity:1;
+ }
+ .board .cell.can-move:focus-visible{outline:2px solid #231714;outline-offset:-2px;background-color:var(--move-hover)}
+}
+@media screen and (hover:hover){.board .cell.can-move:hover{background-color:var(--move-hover)}}
+@media screen and (prefers-reduced-motion:no-preference){
+ .cell[data-room-print]::before{animation:room-ink-reveal .34s ease-out}
+ @keyframes room-ink-reveal{from{opacity:.25;clip-path:inset(0 12% 0 0)}to{clip-path:inset(0)}}
+}
+.board-pawn{
+ --pawn-rise:-10px;--pawn-bob:-5px;
+ position:absolute;z-index:5;width:8.6%;height:auto;overflow:visible;pointer-events:none;
+ transform:translate(-50%,-50%);
+ transition:left var(--pawn-travel-time) cubic-bezier(.22,.72,.25,1),top var(--pawn-travel-time) cubic-bezier(.22,.72,.25,1);
+}
+.board-pawn[data-active=true]{z-index:7}
+.pawn-stock{fill:color-mix(in srgb,var(--pawn-ink) 77%,#ccad87)}
+.pawn-portrait{opacity:.94}
+.pawn-seam{fill:none;stroke:#292119;stroke-width:1;stroke-opacity:.44}
+.pawn-number{fill:#181411;font:800 28px var(--type-sign);font-variant-numeric:tabular-nums}
+.pawn-edge{fill:none;stroke:#1d1712;stroke-width:1;vector-effect:non-scaling-stroke}
+.pawn-shadow{
+ fill:#070705;opacity:.65;transform-box:fill-box;transform-origin:center;
+ transition:opacity .25s ease,transform .25s ease;
+}
+.pawn-lift{transition:transform .25s cubic-bezier(.19,.76,.32,1)}
+.board-pawn[data-active=true] .pawn-edge{stroke:#f6e3bf;stroke-width:1.4}
+.board-pawn[data-active=true] .pawn-shadow{opacity:.40;transform:scale(1.16,.86)}
+.board-pawn[data-active=true] .pawn-lift{transform:translateY(var(--pawn-rise))}
+.board-pawn[data-active=true] .pawn-face{animation:pawn-levitate 3.3s .25s ease-in-out infinite}
+@keyframes pawn-levitate{50%{transform:translateY(var(--pawn-bob))}}
+@media(max-width:370px){.board-pawn{--pawn-rise:-5px;--pawn-bob:-3px}}
+.map-motion-paused :is(.map-fragment,.pawn-face){animation-play-state:paused}
+
+.portrait-restraint{position:relative;display:block;flex:none;line-height:0;overflow:hidden;width:63px;height:82px}
+.identity-heading .portrait-restraint img{width:100%;height:100%;object-fit:cover;transition:filter .3s,opacity .3s}
+.portrait-chain,.detail-chain{
+ position:absolute;inset:0;width:100%;height:100%;pointer-events:none;display:none;
+ filter:drop-shadow(0 1px 1.5px #000a);
+}
+.portrait-restraint.ability-bound img,.character-model.ability-bound>img{filter:brightness(.56) saturate(.6)}
+.ability-bound>.portrait-chain,.ability-bound>.detail-chain{display:block}
+.detail-chain{z-index:6}
+.pawn-chain{display:none;pointer-events:none}
+.board-pawn.ability-bound .pawn-chain{display:block}
+.board-pawn.ability-bound .pawn-portrait{opacity:.36}
+.room-chain{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:3;filter:drop-shadow(0 2px 2px #000)}
+.cell.locked:not(.can-move){background:#090a0a66!important}
+.cell.locked .tile-lock{inset:4px 0 auto;text-align:center;font-size:8px;letter-spacing:.15em;z-index:4;color:#d2bf9a;text-shadow:0 1px 3px #000}
+.cell.locked:not(.can-move) strong{opacity:.55}
+.focused-dice::backdrop{background:#05060566;backdrop-filter:none}.focused-dice.window-positioned{margin:0;right:auto;bottom:auto;transform:none}.focused-dice .drag-handle{cursor:grab;touch-action:none;user-select:none;flex-wrap:nowrap}.focused-dice.window-dragging .drag-handle{cursor:grabbing}.window-controls{display:flex;gap:12px;align-items:center;flex:none}.window-controls>span{font-size:10px;color:#a19582}.center-window{width:32px;height:32px;padding:0;border:0;background:#30261e;color:#e2c7ab;cursor:pointer;font-size:21px;line-height:1}.center-window:hover{background:#493024}.window-dragging{box-shadow:0 18px 65px #0008}
+@media(max-width:740px){
+ .window-controls>span{display:none}.focused-dice .model-head{gap:8px}.focused-dice .model-head h2{font-size:18px}.portrait-restraint{width:48px;height:64px}
+ .map-fragments{--fragment-scale:.82}
+ .map-fragment:nth-child(n+24){display:none}
+}
+@media(prefers-reduced-motion:reduce){
+ .map-fragments{display:none}
+ .board .cell,.board .cell.hidden::before{transition:none}
+ .board-pawn,.pawn-lift,.pawn-shadow,.portrait-restraint img{transition:none}
+ .board-pawn[data-active=true] .pawn-lift{transform:none}
+ .pawn-face{transform:none!important}
+ .board-pawn[data-active=true] .pawn-face{animation:none}
+ .board-pawn[data-active=true] .pawn-shadow{transform:none;opacity:.65}
+}
+@media print{.map-fragments,.window-controls,.board-pawn{display:none}}
+
+.identity-card[data-tilt-ready]{perspective:650px;border-color:transparent;background:transparent;box-shadow:none}
+.identity-tilt-surface{position:absolute;inset:-1px;display:block;border:1px solid #d29a72;background:#090908;box-shadow:0 14px 36px #000a;transform-style:preserve-3d;transform:translateY(var(--tilt-lift,0px)) rotateX(var(--tilt-x,0deg)) rotateY(var(--tilt-y,0deg)) scale(var(--tilt-scale,1));transition:transform .6s cubic-bezier(.2,.75,.25,1),box-shadow .4s ease}
+.tilt-tracking>.identity-tilt-surface{--tilt-lift:-8px;--tilt-scale:1.035;transition-duration:.14s,.3s;will-change:transform;box-shadow:0 28px 42px #000c,0 2px 7px #0009}
+@media(prefers-reduced-motion:reduce){.identity-tilt-surface{transform:none!important;transition:none!important}}
+</style></head><body><section class="identity-intro" id="identityIntro" aria-labelledby="introTitle">
+ <div class="intro-inner">
+  <h1 id="introTitle">閾限之間</h1>
+  <p class="intro-sub">洗牌決定這一局的行動順序。翻牌後，點選身份牌查看能力。</p>
+  <div class="deal-table"><div class="card-deck" id="roleDeck" aria-live="polite"></div>
+   <svg class="deal-hand" viewBox="0 0 250 180" aria-hidden="true"><path d="M18 147c22-10 38-24 50-43l15-25c5-8 16-4 13 5l-11 22 29-42c7-10 19-3 12 7l-25 42 41-48c8-9 19 1 11 10l-34 47 40-37c9-8 18 4 9 12l-36 37c17-8 33-19 43-26 10-7 18 5 8 13-23 20-40 42-68 51-29 10-54 4-78-1l-24-6z" fill="#d8c7aa" stroke="#111" stroke-width="5" stroke-linejoin="round"/><path d="M37 144c25 9 45 12 63 9" fill="none" stroke="#695d4c" stroke-width="4" stroke-linecap="round"/></svg>
+  </div>
+  <p class="deal-status" id="dealStatus" role="status"></p>
+  <div class="deal-actions"><button id="dealRoles" type="button">洗牌並翻開身份牌</button><button id="enterBoard" type="button" hidden>按此順序進入棋盤 ↗</button></div>
+ </div>
+</section>
+<main class="wrap" id="gameMain" hidden>
+<header class="mast"><h1>閾限之間</h1><p>5 × 5 房間棋盤</p></header>
+<div class="tools" aria-label="棋盤視圖"><button id="show" aria-pressed="true">示例房間佈局</button><button id="hide" aria-pressed="false">隨機抽牌 · 走棋</button><button id="print">列印目前棋盤</button></div>
+
+<section class="room-gallery" aria-labelledby="roomGalleryTitle">
+ <h2 id="roomGalleryTitle">房間牌</h2>
+ <div class="room-card-row" id="roomCardRow"></div>
+</section>
+<div class="layout"><section class="plate" aria-label="棋盤平面圖"><div class="boardwrap"><div class="board" id="board" tabindex="-1" aria-label="5 行 5 列房間棋盤"></div></div><p class="caption" id="caption"></p>
+<section class="move-panel" aria-label="遊戲操作">
+ <div class="demo-title" lang="en">YOUR TURN / YOUR MOVE</div>
+ <p id="pawnStatus" class="pawn-status" role="status"></p>
+ <p id="moveNote" class="move-caption" role="status"></p>
+ <div class="move-controls">
+  <button type="button" id="peekAdjacent">冒險家 · 查看相鄰暗牌 0/2</button>
+  <button type="button" id="lockDeparture">鎖匠 · 鎖住剛離開的房間 0/3</button>
+  <label>強制移動目標 <select id="goldTarget"></select></label>
+  <label>方向 <select id="goldDir"><option value="up">上</option><option value="down">下</option><option value="left">左</option><option value="right">右</option></select></label>
+  <button type="button" id="takeExtraMove">使用已獲得的額外移動</button>
+  <button type="button" id="goldForce">淘金客 · 花 4 金幣強制移動</button>
+  <button type="button" id="goldExtra">淘金客 · 花 8 金幣額外移動</button>
+  <button type="button" id="endTurn">結束回合</button>
+  <label><input type="checkbox" id="previewRooms">示例佈局預覽</label>
+  <button type="button" id="resetPawn">重新發牌 / 開始新局</button>
+ </div>
+ <p id="abilityStatus" class="ability-status"></p>
+ <div id="playerSummary" class="player-summary" aria-label="玩家狀態"></div>
+ <details><summary>房間牌與局勢記錄</summary><div id="eventLog" class="event-log"></div></details>
+ <details><summary>完整規則</summary>
+  <div class="rules-copy">
+   <p>四種身份分別為冒險家、淘金客、鎖匠和小丑（對應原規則中的賭博客）。每輪行動次序重新隨機洗出，同一輪依次行動。</p>
+   <p>每回合正常移動一格，只能上下左右，不能斜走或主動停留。進入普通房間揭卡並擲骰：1–3 為低點，4–6 為高點。重復進入已翻開的房間也要重新擲骰。額外移動每個正常回合最多一次，且額外移動不能再觸發額外移動。</p>
+   <p><b>池核：</b>低點全員向下強制一格；高點讓自己下一次普通房間結算免擲骰，直接使用高點效果。</p>
+   <p><b>Y2K：</b>低點強制回到上個正常回合結束格；高點獲得一次當輪額外移動。</p>
+   <p><b>怪談：</b>低點全員向左強制一格；高點指定一人，其下個正常回合留在屆時房間重擲結算。</p>
+   <p><b>賽博朋克：</b>低點自己向下強制一格；高點指定一人，其下個正常回合只能向下走，無法向下則留在原房間重擲。</p>
+   <p><b>復古未來：</b>低點封禁自己身份能力，持續接下來兩個正常回合；高點封禁指定其他玩家同樣時長。封禁不疊加或延長。</p>
+   <p><b>冒險家：</b>正常移動前最多兩次查看相鄰最多四格暗牌；整局一次取消房間效果對自己的影響。<b>小丑：</b>每局最多兩次，在任意玩家擲骰後、結算前改成指定點數。<b>鎖匠：</b>每局最多三次，可鎖住正常移動前所在房間；鎖持續到鎖匠下個正常回合開始，同一時刻最多一把。<b>淘金客：</b>每實際移動一格獲一枚金幣（強制移動也算）；每個正常回合可花 4 金幣強制一名其他玩家走一格，或花 8 金幣獲得額外移動，二選一。</p>
+   <p>強制移動不揭示也不結算目的地房間，可進入上鎖房間。所有人強制移動視為同時發生，再刷新無人停留的房間。離開普通房間且無人留下時，棄置並補一張暗牌。入口安全固定在左下，出口固定在右上；任何人到出口即結束。其餘排名按當前位置從下向上的行數與從左向右的列數之和計算。</p>
+  </div>
+ </details>
+</section><p class="printnote" id="printnote"></p></section>
+<aside class="side">
+<section class="turn-panel" aria-label="隨機回合順序">
+ <div class="demo-title" lang="en">ROUND ORDER / 隨機行動順序</div>
+ <p id="roundLabel" class="round-label">等待身份牌翻開</p>
+ <div id="turnOrder" class="turn-order"></div>
+ <p id="sideTurn" class="side-turn" role="status">亮起的棋子正在行動</p>
+</section><div class="mono" id="coordinate"></div><h2 id="roomtitle"></h2><div id="detail" aria-live="polite"></div><div class="legend" id="legend" aria-label="示例佈局房間數量"></div><details class="rules" open><summary>棋盤規則</summary><p>每輪重新隨機行動順序；正常回合只走上下左右相鄰一格。進入房間後，點開房間卡進入模型並擲骰，1–3 為低點、4–6 為高點。</p><p>強制移動不揭開目的地卡牌；離開後無人停留的房間會補入一張暗牌。入口在左下，出口在右上。</p></details><details class="rules"><summary>示例佈局為什麼這樣排</summary><p>23 格按 5 / 5 / 5 / 4 / 4 分配。同類房間不在上下左右相鄰格重復，入口的兩條起步路線分別通向千禧年和賽博朋克，出口前的兩格也屬於不同類型。</p><p>這套排布供展示和講解。實玩時五類房間牌盡量等量混合，再隨機暗置。</p></details></aside></div></main>
+<dialog class="model-dialog" id="room3d" aria-labelledby="modelTitle">
+ <div class="model-head"><div><div class="mono">BETWEEN THRESHOLDS / ROOM VIEW</div><h2 id="modelTitle"></h2></div><form method="dialog"><button class="model-close" autofocus>關閉 ×</button></form></div>
+ <div class="model-stage" id="modelStage"></div>
+ <section class="room-roll-console" id="roomRollConsole" aria-label="房間骰子與規則">
+  <div class="room-roll-row"><div class="dice-stage" aria-hidden="true"><canvas class="dice-cube" id="diceCube" aria-hidden="true"></canvas></div>
+   <div class="room-roll-copy"><div class="demo-title" lang="en">ROLL FOR THE ROOM</div><p id="diceResult" class="dice-result" role="status">進入房間後點選擲骰子</p>
+    <div class="demo-actions"><button id="rollDice" type="button">擲骰子</button><button id="executeEffect" type="button" hidden>執行這個效果</button><button id="returnBoard" type="button" hidden>返回棋盤</button></div>
+   </div></div>
+  <div id="roomRuleReveal" class="room-rule-reveal" hidden aria-live="polite"></div>
+  <div id="roomTargetControls" class="effect-controls" hidden><label>指定玩家 <select id="roomTarget"></select></label></div>
+  <div class="gambler-controls" id="gamblerControls" hidden><span>小丑改骰</span><label>改為 <select id="gamblerValue"><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option></select> 點</label><button id="changeDice" type="button">使用一次改骰</button><small id="gamblerUses"></small></div>
+  <div class="adventurer-controls" id="adventurerControls" hidden><button id="cancelEffect" type="button">冒險家：取消本次效果對自己生效</button><small id="cancelStatus"></small></div>
+ </section>
+ <div class="model-foot" id="modelFoot"></div>
+</dialog>
+
+<dialog class="draw-dialog" id="drawDialog" aria-labelledby="drawTitle">
+ <header class="draw-header">
+  <div><p id="drawCoordinate"></p><h2 id="drawTitle"></h2></div>
+  <form method="dialog"><button type="submit" class="model-close" autofocus>回棋盤</button></form>
+ </header>
+ <button type="button" class="draw-hit" id="drawScene"><img id="drawArt" alt=""><span>點選卡牌查看 3D 房間 · 擲骰並結算 ↗</span></button>
+</dialog>
+
+<dialog class="character-dialog" id="characterDialog" aria-labelledby="characterName">
+ <div class="character-head"><div><p id="characterOrder"></p><h2 id="characterName"></h2></div><form method="dialog"><button class="model-close">關閉 ×</button></form></div>
+ <div class="character-model" id="characterModel"><img id="characterArt" alt=""></div>
+ <div class="character-info"><p id="characterAbility"></p></div>
+</dialog>
+<dialog class="peek-dialog" id="peekDialog" aria-labelledby="peekTitle"><div class="character-head"><div><p>ADVENTURER / SECRET LOOK</p><h2 id="peekTitle">相鄰暗牌</h2></div><form method="dialog"><button class="model-close">收起 ×</button></form></div><div id="peekCards" class="peek-cards"></div><p class="peek-note">你只獲得情報；房間牌仍保持背面，進入時才翻開。</p></dialog>
+<dialog class="winner-dialog" id="winnerDialog" aria-labelledby="winnerTitle">
+ <img id="winnerArt" class="winner-art" alt="">
+ <p id="winnerIdentity" class="winner-identity"></p><h2 id="winnerTitle">WINNER</h2><p id="winnerSub"></p>
+ <ol id="finalRanking" class="final-ranking"></ol><button id="playAgain" type="button">重新抽身份 · 再來一局</button>
+</dialog>
+
+<script>
+const layout=[
+ ['pool','y2k','urban','retro','exit'],
+ ['cyber','retro','pool','y2k','urban'],
+ ['retro','urban','cyber','pool','retro'],
+ ['y2k','pool','y2k','urban','cyber'],
+ ['start','cyber','retro','cyber','pool']
+];
+const rooms={
+ pool:{name:'池核空間',code:'POOLROOMS',low:'所有玩家向下強制移動一格，無法移動者停留。',high:'你下一次進入普通房間時免擲骰，直接觸發該房間高點效果，然後消耗此狀態。再次獲得時刷新狀態。'},
+ y2k:{name:'千禧年空間',code:'Y2K',low:'強制回到上一個正常回合結束時所在格；若已在該格則停留。首輪以入口為準。',high:'獲得一次當輪額外移動；當輪已經獲得過則不再獲得。'},
+ urban:{name:'怪談空間',code:'URBAN LEGEND',low:'所有玩家向左強制移動一格，無法移動者停留。',high:'選擇一名其他玩家：其下個正常回合不能移動，留在屆時房間重新擲骰結算。'},
+ cyber:{name:'賽博朋克空間',code:'CYBERPUNK',low:'自己向下強制移動一格，無法移動者停留。',high:'選擇一名其他玩家：其下個正常回合只能向下移動；不能向下時留在當前房間重新擲骰。'},
+ retro:{name:'復古未來主義空間',code:'RETROFUTURE',low:'封禁自己的身份能力，持續至自己接下來的兩個正常回合結束。',high:'封禁一名其他玩家的身份能力，持續至其接下來的兩個正常回合結束。封禁不疊加或延長。'},
+ start:{name:'入口',code:'ENTRY',description:'左下角為安全出生點，不放置房間牌，也不觸發效果。'},
+ exit:{name:'出口',code:'EXIT',description:'右上角為出口。任何玩家到達即結束遊戲，同一效果同時到達者並列第一。'},
+ hidden:{name:'未知空間',code:'UNKNOWN',description:'暗置普通房間牌；只有棋子進入時才翻開。'}
+};
+const roles=[
+ {id:'adventurer',name:'冒險家',color:'#e74439',tagline:'RED / THE ADVENTURER',art:'../assets/runtime/roles/adventurer.jpg',ability:'每局兩次：在正常移動前，偷偷查看上下左右相鄰最多四格暗牌。每局一次：房間效果結算時，取消該效果對自己的影響。'},
+ {id:'prospector',name:'淘金客',color:'#e4b642',tagline:'GOLD / THE PROSPECTOR',art:'../assets/runtime/roles/prospector.jpg',ability:'每實際移動一格獲得一枚金幣，強制移動也計算。正常回合效果結算後，每回合可花 4 金幣強制其他玩家走一格，或花 8 金幣獲得額外移動，二選一。'},
+ {id:'locksmith',name:'鎖匠',color:'#5794d7',tagline:'BLUE / THE LOCKSMITH',art:'../assets/runtime/roles/locksmith.jpg',ability:'每局最多三次：正常移動後，可鎖住剛離開的普通房間。鎖持續到鎖匠下個正常回合開始；強制移動仍可進入。'},
+ {id:'clown',name:'小丑',color:'#73c86b',tagline:'GREEN / THE CLOWN',art:'../assets/runtime/roles/clown.jpg',ability:'每局最多兩次，可在任意玩家擲骰後、結算前，把點數改為指定的 1 至 6 點。'}
+];
+let concealed=true,selected=20,turnOrder=[],turnCursor=0,roundNumber=0,active=0,players=[],phase='intro',usedExtra=false,extraAvailable=false,goldUsedThisTurn=false,departure=null,lock=null,winners=[],pendingKind=null,pendingRoll=null,adventurerCancelQueued=false,gamblerUsedThisRoll=false,turnNote='';
+let turnStarted=false,drawTimer=null,discardedCards=[],reserveCards=[],drawnKind=null,currentModelKind=null,modelTrigger=null,disposeModel=()=>{},tripoViewerReady;
+const cardArt={urban:'../assets/runtime/cards/urban.jpg',pool:'../assets/runtime/cards/pool.jpg',retro:'../assets/runtime/cards/retro.jpg',y2k:'../assets/runtime/cards/y2k.jpg',cyber:'../assets/runtime/cards/cyber.jpg'};
+const identityBackArt='../assets/runtime/roles/back.jpg';
+const roomKinds=Object.keys(cardArt),roomSlots=layout.flat().map((kind,i)=>roomKinds.includes(kind)?i:-1).filter(i=>i>=0),roundCards=new Map(),revealedRooms=new Set(),galleryCards=new Map(),events=[];
+const get=id=>document.getElementById(id),board=get('board'),svgNS='http://www.w3.org/2000/svg';
+const motionPreference=matchMedia('(prefers-reduced-motion: reduce)');
+const flat=layout.flat(),pawnStart=flat.indexOf('start'),pawnExit=flat.indexOf('exit'),steps={up:[-1,0],down:[1,0],left:[0,-1],right:[0,1]};
+const roomCoordinate=i=>(5-Math.floor(i/5))+' 行 '+(i%5+1)+' 列',isOrdinary=i=>i!==pawnStart&&i!==pawnExit;
+const center=k=>(k+.5)*(100-4*.79)/5+k*.79;
+const pawnTravelMs=330;
+board.style.setProperty('--pawn-travel-time',`${pawnTravelMs}ms`);
+for(const [kind,art] of Object.entries(cardArt)){
+ get('gameMain').style.setProperty(`--room-print-${kind}`,`url("${art}")`);
+}
+function shuffled(list){const a=[...list];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function freshRoundOrder(previous){let order=shuffled(roles.map((_,i)=>i));if(previous&&order.every((id,i)=>id===previous[i]))[order[0],order[1]]=[order[1],order[0]];return order}
+function resetRoomDeck(){
+ const extra=shuffled(roomKinds),balanced=roomKinds.flatMap(kind=>[kind,kind,kind,kind]),opening=shuffled([...balanced,...extra.slice(0,3)]);
+ roundCards.clear();roomSlots.forEach((slot,i)=>roundCards.set(slot,opening[i]));reserveCards=extra.slice(3);discardedCards=[];revealedRooms.clear();
+ for(const card of galleryCards.values())card.dataset.drawn='false';
+}
+function nameAt(index){const fixed=layout[Math.floor(index/5)][index%5];if(!roomKinds.includes(fixed)||!concealed)return fixed;return revealedRooms.has(index)?roundCards.get(index):'hidden'}
+function roomAt(index){return roundCards.get(index)||layout[Math.floor(index/5)][index%5]}
+function refreshRoomDeck(emptied){for(const index of emptied){discardedCards.push(roundCards.get(index));if(!reserveCards.length){reserveCards=shuffled(discardedCards);discardedCards=[]}roundCards.set(index,reserveCards.pop());revealedRooms.delete(index);refreshTile(index)}}
+function logEvent(message){events.unshift('R'+roundNumber+' · '+message);if(events.length>14)events.length=14;renderEvents()}
+function renderEvents(){const box=get('eventLog');if(!box)return;box.replaceChildren(...events.map(text=>{const p=document.createElement('p');p.textContent=text;return p}))}
+function createPawn(role,id){
+ const piece=document.createElementNS(svgNS,'svg');
+ const tag=(parent,name,attributes)=>{
+  const node=document.createElementNS(svgNS,name);
+  for(const [key,value] of Object.entries(attributes))node.setAttribute(key,value);
+  parent.append(node);
+  return node;
+ };
+ piece.setAttribute('class','board-pawn');
+ piece.setAttribute('viewBox','0 0 80 80');
+ piece.setAttribute('aria-hidden','true');
+ piece.dataset.player=id+1;
+ piece.style.setProperty('--pawn-ink',role.color);
+ const cut='M17 15H63L70 22V53L62 61H10V22Z';
+ const clipId='pawn-art-'+id;
+ const clip=tag(tag(piece,'defs',{}),'clipPath',{id:clipId});
+ tag(clip,'path',{d:cut});
+ tag(piece,'ellipse',{class:'pawn-shadow',cx:40,cy:61,rx:29,ry:5});
+ const lift=tag(piece,'g',{class:'pawn-lift'});
+ const face=tag(lift,'g',{class:'pawn-face'});
+ tag(face,'path',{class:'pawn-stock',d:cut});
+ tag(face,'image',{class:'pawn-portrait',x:10,y:15,width:34,height:46,
+  preserveAspectRatio:'xMidYMin slice','clip-path':`url(#${clipId})`});
+ tag(face,'path',{class:'pawn-seam',d:'M44 16V60'});
+ tag(face,'text',{class:'pawn-number',x:56.5,y:39,'dominant-baseline':'central','text-anchor':'middle'}).textContent=String(id+1);
+ tag(face,'path',{class:'pawn-edge',d:cut});
+ return piece;
+}
+const pieces=roles.map(createPawn);
+function roleCard(id,slot,stack=0){const role=roles[id],button=document.createElement('button');button.type='button';button.className='identity-card';button.style.setProperty('--slot',slot);button.style.setProperty('--stack',stack);button.setAttribute('aria-label',role.name+'身份牌');button.dataset.role=id;button.innerHTML='<span class="card-face back"><img src="'+identityBackArt+'" alt="身份牌背面"></span><span class="card-face front"><img src="'+role.art+'" alt="'+role.name+'身份牌"></span><span class="role-caption"><span class="role-label">'+role.name+'</span><span class="role-code">'+role.id.toUpperCase()+'</span></span>';button.addEventListener('click',()=>openCharacter(id,button));return button}
+function resetIntro(){get('gameMain').hidden=true;get('identityIntro').hidden=false;const deck=get('roleDeck');deck.dataset.dealt='false';deck.replaceChildren(...roles.map((_,id)=>roleCard(id,0,id)));get('dealStatus').textContent='';get('dealRoles').hidden=false;get('enterBoard').hidden=true;turnOrder=[]}
+function dealIdentities(){turnOrder=freshRoundOrder();const deck=get('roleDeck');deck.dataset.dealt='true';deck.replaceChildren(...turnOrder.map((id,slot)=>{const card=roleCard(id,slot,slot);card.dataset.flipped='true';return card}));get('dealStatus').textContent='本局行動順序 · '+turnOrder.map(id=>roles[id].name).join(' → ');get('dealRoles').hidden=true;get('enterBoard').hidden=false}
+function openCharacter(id,trigger){const role=roles[id];trigger?.classList.add('flash');setTimeout(()=>trigger?.classList.remove('flash'),480);get('characterName').textContent=role.name;get('characterOrder').textContent=turnOrder.length?'本局順序 '+(turnOrder.indexOf(id)+1)+' / '+roles.length:'身份檔案';get('characterArt').src=role.art;get('characterArt').alt=role.name+'人物立繪';get('characterAbility').textContent=role.ability;get('characterDialog').showModal()}
+function createPlayers(){players=roles.map((role,id)=>({role:id,pos:pawnStart,last:pawnStart,coins:0,peekUsed:0,cancelUsed:0,rerollsUsed:0,locksUsed:0,turns:0,disableUntil:0,stayPending:false,downPending:false,stayThisTurn:false,downThisTurn:false,skipNextHigh:false}));active=turnOrder[0]??0;turnCursor=0;roundNumber=1;phase='normal';usedExtra=false;extraAvailable=false;goldUsedThisTurn=false;departure=null;turnNote='';lock=null;winners=[];pendingKind=null;pendingRoll=null;adventurerCancelQueued=false;gamblerUsedThisRoll=false;turnStarted=false;events.length=0}
+function beginGame(){get('identityIntro').hidden=true;get('gameMain').hidden=false;concealed=true;get('previewRooms').checked=false;resetRoomDeck();createPlayers();render();startTurn();logEvent('新局開始，次序：'+turnOrder.map(id=>roles[id].name).join(' → '))}
+function mountPawns(){
+ pieces.forEach((piece,id)=>{
+  // The refined UI maps the two renamed role files before the first render.
+  piece.querySelector('.pawn-portrait').setAttribute('href',roles[id].art);
+ });
+ board.append(...pieces);
+}
+function stepFrom(i,d){const [dy,dx]=steps[d],r=Math.floor(i/5)+dy,c=i%5+dx;return r<0||r>4||c<0||c>4?i:r*5+c}
+function manhattan(a,b){return Math.abs(Math.floor(a/5)-Math.floor(b/5))+Math.abs(a%5-b%5)}
+function abilityDisabled(p){return p.turns>0&&p.turns<=p.disableUntil}
+function legalDestinations(){if(phase!=='normal'&&phase!=='extra'||winners.length)return [];if(phase==='normal'&&players[active]?.stayThisTurn)return [];const restrict=phase==='normal'&&players[active]?.downThisTurn?'down':'none',from=players[active]?.pos??pawnStart;const dirs=restrict==='down'?['down']:Object.keys(steps);return dirs.map(d=>stepFrom(from,d)).filter(i=>i!==from&&!(lock?.cell===i&&lock.owner!==active))}
+function occupancyIndex(){const m=new Map();players.forEach((p,id)=>{if(!m.has(p.pos))m.set(p.pos,[]);m.get(p.pos).push(id)});return m}
+function syncMovement(note){
+ if(note!==undefined)get('moveNote').textContent=note;
+ const legal=legalDestinations(),preview=get('previewRooms').checked,waiting=drawTimer!==null,occupants=occupancyIndex();
+ players.forEach((p,id)=>{
+  const piece=pieces[id],group=occupants.get(p.pos),slot=group.indexOf(id);
+  const columnOffset=group.length===1?0:(slot%2===0?-3.75:3.75);
+  const rowOffset=group.length<=2?4.5:(slot<2?-.6:6.6);
+  piece.style.left=(center(p.pos%5)+columnOffset)+'%';
+  piece.style.top=(center(Math.floor(p.pos/5))+rowOffset)+'%';
+  piece.dataset.active=String(id===active&&!winners.length);
+ });
+ board.querySelectorAll('button').forEach((tile,i)=>{
+  const canMove=!preview&&legal.includes(i),locked=lock?.cell===i;
+  tile.disabled=!preview&&!canMove;
+  tile.classList.toggle('can-move',canMove);
+  tile.classList.toggle('occupied',occupants.has(i));
+  tile.classList.toggle('locked',locked);
+  tile.querySelector('.tile-lock')?.remove();
+  if(locked){
+   const badge=document.createElement('span');
+   badge.className='tile-lock';
+   badge.textContent='LOCK';
+   tile.append(badge);
+  }
+ });
+ const p=players[active],role=roles[active];get('pawnStatus').textContent=winners.length?'遊戲已結束 · '+winners.map(id=>roles[id].name).join('、')+' 到達出口':role.name+'棋子 · '+roomCoordinate(p?.pos??pawnStart)+' · '+(phase==='normal'?'選擇相鄰一格':phase==='extra'?'額外移動一格':phase==='await-roll'?'等待房間效果結算':phase==='resolved'?'效果已結算':'');
+ get('caption').textContent=waiting?'正在翻開房間牌…':preview?'房間預覽 · 點選格子查看房間資訊':phase==='await-roll'?'查看房間並擲骰':'棋子只能移到亮起的相鄰格。';
+ get('show').setAttribute('aria-pressed',String(!concealed));get('hide').setAttribute('aria-pressed',String(concealed));get('legend').hidden=concealed;
+ get('endTurn').disabled=preview||winners.length>0||phase!=='resolved';
+ const canPeek=p&&roles[p.role].id==='adventurer'&&!abilityDisabled(p)&&p.peekUsed<2&&phase==='normal';get('peekAdjacent').disabled=!canPeek;get('peekAdjacent').textContent='冒險家 · 查看相鄰暗牌 '+(p?.peekUsed??0)+'/2';
+ get('lockDeparture').disabled=preview||winners.length>0||phase!=='resolved'||!p||roles[p.role].id!=='locksmith'||abilityDisabled(p)||departure===null||!isOrdinary(departure)||!!lock||p.locksUsed>=3;get('lockDeparture').textContent='鎖匠 · 鎖住房間 '+(p?.locksUsed??0)+'/3';
+ const others=players.map((_,id)=>id).filter(id=>id!==active),goldTarget=get('goldTarget'),old=goldTarget.value;goldTarget.replaceChildren(...others.map(id=>{const option=document.createElement('option');option.value=String(id);option.textContent=roles[id].name+'（'+roomCoordinate(players[id].pos)+'）';return option}));if(others.includes(Number(old)))goldTarget.value=old;syncGoldDirections();
+ const prospector=p&&roles[p.role].id==='prospector'&&!abilityDisabled(p);get('takeExtraMove').disabled=preview||phase!=='resolved'||!extraAvailable||usedExtra||winners.length>0;get('goldForce').disabled=preview||phase!=='resolved'||!prospector||p.coins<4||goldUsedThisTurn||winners.length>0;get('goldExtra').disabled=preview||phase!=='resolved'||!prospector||p.coins<8||goldUsedThisTurn||usedExtra||extraAvailable||winners.length>0;
+ get('goldForce').textContent='淘金客 · 花 4 金幣強制移動（'+(p?.coins??0)+'）';get('goldExtra').textContent='淘金客 · 花 8 金幣額外移動（'+(p?.coins??0)+'）';
+ get('abilityStatus').textContent=p?role.name+'能力：'+(abilityDisabled(p)?'封禁中 · '+Math.max(0,p.disableUntil-p.turns+1)+' 個正常回合':role.ability.split('。')[0]+'。'):'等待身份牌';
+ updatePlayerSummary();updateOrderStrip();
+}
+function updatePlayerSummary(){const root=get('playerSummary');root.replaceChildren(...players.map((p,id)=>{const box=document.createElement('div');box.className='player-chip';box.dataset.active=String(id===active);box.style.setProperty('--role',roles[id].color);const title=document.createElement('strong');title.textContent=roles[id].name+' · '+(id===active?'行動中':'待命');const detail=document.createElement('span');detail.textContent=roomCoordinate(p.pos)+(roles[id].id==='prospector'?' · '+p.coins+' 金':'')+(abilityDisabled(p)?' · 能力封禁':'')+(lock?.owner===id?' · 持有房鎖':'');box.append(title,detail);return box}))}
+function syncGoldDirections(){const target=players[Number(get('goldTarget').value)],select=get('goldDir');if(!target)return;const previous=select.value,dirs=Object.keys(steps).filter(dir=>stepFrom(target.pos,dir)!==target.pos);select.replaceChildren(...dirs.map(dir=>{const option=document.createElement('option');option.value=dir;option.textContent={up:'上',down:'下',left:'左',right:'右'}[dir];return option}));select.value=dirs.includes(previous)?previous:dirs[0]}
+function updateOrderStrip(){const strip=get('turnOrder');strip.replaceChildren(...turnOrder.map((id,slot)=>{const chip=document.createElement('div');chip.className='turn-chip';chip.dataset.active=String(!winners.length&&id===active);chip.style.setProperty('--role',roles[id].color);chip.textContent=(slot+1)+' · '+roles[id].name;const small=document.createElement('i');small.textContent=slot===turnCursor?'NOW':'UP NEXT';chip.append(small);return chip}));get('roundLabel').textContent=roundNumber?'第 '+roundNumber+' 輪 · 每輪重新洗出行動順序':'等待身份牌翻開';get('sideTurn').textContent=winners.length?'終局已揭曉':roles[active].name+'行動 · '+roomCoordinate(players[active]?.pos??pawnStart)}
+function movePieces(targets){
+ turnStarted=true;const before=players.map(p=>p.pos);
+ players.forEach((p,id)=>{if(targets.has(id)){const dest=targets.get(id),distance=manhattan(p.pos,dest);p.pos=dest;if(distance&&roles[p.role].id==='prospector'&&!abilityDisabled(p))p.coins+=distance}});
+ winners=players.map((p,id)=>p.pos===pawnExit?id:-1).filter(id=>id!==-1);
+ const emptied=[...new Set(before)].filter(i=>isOrdinary(i)&&!players.some(p=>p.pos===i));refreshRoomDeck(emptied);return emptied;
+}
+function refreshMessage(emptied){return emptied.length?' 無人停留的 '+emptied.map(roomCoordinate).join('、')+' 已棄置並補入暗牌。':''}
+function normalStep(i){
+ if(!legalDestinations().includes(i))return;
+ const isNormal=phase==='normal',from=players[active].pos;if(isNormal)departure=from;phase='moving';pendingKind=null;pendingRoll=null;
+ const emptied=movePieces(new Map([[active,i]]));select(i);
+ if(winners.length){phase='finished';syncMovement('到達出口，遊戲立即結束。');finishGame(winners);return}
+ if(isOrdinary(i)){pendingKind=roundCards.get(i);phase='await-roll';revealOnArrival(i,true);syncMovement((isNormal?'正常移動完成。':'額外移動完成。')+' 擲骰後揭曉房間結果。'+refreshMessage(emptied))}
+ else{phase='resolved';syncMovement((i===pawnStart?'到達安全入口，不觸發房間效果。':'抵達出口。')+refreshMessage(emptied))}
+}
+function currentCellRoll(){const here=players[active].pos;if(!isOrdinary(here)){phase='resolved';pendingKind=null;syncMovement('留在安全入口，不擲骰。');return}pendingKind=roomAt(here);phase='await-roll';revealOnArrival(here,false);syncMovement('無法正常移動：留在當前房間重新擲骰並結算。')}
+function startTurn(){
+ if(winners.length)return;turnNote='';const p=players[active];p.turns++;phase='normal';usedExtra=false;extraAvailable=false;goldUsedThisTurn=false;departure=null;turnNote='';pendingKind=null;pendingRoll=null;adventurerCancelQueued=false;gamblerUsedThisRoll=false;
+ if(lock?.owner===active){logEvent('鎖匠下個正常回合開始，解除 '+roomCoordinate(lock.cell)+' 的鎖。');lock=null}
+ if(p.stayPending){p.stayPending=false;p.stayThisTurn=true;p.downThisTurn=false;currentCellRoll();return}
+ if(p.downPending){p.downPending=false;p.downThisTurn=true;p.stayThisTurn=false;if(!legalDestinations().length){currentCellRoll();return}}
+ else{p.downThisTurn=false;p.stayThisTurn=false}
+ if(!legalDestinations().length){currentCellRoll();return}
+ syncMovement('輪到'+roles[active].name+'：選擇亮起的相鄰格移動。');
+}
+function finishTurn(){if(phase!=='resolved'||winners.length)return;const p=players[active];p.last=p.pos;p.stayThisTurn=false;p.downThisTurn=false;if(turnCursor<turnOrder.length-1){turnCursor++}else{const previous=turnOrder;turnOrder=freshRoundOrder(previous);turnCursor=0;roundNumber++}active=turnOrder[turnCursor];startTurn()}
+function startExtraMove(source){if(phase!=='resolved'||usedExtra||winners.length||!extraAvailable)return false;usedExtra=true;extraAvailable=false;phase='extra';pendingKind=null;pendingRoll=null;syncMovement(source+' · 額外移動一格。');if(!legalDestinations().length){phase='resolved';syncMovement('沒有可走的相鄰格，額外移動結束。');return false}return true}
+function beginRollAgainAtCurrent(){if(drawTimer!==null)return;currentCellRoll()}
+function revealOnArrival(index,afterMove=true){const kind=roundCards.get(index);if(!kind)return;const firstReveal=!revealedRooms.has(index);const openCard=()=>{drawTimer=null;revealedRooms.add(index);refreshTile(index);select(index);drawnKind=kind;get('drawCoordinate').textContent=roomCoordinate(index)+' · '+(firstReveal?'新揭曉房間牌':'已揭曉房間 · 再次結算');get('drawTitle').textContent=rooms[kind].name;get('drawArt').src=cardArt[kind];get('drawArt').alt=rooms[kind].name+'房間卡';for(const [room,card] of galleryCards)card.dataset.drawn=String(room===kind);get('drawDialog').showModal()};if(afterMove&&!window.matchMedia('(prefers-reduced-motion: reduce)').matches)drawTimer=setTimeout(openCard,470);else openCard()}
+function refreshTile(index){
+ const tile=board.children[index];
+ if(!tile||tile.tagName!=='BUTTON')return;
+ const kind=nameAt(index),room=rooms[kind];
+ tile.className='cell '+kind;
+ tile.classList.toggle('occupied',players.some(p=>p.pos===index));
+ tile.toggleAttribute('data-room-print',Object.hasOwn(cardArt,kind));
+ if(Object.hasOwn(cardArt,kind))tile.style.setProperty('--tile-print',`var(--room-print-${kind})`);
+ else tile.style.removeProperty('--tile-print');
+ tile.setAttribute('aria-label',roomCoordinate(index)+'：'+room.name);
+ tile.replaceChildren();
+ const words={pool:['POOLROOMS'],urban:['URBAN','LEGEND'],y2k:['Y2K','SPACE'],retro:['RETRO','FUTURE'],cyber:['CYBER','PUNK'],start:['ENTRY'],exit:['EXIT']}[kind];
+ if(!words)return;
+ const title=document.createElement('strong');
+ title.lang='en';
+ for(const word of words){
+  const line=document.createElement('span');
+  line.className='tile-line';
+  line.textContent=word;
+  title.append(line);
+ }
+ tile.append(title);
+}
+function select(i){selected=i;const row=5-Math.floor(i/5),col=1+i%5,kind=nameAt(i),room=rooms[kind];board.querySelectorAll('button').forEach((b,n)=>b.setAttribute('aria-pressed',String(n===i)));get('coordinate').textContent='第 '+row+' 行 / 第 '+col+' 列';get('roomtitle').textContent=room.name;get('detail').replaceChildren();const p=document.createElement('p');p.textContent=room.description||'房間牌保持暗置。移動進入後點選翻開的卡牌可查看 3D 模型，並在模型畫面擲骰結算。';get('detail').append(p)}
+function render(){get('show').setAttribute('aria-pressed',String(!concealed));get('hide').setAttribute('aria-pressed',String(concealed));board.replaceChildren(...layout.flat().map((_,index)=>{const tile=document.createElement('button');tile.type='button';tile.addEventListener('click',()=>{if(get('previewRooms').checked)select(index);else normalStep(index)});return tile}));layout.flat().forEach((_,index)=>refreshTile(index));mountPawns();get('printnote').textContent=concealed?'對局棋盤 · 入口在左下，出口在右上。':'示例棋盤 · 五種房間的示例排布。';get('legend').innerHTML=Object.keys(rooms).slice(0,5).map(k=>'<span>'+rooms[k].name+'<i>'+layout.flat().filter(x=>x===k).length+'</i></span>').join('');select(selected);syncMovement()}
+function setBoardPreview(preview){if(drawTimer!==null){clearTimeout(drawTimer);drawTimer=null;if(isOrdinary(selected))revealedRooms.add(selected)}get('previewRooms').checked=preview;concealed=!preview;render()}
+function renderRoomGallery(){for(const kind of roomKinds){const card=document.createElement('article');card.className='room-gallery-card';card.setAttribute('aria-label',rooms[kind].name+'房間卡');const art=document.createElement('img');art.src=cardArt[kind];art.alt='';const label=document.createElement('span');label.lang='en';label.textContent=rooms[kind].code;card.append(art,label);galleryCards.set(kind,card);get('roomCardRow').append(card)}}
+
+// Tripo GLB viewer and per-room dice console.
+const roomModels={pool:'../assets/runtime/models/pool.glb',urban:'../assets/runtime/models/urban.glb',retro:'../assets/runtime/models/retro.glb',cyber:'../assets/runtime/models/cyber.glb',y2k:'../assets/runtime/models/y2k.glb'},dialog=get('room3d'),stage=get('modelStage'),foot=get('modelFoot');
+function modelResource(resource,mime){if(!resource.startsWith('data:'))return{url:new URL(resource,document.baseURI).href,dispose(){}};const encoded=resource.slice(resource.indexOf(',')+1),bytes=typeof Uint8Array.fromBase64==='function'?Uint8Array.fromBase64(encoded):Uint8Array.from(atob(encoded),c=>c.charCodeAt(0)),url=URL.createObjectURL(new Blob([bytes],{type:mime}));return{url,dispose:()=>URL.revokeObjectURL(url)}}
+function loadTripoViewer(){if(!tripoViewerReady){const module=modelResource('../assets/runtime/models/model-viewer.min.js','text/javascript');tripoViewerReady=import(module.url).catch(error=>{tripoViewerReady=undefined;throw error}).finally(module.dispose)}return tripoViewerReady}
+function renderTripoRoom(kind,onSettled=()=>{}){
+ const source=modelResource(roomModels[kind],'model/gltf-binary');
+ const status=document.createElement('p');
+ status.className='tripo-message';
+ status.setAttribute('role','status');
+ status.textContent='正在載入 Tripo 模型…';
+ stage.replaceChildren(status);
+ const download=document.createElement('a');
+ download.href=source.url;
+ download.download=kind==='urban'?'urban-legend.glb':kind+'.glb';
+ download.textContent='下載 GLB';
+ const hint=document.createElement('p');
+ hint.textContent='Tripo 導入 · 拖曳旋轉，滾輪或雙指縮放';
+ foot.replaceChildren(hint,download);
+ const viewer=document.createElement('model-viewer');
+ const attributes={alt:rooms[kind].name+'的 Tripo 模型','camera-controls':'',
+  'camera-orbit':'-35deg 58deg auto','field-of-view':'30deg','min-camera-orbit':'auto auto 0.01m',
+  'environment-image':'neutral','touch-action':'pan-y','interaction-prompt':'none'};
+ for(const [name,value] of Object.entries(attributes))viewer.setAttribute(name,value);
+ let closed=false;
+ const showError=()=>{
+  if(closed)return;
+  status.textContent='這個瀏覽器無法顯示模型。可用視窗下方連結下載 GLB。';
+  stage.replaceChildren(status);
+  foot.hidden=false;
+  onSettled();
+ };
+ viewer.addEventListener('load',()=>{
+  if(closed)return;
+  status.remove();
+  frameRoomModel(viewer,kind);
+  onSettled();
+ },{once:true});
+ viewer.addEventListener('error',showError,{once:true});
+ loadTripoViewer().then(()=>{
+  if(closed)return;
+  viewer.setAttribute('src',source.url);
+  stage.append(viewer);
+ }).catch(showError);
+ return()=>{closed=true;source.dispose()};
+}
+function openRoomModel(kind,trigger){if(!Object.hasOwn(roomModels,kind))return;currentModelKind=kind;modelTrigger=trigger;get('modelTitle').textContent=rooms[kind].name+' / '+rooms[kind].code;dialog.showModal();disposeModel=renderTripoRoom(kind);setupRollConsole(kind)}
+dialog.addEventListener('close',()=>{disposeModel();disposeModel=()=>{};stage.replaceChildren();foot.replaceChildren();modelTrigger?.focus();modelTrigger=null;currentModelKind=null});
+get('drawScene').onclick=()=>openRoomModel(drawnKind,get('drawScene'));
+get('drawDialog').querySelector('form').addEventListener('submit',e=>{if(phase==='await-roll'){e.preventDefault();openRoomModel(pendingKind,get('drawScene'))}});
+get('drawDialog').addEventListener('cancel',e=>{if(phase==='await-roll')e.preventDefault()});
+function setupRollConsole(kind){const inCurrentGame=phase==='await-roll'&&pendingKind===kind;get('roomRollConsole').hidden=false;get('rollDice').hidden=false;get('rollDice').disabled=!inCurrentGame;get('diceResult').textContent=inCurrentGame?'擲骰後揭曉 '+rooms[kind].name+' 的規則':'只在當前翻開的房間卡中擲骰';get('roomRuleReveal').hidden=true;get('roomTargetControls').hidden=true;get('gamblerControls').hidden=true;get('adventurerControls').hidden=true;get('executeEffect').hidden=true;get('returnBoard').hidden=true;pendingRoll=null;adventurerCancelQueued=false;gamblerUsedThisRoll=false;if(inCurrentGame&&players[active].skipNextHigh){players[active].skipNextHigh=false;pendingRoll=6;get('rollDice').hidden=true;showRollResult(6,true)}}
+const dieSides=[
+ {normal:[0,0,1],across:[1,0,0],down:[0,1,0],pips:[4]},
+ {normal:[0,-1,0],across:[1,0,0],down:[0,0,1],pips:[0,8]},
+ {normal:[1,0,0],across:[0,0,-1],down:[0,1,0],pips:[0,4,8]},
+ {normal:[-1,0,0],across:[0,0,1],down:[0,1,0],pips:[0,2,6,8]},
+ {normal:[0,1,0],across:[1,0,0],down:[0,0,-1],pips:[0,2,4,6,8]},
+ {normal:[0,0,-1],across:[-1,0,0],down:[0,1,0],pips:[0,2,3,5,6,8]}
+];
+const dieAngles=[[0,0],[270,0],[0,270],[0,90],[90,0],[0,180]];
+const dieCanvas=get('diceCube'),dieContext=dieCanvas.getContext('2d'),dieWidth=136,dieHeight=120;
+const dieDensity=Math.min(3,Math.max(2,Math.ceil(window.devicePixelRatio||1)));
+dieCanvas.width=dieWidth*dieDensity;dieCanvas.height=dieHeight*dieDensity;
+dieContext?.scale(dieDensity,dieDensity);
+function dieRotation(axis,angle){
+ const rad=angle*Math.PI/180,c=Math.cos(rad),s=Math.sin(rad);
+ if(axis==='x')return([x,y,z])=>[x,y*c-z*s,y*s+z*c];
+ if(axis==='y')return([x,y,z])=>[x*c+z*s,y,-x*s+z*c];
+ return([x,y,z])=>[x*c-y*s,x*s+y*c,z];
+}
+function renderDie([pitch,yaw,twist=0],dx=0,dy=0){
+ const ctx=dieContext;
+ if(!ctx)return;
+ const rotations=[dieRotation('y',yaw),dieRotation('x',pitch),dieRotation('z',twist),dieRotation('y',-32),dieRotation('x',-27)];
+ const rotate=point=>rotations.reduce((v,rotation)=>rotation(v),point);
+ const project=point=>{const [x,y,z]=rotate(point),scale=25*7/(7-z);return[dieWidth/2+dx+x*scale,dieHeight/2+dy+y*scale]};
+ const outline=points=>{ctx.beginPath();ctx.moveTo(...points[0]);for(const point of points.slice(1))ctx.lineTo(...point);ctx.closePath()};
+ ctx.clearRect(0,0,dieWidth,dieHeight);
+ dieSides.forEach(({normal,across,down,pips},i)=>{
+  const [nx,ny,nz]=rotate(normal);
+  if(nz*7<=1)return;
+  const surface=(u,v)=>project(normal.map((n,axis)=>n+u*across[axis]+v*down[axis]));
+  const corners=[surface(-1,-1),surface(1,-1),surface(1,1),surface(-1,1)];
+  const shade=.64+.36*Math.max(0,-.46*nx-.72*ny+.52*nz);
+  const tint=light=>'rgb('+[252,232,199].map(c=>Math.min(255,Math.round(c*light))).join(',')+')';
+  const gradient=ctx.createLinearGradient(0,16+dy,0,107+dy);
+  gradient.addColorStop(0,tint(shade+.08));gradient.addColorStop(1,tint(shade-.04));
+  outline(corners);ctx.fillStyle=gradient;ctx.fill();
+  ctx.strokeStyle='#4b382aba';ctx.lineWidth=.85;ctx.stroke();
+  for(const pip of pips){
+   const u=(pip%3-1)*.53,v=(Math.floor(pip/3)-1)*.53,r=i===0?.16:.135;
+   const dot=Array.from({length:20},(_,j)=>{const a=j*Math.PI/10;return surface(u+r*Math.cos(a),v+r*Math.sin(a))});
+   outline(dot);ctx.fillStyle=i===0?'#882d26':'#1d1814';ctx.fill();
+  }
+ });
+}
+let diceValue=1;
+function setDieValue(value){diceValue=value;renderDie(dieAngles[value-1])}
+setDieValue(diceValue);
+async function animateDie(value){
+ const old=dieAngles[diceValue-1],next=dieAngles[value-1];
+ if(dieContext&&!window.matchMedia('(prefers-reduced-motion: reduce)').matches){
+  const spin=next.map((angle,axis)=>360+(angle-old[axis]+360)%360);
+  await new Promise(resolve=>{
+   let started;
+   function step(now){
+    started??=now;
+    const t=Math.min(1,(now-started)/1250),turn=1-(1-t)**2.3;
+    if(t===1){resolve();return}
+    const bounce=t<.62?13*Math.sin(Math.PI*t/.62):5*Math.sin(Math.PI*(t-.62)/.38);
+    renderDie([old[0]+spin[0]*turn,old[1]+spin[1]*turn,360*turn],10*Math.sin(2*Math.PI*t)*(1-t),-bounce);
+    requestAnimationFrame(step);
+   }
+   requestAnimationFrame(step);
+  });
+ }
+ setDieValue(value);
+}
+function effectText(kind,value){const high=value>3;return(high?rooms[kind].high:rooms[kind].low)}
+function needsTarget(kind,value){return value>3&&['urban','cyber','retro'].includes(kind)}
+function affectsCurrent(kind,value){if(value>3)return ['pool','y2k'].includes(kind);return ['pool','y2k','urban','cyber','retro'].includes(kind)}
+function showRollResult(value,free=false){pendingRoll=value;const high=value>3;get('diceResult').textContent=(free?'池核狀態免擲骰 · ':'骰子落定 · ')+value+' 點 · '+(high?'HIGH / 高點':'LOW / 低點');const box=get('roomRuleReveal'),heading=document.createElement('h3'),band=document.createElement('p'),copy=document.createElement('p');heading.textContent=rooms[currentModelKind].name+' · '+(high?'HIGH RESULT':'LOW RESULT');band.className='dice-band';band.textContent=high?'04—06 / 高點效果':'01—03 / 低點效果';copy.textContent=effectText(currentModelKind,value);box.replaceChildren(heading,band,copy);box.hidden=false;
+ const targetNeeded=needsTarget(currentModelKind,value),targetBox=get('roomTargetControls'),target=get('roomTarget'),others=players.map((_,id)=>id).filter(id=>id!==active),old=target.value;target.replaceChildren(...others.map(id=>{const option=document.createElement('option');option.value=String(id);option.textContent=roles[id].name+' · '+roomCoordinate(players[id].pos);return option}));if(others.includes(Number(old)))target.value=old;targetBox.hidden=!targetNeeded;
+ const clown=players.findIndex(p=>roles[p.role].id==='clown'&&!abilityDisabled(p)&&p.rerollsUsed<2);get('gamblerControls').hidden=gamblerUsedThisRoll||clown<0;get('gamblerUses').textContent=clown>=0?'小丑剩餘 '+(2-players[clown].rerollsUsed)+' 次':'本局改骰機會已用完';
+ const p=players[active],canCancel=roles[p.role].id==='adventurer'&&!abilityDisabled(p)&&p.cancelUsed<1&&affectsCurrent(currentModelKind,value);get('adventurerControls').hidden=!canCancel;get('cancelEffect').setAttribute('aria-pressed',String(adventurerCancelQueued));get('cancelEffect').textContent=adventurerCancelQueued?'已選擇：免受此效果 · 再點取消選擇':'冒險家：取消本次效果對自己生效';get('cancelStatus').textContent=canCancel?'每局一次 · 其他玩家仍照常受影響':'';
+ get('executeEffect').hidden=false;get('executeEffect').disabled=targetNeeded&&!others.length;get('executeEffect').textContent='結算 '+(high?'高點':'低點')+' 房間效果';get('returnBoard').hidden=true;
+}
+get('rollDice').onclick=async()=>{if(get('rollDice').disabled||phase!=='await-roll'||!currentModelKind)return;get('rollDice').disabled=true;get('diceResult').textContent='骰子翻滾中…';const value=1+Math.floor(Math.random()*6);await animateDie(value);showRollResult(value);get('rollDice').disabled=false};
+get('changeDice').onclick=async()=>{if(pendingRoll===null||gamblerUsedThisRoll)return;const clown=players.findIndex(p=>roles[p.role].id==='clown'&&!abilityDisabled(p)&&p.rerollsUsed<2);if(clown<0)return;players[clown].rerollsUsed++;gamblerUsedThisRoll=true;const value=Number(get('gamblerValue').value);get('changeDice').disabled=true;await animateDie(value);showRollResult(value);logEvent('小丑改骰：'+roles[clown].name+' 將點數改為 '+value+'。');syncMovement();get('changeDice').disabled=false};
+get('cancelEffect').onclick=()=>{adventurerCancelQueued=!adventurerCancelQueued;get('cancelEffect').setAttribute('aria-pressed',String(adventurerCancelQueued));get('cancelEffect').textContent=adventurerCancelQueued?'已選擇：免受此效果 · 再點取消選擇':'冒險家：取消本次效果對自己生效'};
+function resolveRoomEffect(){if(phase!=='await-roll'||pendingRoll===null||!currentModelKind)return;const kind=currentModelKind,value=pendingRoll,high=value>3,target=Number(get('roomTarget').value),targets=new Map(),p=players[active],immune=adventurerCancelQueued&&roles[p.role].id==='adventurer'&&!abilityDisabled(p);
+ if(immune){p.cancelUsed++;adventurerCancelQueued=false;logEvent('冒險家取消了 '+rooms[kind].name+' 對自己的效果。')}
+ const push=(id,d)=>targets.set(id,stepFrom(players[id].pos,d));
+ if(kind==='pool'){
+  if(high){if(!immune)p.skipNextHigh=true;logEvent(immune?'池核高點效果被取消。':'池核高點：'+roles[active].name+' 獲得下次免擲骰高點狀態。')}
+  else{players.forEach((_,id)=>{if(!(immune&&id===active))push(id,'down')});logEvent('池核低點：所有棋子向下強制移動。')}
+ }
+ if(kind==='y2k'){
+  if(high){if(!immune&&!usedExtra&&!extraAvailable){extraAvailable=true;turnNote='獲得一次額外移動';logEvent('Y2K 高點：'+roles[active].name+' 獲得一次額外移動。')}else logEvent(immune?'Y2K 高點效果被冒險家取消。':'Y2K 高點：額外移動已用過。')}
+  else{if(!immune)targets.set(active,p.last);logEvent(immune?'Y2K 回退效果被冒險家取消。':'Y2K 低點：'+roles[active].name+' 強制回到上個正常回合結束格。')}
+ }
+ if(kind==='urban'){
+  if(high){players[target].stayPending=true;logEvent('怪談高點：'+roles[target].name+' 下個正常回合留在房間重擲。')}
+  else{players.forEach((_,id)=>{if(!(immune&&id===active))push(id,'left')});logEvent('怪談低點：所有棋子向左強制移動。')}
+ }
+ if(kind==='cyber'){
+  if(high){players[target].downPending=true;logEvent('賽博朋克高點：'+roles[target].name+' 下個正常回合只能向下。')}
+  else{if(!immune)push(active,'down');logEvent(immune?'賽博朋克下墜被冒險家取消。':'賽博朋克低點：自己向下強制移動。')}
+ }
+ if(kind==='retro'){
+  const affected=high?target:active,affectedPlayer=players[affected];if(high||!immune){if(!abilityDisabled(affectedPlayer))affectedPlayer.disableUntil=affectedPlayer.turns+2;logEvent('復古未來：'+roles[affected].name+' 的身份能力封禁兩個正常回合。')}else logEvent('復古未來封禁被冒險家取消。')
+ }
+ const emptied=targets.size?movePieces(targets):[];if(winners.length){phase='finished';get('roomRuleReveal').insertAdjacentHTML('beforeend','<p><b>強制移動觸及出口，遊戲立即結束。</b></p>');get('executeEffect').hidden=true;get('returnBoard').hidden=false;syncMovement('強制移動到達出口，遊戲立即結束。');finishGame(winners);return}
+ phase='resolved';pendingKind=null;pendingRoll=null;get('executeEffect').hidden=true;get('returnBoard').hidden=false;get('rollDice').hidden=true;get('gamblerControls').hidden=true;get('adventurerControls').hidden=true;get('roomTargetControls').hidden=true;get('diceResult').textContent='效果已結算 · '+(high?'HIGH':'LOW');if(targets.size)select(players[active].pos);get('roomRuleReveal').insertAdjacentHTML('beforeend','<p><b>結算完成。</b>'+(turnNote?' '+turnNote:'')+'</p>');syncMovement(refreshMessage(emptied));
+}
+get('executeEffect').onclick=resolveRoomEffect;
+get('returnBoard').onclick=()=>{if(dialog.open)dialog.close();if(get('drawDialog').open)get('drawDialog').close();syncMovement()};
+
+// Identity abilities and turn controls.
+get('peekAdjacent').onclick=()=>{const p=players[active];if(!p||roles[p.role].id!=='adventurer'||abilityDisabled(p)||p.peekUsed>=2||phase!=='normal')return;p.peekUsed++;const here=p.pos,near=Object.entries(steps).map(([d])=>[d,stepFrom(here,d)]).filter(([,i])=>i!==here&&isOrdinary(i)),box=get('peekCards');box.replaceChildren(...near.map(([d,i])=>{const card=document.createElement('div');card.className='peek-card';const dir=document.createElement('b');dir.textContent=d.toUpperCase()+' · '+roomCoordinate(i);const name=document.createElement('span');name.textContent=rooms[roundCards.get(i)].name;card.append(dir,name);return card}));if(!near.length){const empty=document.createElement('p');empty.textContent='相鄰格沒有普通房間牌';box.replaceChildren(empty)}get('peekDialog').showModal();logEvent('冒險家查看了周圍最多四間房，暗牌仍保持原樣。');syncMovement('冒險家私下查看相鄰暗牌。')};
+get('lockDeparture').onclick=()=>{const p=players[active];if(!p||roles[p.role].id!=='locksmith'||abilityDisabled(p)||p.locksUsed>=3||departure===null||!isOrdinary(departure)||lock||phase!=='resolved')return;lock={cell:departure,owner:active};p.locksUsed++;logEvent('鎖匠鎖住 '+roomCoordinate(departure)+'，持續至下個鎖匠正常回合開始。');syncMovement('已鎖住剛離開的房間 '+roomCoordinate(departure)+'。')};
+get('goldForce').onclick=()=>{const p=players[active];if(!p||roles[p.role].id!=='prospector'||abilityDisabled(p)||p.coins<4||goldUsedThisTurn||phase!=='resolved')return;const target=Number(get('goldTarget').value),dir=get('goldDir').value;if(!Number.isInteger(target)||target===active)return;p.coins-=4;goldUsedThisTurn=true;const emptied=movePieces(new Map([[target,stepFrom(players[target].pos,dir)]]));logEvent('淘金客花 4 金幣，強制 '+roles[target].name+' 向'+dir+'移動一格。');if(winners.length){phase='finished';syncMovement('淘金客強制移動觸及出口。');finishGame(winners);return}syncMovement('淘金客強制移動完成，不揭曉目的地房間。'+refreshMessage(emptied))};
+get('takeExtraMove').onclick=()=>startExtraMove('房間效果');
+get('goldExtra').onclick=()=>{const p=players[active];if(!p||roles[p.role].id!=='prospector'||abilityDisabled(p)||p.coins<8||goldUsedThisTurn||usedExtra||extraAvailable||phase!=='resolved')return;p.coins-=8;goldUsedThisTurn=true;extraAvailable=true;startExtraMove('淘金客花 8 金幣')};
+get('goldTarget').onchange=syncGoldDirections;get('endTurn').onclick=finishTurn;
+get('resetPawn').onclick=()=>{cancelDraw();if(dialog.open)dialog.close();if(get('characterDialog').open)get('characterDialog').close();if(get('winnerDialog').open)get('winnerDialog').close();resetIntro()};
+get('playAgain').onclick=()=>{get('winnerDialog').close();resetIntro()};
+get('show').onclick=()=>setBoardPreview(true);get('hide').onclick=()=>setBoardPreview(false);get('print').onclick=()=>window.print();get('previewRooms').onchange=()=>setBoardPreview(get('previewRooms').checked);
+function finishGame(ids){phase='finished';winners=ids;const order=[...new Set([...ids,...players.map((_,id)=>id).filter(id=>!ids.includes(id)).sort((a,b)=>score(players[b].pos)-score(players[a].pos))])];const rankById=new Map();order.forEach((id,index)=>{const previous=order[index-1],tied=index>0&&!ids.includes(id)&&!ids.includes(previous)&&score(players[id].pos)===score(players[previous].pos);rankById.set(id,ids.includes(id)?1:tied?rankById.get(previous):index+1)});if(dialog.open)dialog.close();if(get('drawDialog').open)get('drawDialog').close();const first=ids[0],role=roles[first];get('winnerArt').src=role.art;get('winnerArt').alt=role.name+'身份牌';get('winnerIdentity').textContent=role.tagline;get('winnerTitle').textContent=ids.length>1?'DRAW / WINNERS':'WINNER';get('winnerSub').textContent=ids.length>1?ids.map(id=>roles[id].name).join(' / ')+' 同時抵達出口':role.name+'率先抵達出口';const list=get('finalRanking');list.replaceChildren(...order.map((id,rank)=>{const li=document.createElement('li'),place=document.createElement('b'),name=document.createElement('span'),points=document.createElement('small');place.textContent=String(rankById.get(id)).padStart(2,'0');name.textContent=roles[id].name+(ids.includes(id)?' · WINNER':'');points.textContent=ids.includes(id)?'EXIT':score(players[id].pos)+' 分';li.append(place,name,points);return li}));get('winnerDialog').showModal();syncMovement('結算完成。'+role.name+'獲勝。');logEvent(role.name+'率先抵達出口，遊戲結束。')}
+function score(pos){return(5-Math.floor(pos/5))+(pos%5+1)}
+function cancelDraw(){clearTimeout(drawTimer);drawTimer=null;if(get('drawDialog')?.open)get('drawDialog').close()}
+function renderDrawCards(){renderRoomGallery();for(const [kind,card] of galleryCards)card.dataset.drawn='false'}
+get('dealRoles').onclick=dealIdentities;get('enterBoard').onclick=beginGame;
+// Mount the board and its existing controls in reading order.
+// The supplied JPG names are reversed for these two identities.
+const goldRole=roles.find(role=>role.id==='prospector'),greenRole=roles.find(role=>role.id==='clown');
+[goldRole.art,greenRole.art]=[greenRole.art,goldRole.art];
+const mainRoot=get('gameMain'),oldContent=document.createElement('div');
+mainRoot.style.setProperty('--identity-back-art',`url("${identityBackArt}")`);
+oldContent.hidden=true;
+while(mainRoot.firstChild)oldContent.append(mainRoot.firstChild);
+mainRoot.append(oldContent);
+const shell=document.createElement('div');shell.className='game-shell';
+shell.innerHTML=`<header class="game-top">
+ <h1 class="game-brand">閾限之間</h1>
+ <div class="game-meta"><span id="mapRound"></span><button id="newGameCompact" class="quiet-button" type="button">重新開始</button></div>
+</header>
+<div class="game-layout">
+ <section class="turn-context" aria-labelledby="activeName">
+  <div class="identity-heading">
+   <img id="activePortrait" alt="">
+   <div class="identity-caption"><h2 id="activeName"></h2><p id="activePosition"></p><p id="currentInstruction" role="status"></p></div>
+  </div>
+ </section>
+ <section class="map-panel" id="mapMount" aria-label="棋盤"></section>
+ <section class="player-controls" aria-labelledby="skillHeading">
+  <div class="skill-heading"><h2 id="skillHeading">身份技能</h2><span id="skillAvailability"></span></div>
+  <div id="skillCopy"></div><div id="currentStates"></div>
+  <div id="activeSkills"></div><div id="extraMount"></div><div id="endMount" hidden></div>
+ </section>
+ <section class="order-block"><h2>行動順序</h2><div id="orderMount"></div></section>
+ <div class="table-scene" aria-hidden="true"></div>
+ <section class="history-block"><h2>歷史記錄</h2><div id="historyMount"></div></section>
+</div>`;
+const tableScene=shell.querySelector('.table-scene');
+mainRoot.append(shell);
+get('mapMount').append(oldContent.querySelector('.boardwrap'));
+get('orderMount').append(get('turnOrder'));get('historyMount').append(get('eventLog'));
+const roleActions={};
+for(const id of ['adventurer','locksmith','prospector','clown']){const box=document.createElement('div');box.className='identity-actions';box.dataset.identity=id;roleActions[id]=box;get('activeSkills').append(box)}
+roleActions.adventurer.append(get('peekAdjacent'));roleActions.locksmith.append(get('lockDeparture'));
+const goldFields=document.createElement('div');goldFields.className='gold-fields';goldFields.append(get('goldTarget').closest('label'),get('goldDir').closest('label'));roleActions.prospector.append(goldFields,get('goldForce'),get('goldExtra'));
+get('extraMount').append(get('takeExtraMove'));get('endMount').append(get('endTurn'));
+get('newGameCompact').onclick=()=>{if(confirm('結束當前對局並重新抽取身份？'))get('resetPawn').click()};
+const skillDescriptions={adventurer:['窺視 · 移動前查看相鄰暗牌，每局 2 次。','避險 · 房間結算前免受一次效果，每局 1 次。'],locksmith:['封鎖 · 移動後鎖住剛離開的房間，每局 3 次。','鎖在你的下個回合開始時解除，強制移動仍可通過。'],prospector:['淘金 · 每實際移動一格獲得 1 金幣。','每回合可選一次：4 金幣移動其他玩家，或 8 金幣額外移動。'],clown:['改骰 · 擲骰後、結算前，可把任意玩家的點數改為指定的 1 至 6 點。','每局可改骰 2 次，每次結果最多改 1 次。']};
+function renderActiveUI(){
+ const p=players[active];if(!p)return;const role=roles[p.role],blocked=abilityDisabled(p);
+ const location=nameAt(p.pos),shownRoom=Object.hasOwn(cardArt,location);
+ get('activeName').textContent=role.name;get('activePortrait').src=role.art;get('activePortrait').alt=role.name;
+ get('activePosition').textContent=rooms[location].name+' · '+roomCoordinate(p.pos);
+ if(tableScene.dataset.location!==location){
+  const previous=tableScene.dataset.location;
+  tableScene.dataset.location=location;
+  tableScene.toggleAttribute('data-revealed',shownRoom);
+  if(shownRoom)tableScene.style.setProperty('--scene-art',`var(--room-print-${location})`);
+  else tableScene.style.removeProperty('--scene-art');
+  tableScene.getAnimations().forEach(animation=>animation.cancel());
+  if(previous&&!motionPreference.matches)tableScene.animate([{opacity:.22,offset:0}],{duration:290,easing:'ease-out'});
+ }
+ get('mapRound').textContent='第 '+roundNumber+' 輪';
+ for(const [id,box] of Object.entries(roleActions))box.hidden=id!==role.id;
+ get('skillCopy').replaceChildren(...skillDescriptions[role.id].map(text=>{const p=document.createElement('p');p.textContent=text;return p}));
+ get('skillAvailability').textContent=blocked?'能力封禁':role.id==='prospector'?p.coins+' 金幣':role.id==='clown'?'剩餘 '+(2-p.rerollsUsed)+' 次':role.id==='locksmith'?'剩餘 '+(3-p.locksUsed)+' 次':'避險剩餘 '+(1-p.cancelUsed)+' 次';
+ get('peekAdjacent').textContent='查看相鄰暗牌 · '+(2-p.peekUsed)+'/2';get('lockDeparture').textContent='鎖住剛離開的房間';get('goldForce').textContent='4 金幣 · 移動他人';get('goldExtra').textContent='8 金幣 · 額外移動';
+ get('takeExtraMove').hidden=!extraAvailable||usedExtra;get('takeExtraMove').textContent='使用額外移動 →';
+ const notes=[];if(blocked)notes.push('技能封禁 · 剩餘 '+Math.max(0,p.disableUntil-p.turns+1)+' 回合');if(p.skipNextHigh)notes.push('下次房間直接觸發 ＞3');if(p.stayPending||p.stayThisTurn)notes.push('下回合停留'.replace('下回合',p.stayThisTurn?'本回合':'下回合'));if(p.downPending||p.downThisTurn)notes.push((p.downThisTurn?'本回合':'下回合')+'只能向下');if(lock?.owner===active)notes.push('房鎖生效中');
+ get('currentStates').replaceChildren(...notes.map(text=>{const s=document.createElement('span');s.textContent=text;return s}));
+ const instruction=winners.length?'對局結束':phase==='resolved'?(extraAvailable&&!usedExtra?'可使用額外移動，或結束回合。':'可以結束回合。'):phase==='await-roll'?'擲骰並結算房間效果。':phase==='extra'?'請選擇相鄰格，進行額外移動。':'選擇有角標的相鄰格。';
+ get('currentInstruction').textContent=instruction;
+ const endTurn=get('endTurn');endTurn.textContent='結束回合';get('endMount').hidden=endTurn.disabled;
+}
+const originalSync=syncMovement;syncMovement=function(note){originalSync(note);renderActiveUI()};
+updateOrderStrip=function(){
+ get('turnOrder').replaceChildren(...turnOrder.map((id,slot)=>{
+  const chip=document.createElement('div'),role=roles[id],acting=id===active&&!winners.length;
+  chip.className='compact-turn';
+  chip.dataset.active=String(acting);
+  if(acting){chip.setAttribute('aria-current','step');chip.style.setProperty('--role',role.color)}
+  chip.innerHTML='<img class="order-portrait" alt=""><span class="order-number"></span><span class="order-name"></span>';
+  chip.querySelector('.order-portrait').src=role.art;
+  chip.querySelector('.order-number').textContent=slot+1;
+  chip.querySelector('.order-name').textContent=role.name;
+  return chip;
+ }));
+};
+renderEvents=function(){get('eventLog').replaceChildren(...events.map(text=>{const p=document.createElement('p');p.textContent=text;return p}));};
+
+// Each arrival owns one result. Closing/reopening cannot grant another roll.
+let diceBusy=false;
+dialog.classList.add('focused-dice');
+dialog.querySelector('.model-head form').remove();
+dialog.querySelector('.model-head .mono').remove();
+get('modelStage').hidden=false;get('modelFoot').hidden=true;
+const encounterSplit=document.createElement('div');encounterSplit.className='encounter-split';
+const roomShowcase=document.createElement('section');roomShowcase.className='room-showcase';roomShowcase.setAttribute('aria-label','當前房間 3D 模型');
+const roomScene=document.createElement('div');roomScene.className='room-scene';
+const sceneHint=document.createElement('p');sceneHint.className='scene-hint';sceneHint.textContent='拖曳旋轉 · 滾輪或雙指縮放';
+const roomConsole=get('roomRollConsole');
+roomShowcase.append(roomScene,sceneHint);encounterSplit.append(roomShowcase,roomConsole);dialog.querySelector('.model-head').after(encounterSplit);
+const cardTransition=document.createElement('div');cardTransition.className='room-card-transition';cardTransition.hidden=true;
+const roomCard=document.createElement('article');roomCard.className='room-reveal-card';
+const cardImage=document.createElement('img');cardImage.className='room-reveal-art';cardImage.alt='';
+const cardPosition=document.createElement('p');cardPosition.className='room-reveal-position';
+roomCard.append(cardImage,cardPosition);cardTransition.append(roomCard);roomScene.append(stage,cardTransition);
+const diceStage=dialog.querySelector('.dice-stage');diceStage.removeAttribute('aria-hidden');diceStage.setAttribute('role','button');diceStage.tabIndex=0;diceStage.setAttribute('aria-label','點選骰子搖出房間命運');
+const diceBody=document.createElement('div');diceBody.className='dice-focus';
+const diceFeedback=document.createElement('div');diceFeedback.className='dice-feedback';diceFeedback.append(get('diceResult'),get('roomRuleReveal'),get('roomTargetControls'));diceBody.append(diceStage,diceFeedback);
+const reaction=document.createElement('details');reaction.className='reaction-details';reaction.innerHTML='<summary>小丑技能 · 修改本次點數</summary>';reaction.append(get('gamblerControls'));diceFeedback.append(reaction,get('adventurerControls'));
+const diceActions=document.createElement('div');diceActions.className='dice-actions';diceActions.append(get('rollDice'),get('executeEffect'),get('returnBoard'));roomConsole.replaceChildren(diceBody,diceActions);
+dialog.addEventListener('cancel',e=>e.preventDefault());
+let roomReveal=null;
+function clearRoomReveal(){
+ const job=roomReveal;
+ if(!job)return;
+ roomReveal=null;
+ clearTimeout(job.minimumTimer);
+ clearTimeout(job.deadlineTimer);
+ job.entry?.cancel();
+ job.cardExit?.cancel();
+ job.fade?.cancel();
+}
+function showRoomCard(kind,index){
+ cardImage.src=cardArt[kind];
+ cardImage.alt=rooms[kind].name+'房間卡';
+ cardPosition.textContent=roomCoordinate(index);
+ cardTransition.hidden=false;
+ stage.inert=true;
+ roomConsole.inert=true;
+}
+function fadeToRoom(job){
+ if(roomReveal!==job||!dialog.open||dialog.dataset.stage!=='card')return;
+ clearTimeout(job.minimumTimer);
+ clearTimeout(job.deadlineTimer);
+ dialog.dataset.stage='morph';
+ const duration=motionPreference.matches?90:300;
+ // Lift the printed image off the shared backing before the model takes focus.
+ job.cardExit=roomCard.animate([
+  {opacity:1},{opacity:0,offset:.34},{opacity:0}
+ ],{id:'room-card-exit',duration,fill:'forwards'});
+ job.fade=cardTransition.animate([
+  {opacity:1},{opacity:.43,offset:.32},{opacity:.11,offset:.65},{opacity:0}
+ ],{duration,fill:'forwards'});
+ job.fade.finished.then(()=>{
+  if(roomReveal!==job||!dialog.open)return;
+  cardTransition.hidden=true;
+  clearRoomReveal();
+  stage.inert=false;
+  roomConsole.inert=false;
+  dialog.dataset.stage=dialog.dataset.result==='true'?'result':'scene';
+  setDieEnabled(dialog.dataset.stage==='scene'&&!get('rollDice').disabled);
+ },()=>{});
+}
+function setDieEnabled(enabled){diceStage.setAttribute('aria-disabled',String(!enabled));diceStage.tabIndex=enabled?0:-1;}
+openRoomModel=function(kind,trigger,index=players[active]?.pos??pawnStart){
+ if(!Object.hasOwn(roomModels,kind)||dialog.open)return;
+ clearRoomReveal();
+ currentModelKind=kind;modelTrigger=trigger;
+ get('modelTitle').textContent=rooms[kind].name;
+ stage.hidden=false;
+ foot.hidden=true;
+ dialog.dataset.result='false';dialog.dataset.stage='card';dialog.dataset.room=kind;
+ reaction.open=false;
+ showRoomCard(kind,index);
+ const origin=trigger?.getBoundingClientRect();
+ dialog.showModal();
+ setupRollConsole(kind);
+ const job={started:performance.now()};
+ roomReveal=job;
+ if(!motionPreference.matches){
+  const frame=roomScene.getBoundingClientRect();
+  const x=origin?Math.max(-50,Math.min(50,(origin.x+origin.width/2-frame.x-frame.width/2)*.15)):0;
+  const y=origin?Math.max(-32,Math.min(32,(origin.y+origin.height/2-frame.y-frame.height/2)*.13)):14;
+  job.entry=roomCard.animate([
+   {transform:`translate(${x}px,${y}px) scale(.91)`,opacity:.68},
+   {transform:'translate(0,0) scale(1)',opacity:1}
+  ],{duration:230,easing:'cubic-bezier(.19,.78,.28,1)'});
+ }
+ job.deadlineTimer=setTimeout(()=>fadeToRoom(job),1040);
+ disposeModel=renderTripoRoom(kind,()=>{
+  if(roomReveal!==job||dialog.dataset.stage!=='card')return;
+  clearTimeout(job.deadlineTimer);
+  const minimum=motionPreference.matches?0:430;
+  job.minimumTimer=setTimeout(()=>fadeToRoom(job),Math.max(0,minimum-(performance.now()-job.started)));
+ });
+};
+revealOnArrival=function(index,afterMove=true){
+ const kind=roundCards.get(index);
+ if(!kind)return;
+ const open=()=>{drawTimer=null;revealedRooms.add(index);refreshTile(index);select(index);drawnKind=kind;openRoomModel(kind,board.children[index],index);};
+ if(afterMove&&!motionPreference.matches)drawTimer=setTimeout(open,pawnTravelMs+90);
+ else open();
+};
+const originalSetup=setupRollConsole;setupRollConsole=function(kind){diceBusy=false;originalSetup(kind);get('diceResult').textContent=pendingRoll===null?'擲出點數，揭曉房間效果':get('diceResult').textContent;get('rollDice').textContent='擲骰子';reaction.hidden=get('gamblerControls').hidden;setDieEnabled(false);};
+const originalShowResult=showRollResult;
+showRollResult=function(value,free=false){
+ originalShowResult(value,free);
+ if(diceValue!==value)setDieValue(value);
+ dialog.dataset.result='true';
+ if(!free||dialog.dataset.stage!=='card')dialog.dataset.stage='result';
+ get('rollDice').hidden=true;get('rollDice').disabled=true;
+ setDieEnabled(false);
+ get('diceResult').textContent=(free?'免擲骰 · ':'')+value+' 點';
+ get('roomRuleReveal').replaceChildren();
+ const band=document.createElement('span');band.className='result-band';band.textContent=value>3?'高點效果 / 4–6':'低點效果 / 1–3';
+ const copy=document.createElement('p');copy.textContent=effectText(currentModelKind,value);
+ get('roomRuleReveal').append(band,copy);
+ get('executeEffect').textContent='下一步 →';
+ reaction.hidden=get('gamblerControls').hidden;
+ if(!free)get('executeEffect').focus();
+};
+function activateDie(){if(dialog.dataset.stage==='scene'&&diceStage.getAttribute('aria-disabled')!=='true')get('rollDice').click()}
+diceStage.addEventListener('click',activateDie);diceStage.addEventListener('keydown',event=>{if((event.key==='Enter'||event.key===' ')&&!event.repeat){event.preventDefault();activateDie()}});
+get('rollDice').onclick=async()=>{if(dialog.dataset.stage!=='scene'||diceBusy||pendingRoll!==null||phase!=='await-roll'||!currentModelKind||get('rollDice').disabled)return;dialog.dataset.stage='rolling';setDieEnabled(false);diceBusy=true;get('rollDice').disabled=true;get('rollDice').textContent='擲骰中…';get('diceResult').textContent='擲骰中…';get('roomRuleReveal').replaceChildren();const value=1+Math.floor(Math.random()*6);pendingRoll=value;await animateDie(value);diceBusy=false;showRollResult(value);};
+get('changeDice').onclick=async()=>{if(dialog.dataset.stage!=='result'||diceBusy||pendingRoll===null||gamblerUsedThisRoll||phase!=='await-roll')return;const clown=players.findIndex(p=>roles[p.role].id==='clown'&&!abilityDisabled(p)&&p.rerollsUsed<2);if(clown<0)return;diceBusy=true;players[clown].rerollsUsed++;gamblerUsedThisRoll=true;get('changeDice').disabled=true;get('executeEffect').disabled=true;dialog.dataset.stage='rolling';get('diceResult').textContent='擲骰中…';const value=Number(get('gamblerValue').value);await animateDie(value);diceBusy=false;showRollResult(value);logEvent('小丑使用改骰，將點數改為 '+value+'。');syncMovement();get('changeDice').disabled=false;};
+dialog.addEventListener('close',()=>{
+ clearRoomReveal();
+ cardTransition.hidden=true;
+ stage.inert=false;
+ roomConsole.inert=false;
+ dialog.dataset.stage='';
+});
+get('executeEffect').onclick=async()=>{
+ if(dialog.dataset.stage!=='result'||diceBusy||pendingRoll===null||phase!=='await-roll')return;
+ get('executeEffect').disabled=true;
+ resolveRoomEffect();
+ if(winners.length)return;
+ get('returnBoard').hidden=true;
+ dialog.dataset.stage='leaving';
+ roomConsole.inert=true;
+ if(!motionPreference.matches){
+  const fade=dialog.animate([{opacity:1},{opacity:0}],{duration:156,easing:'ease-in',fill:'forwards'});
+  await fade.finished.catch(()=>{});
+  fade.cancel();
+ }
+ if(dialog.open&&dialog.dataset.stage==='leaving'){
+  dialog.close();
+  syncMovement();
+  get('endTurn').focus();
+ }
+};
+get('returnBoard').hidden=true;
+
+
+// Frame the actual model bounds instead of using a shared automatic orbit.
+function frameRoomModel(viewer,kind){
+ const views={pool:[-35,55],urban:[-35,58],retro:[-35,58],cyber:[35,60],y2k:[-35,55]};
+ const [theta,phi]=views[kind]||[-35,58],t=theta*Math.PI/180,p=phi*Math.PI/180;
+ const size=viewer.getDimensions(),center=viewer.getBoundingBoxCenter();
+ const normal=[Math.sin(p)*Math.sin(t),Math.cos(p),Math.sin(p)*Math.cos(t)],right=[Math.cos(t),0,-Math.sin(t)],up=[-Math.cos(p)*Math.sin(t),Math.sin(p),-Math.cos(p)*Math.cos(t)];
+ const fit=()=>{if(!viewer.isConnected)return;const rect=viewer.getBoundingClientRect();if(rect.width<1||rect.height<1)return;const v=Math.tan(15*Math.PI/180),h=v*rect.width/rect.height;let distance=0;for(const x of [-size.x/2,size.x/2])for(const y of [-size.y/2,size.y/2])for(const z of [-size.z/2,size.z/2]){const c=[x,y,z],dot=a=>a.reduce((n,b,i)=>n+b*c[i],0);distance=Math.max(distance,dot(normal)+Math.abs(dot(up))/v,dot(normal)+Math.abs(dot(right))/h)}viewer.cameraTarget=`${center.x}m ${center.y}m ${center.z}m`;viewer.cameraOrbit=`${theta}deg ${phi}deg ${distance*1.06}m`;viewer.jumpCameraToGoal();};
+ requestAnimationFrame(()=>requestAnimationFrame(fit));
+ // Only fit on viewport changes; dragging/zooming stays under the player's control.
+ let last='';const observer=new ResizeObserver(()=>{const r=viewer.getBoundingClientRect(),key=Math.round(r.width)+':'+Math.round(r.height);if(key!==last){last=key;fit()}});observer.observe(viewer);
+ dialog.addEventListener('close',()=>observer.disconnect(),{once:true});
+}
+
+
+
+renderDrawCards();resetIntro();
+// Keep game state language-independent; localize only presentation text and accessible labels.
+let uiLanguage='zh';try{uiLanguage=localStorage.getItem('thresholds.language')==='en'?'en':'zh'}catch{}
+const englishCopy={
+'拖曳標題列查看地圖':'Drag the title bar to view the map','視窗回到中央':'Center this window',
+'閾限之間':'Between Thresholds',
+'洗牌決定這一局的行動順序。翻牌後，點選身份牌查看能力。':'Shuffle to set the turn order. Select a revealed identity to view its abilities.',
+'本局行動順序 · ':'Turn order · ', '本局順序 ':'Turn order ',
+'洗牌並翻開身份牌':'Shuffle & reveal identities','按此順序進入棋盤 ↗':'Enter the board ↗',
+'重新開始':'New game','探索地圖':'Explore the map','行動順序':'Turn order','歷史記錄':'History','當前玩家':'Current player','身份技能':'Abilities','當前狀態':'Status',
+'選擇亮起的相鄰格，進入房間。':'Choose a highlighted adjacent space to enter a room.',
+'結束當前對局並重新抽取身份？':'End this game and draw new identities?',
+'窺視 · 移動前查看相鄰暗牌，每局 2 次。':'Scout · Before moving, inspect adjacent hidden rooms. Twice per game.',
+'避險 · 房間結算前免受一次效果，每局 1 次。':'Evade · Ignore a room effect on yourself before it resolves. Once per game.',
+'封鎖 · 移動後鎖住剛離開的房間，每局 3 次。':'Lock · After moving, lock the room you just left. Three times per game.',
+'鎖在你的下個回合開始時解除，強制移動仍可通過。':'The lock expires at the start of your next turn. Forced movement can pass through.',
+'淘金 · 每實際移動一格獲得 1 金幣。':'Collect · Gain 1 coin per space actually moved.',
+'每回合可選一次：4 金幣移動其他玩家，或 8 金幣額外移動。':'Once per turn: spend 4 coins to move another player, or 8 coins for an extra move.',
+'改骰 · 擲骰後、結算前，可把任意玩家的點數改為指定的 1 至 6 點。':'Fix the die · After any player rolls and before the effect resolves, change the result to any value from 1 to 6.',
+'每局可改骰 2 次，每次結果最多改 1 次。':'Twice per game. Each result can only be changed once.',
+'每局兩次：在正常移動前，偷偷查看上下左右相鄰最多四格暗牌。每局一次：房間效果結算時，取消該效果對自己的影響。':'Twice per game, before your normal move, secretly inspect up to four orthogonally adjacent hidden rooms. Once per game, cancel a room effect on yourself before it resolves.',
+'每實際移動一格獲得一枚金幣，強制移動也計算。正常回合效果結算後，每回合可花 4 金幣強制其他玩家走一格，或花 8 金幣獲得額外移動，二選一。':'Gain 1 coin per space actually moved, including forced movement. After resolving a room, once per turn choose either to spend 4 coins to force another player to move one space, or 8 coins to gain an extra move.',
+'每局最多三次：正常移動後，可鎖住剛離開的普通房間。鎖持續到鎖匠下個正常回合開始；強制移動仍可進入。':'Up to three times per game, after a normal move, lock the ordinary room you just left. The lock lasts until your next normal turn begins. Forced movement can still enter.',
+'每局最多兩次，可在任意玩家擲骰後、結算前，把點數改為指定的 1 至 6 點。':'Up to twice per game, after any player rolls and before the effect resolves, change the result to any chosen value from 1 to 6.',
+'所有玩家向下強制移動一格，無法移動者停留。':'Force all players one space down. Players who cannot move stay in place.',
+'你下一次進入普通房間時免擲骰，直接觸發該房間高點效果，然後消耗此狀態。再次獲得時刷新狀態。':'The next time you resolve an ordinary room, skip the roll and apply its high result. Then consume this status. Gaining it again refreshes it.',
+'強制回到上一個正常回合結束時所在格；若已在該格則停留。首輪以入口為準。':'Return to the space where your previous normal turn ended. If already there, stay. On your first turn, return to the entrance.',
+'獲得一次當輪額外移動；當輪已經獲得過則不再獲得。':'Gain one extra move this turn. You cannot gain another extra move during the same turn.',
+'所有玩家向左強制移動一格，無法移動者停留。':'Force all players one space left. Players who cannot move stay in place.',
+'選擇一名其他玩家：其下個正常回合不能移動，留在屆時房間重新擲骰結算。':'Choose another player. On their next normal turn they stay in their room and roll again to resolve it.',
+'自己向下強制移動一格，無法移動者停留。':'Move yourself one space down. If you cannot move, stay in place.',
+'選擇一名其他玩家：其下個正常回合只能向下移動；不能向下時留在當前房間重新擲骰。':'Choose another player. On their next normal turn they may only move down. If unable to do so, they stay and roll for their current room.',
+'封禁自己的身份能力，持續至自己接下來的兩個正常回合結束。':'Disable your abilities until the end of your next two normal turns.',
+'封禁一名其他玩家的身份能力，持續至其接下來的兩個正常回合結束。封禁不疊加或延長。':'Disable another player’s abilities until the end of their next two normal turns. This cannot stack or extend an existing disable.',
+'池核空間':'Poolrooms','千禧年空間':'Y2K Space','怪談空間':'Urban Legend','賽博朋克空間':'Cyberpunk','復古未來主義空間':'Retrofuture',
+'冒險家':'Adventurer','淘金客':'Prospector','鎖匠':'Locksmith','小丑':'Clown',
+'能力封禁':'Abilities disabled','鎖住剛離開的房間':'Lock the room you left','查看相鄰暗牌 · ':'Inspect adjacent rooms · ',
+'4 金幣 · 移動他人':'4 coins · Move another player','8 金幣 · 額外移動':'8 coins · Extra move','使用額外移動 →':'Use extra move →',
+'技能封禁 · 剩餘 ':'Abilities disabled · Turns left: ','下次房間直接觸發 ＞3':'Next room: automatic high result',
+'下回合停留':'Stay next turn','本回合停留':'Stay this turn','下回合只能向下':'Next turn: down only','本回合只能向下':'This turn: down only','房鎖生效中':'Room lock active',
+'對局結束':'Game over','可使用額外移動，或結束回合。':'Use your extra move, or end your turn.',
+'可以結束回合。':'You may end your turn.','擲骰並結算房間效果。':'Resolve the room roll to continue.',
+'請選擇相鄰格，進行額外移動。':'Choose an adjacent space for your extra move.','選擇亮起的相鄰格移動。':'Choose a highlighted adjacent space.','選擇有角標的相鄰格。':'Move to an adjacent marked space.',
+'結束回合':'End turn','結束回合 →':'End turn →','行動中':'NOW','待命':'Waiting','強制移動目標':'Target player','方向':'Direction',
+'ROOM ENCOUNTER / 房間遭遇':'ROOM ENCOUNTER','當前房間 3D 模型':'Current room 3D model','房間現場 / 3D':'ROOM SCENE / 3D',
+'拖曳旋轉 · 滾輪或雙指縮放':'Drag to rotate · Scroll or pinch to zoom',
+'房間牌揭曉':'ROOM CARD REVEALED','點選骰子搖出房間命運':'Click the die to reveal the room’s fate',
+'小丑技能 · 修改本次點數':'Clown ability · Change this result','擲出點數，揭曉房間效果':'Roll to reveal the room effect',
+'擲骰子':'Roll the die','擲骰中…':'Rolling…','高點效果 / 4–6':'HIGH RESULT / 4–6','低點效果 / 1–3':'LOW RESULT / 1–3','下一步 →':'Next →','免擲骰 · ':'Automatic · ',
+'指定玩家':'Choose a player','改為 ':'Set to ','使用一次改骰':'Use ability','本局改骰機會已用完':'No die changes remaining',
+'已選擇：免受此效果 · 再點取消選擇':'Evade selected · Click again to undo',
+'冒險家：取消本次效果對自己生效':'Adventurer: ignore this effect on yourself',
+'每局一次 · 其他玩家仍照常受影響':'Once per game · Other players are still affected',
+'正在載入 Tripo 模型…':'Loading room model…','這個瀏覽器無法顯示模型。可用視窗下方連結下載 GLB。':'This browser could not display the model. You can still roll and resolve the room.',
+'的 Tripo 模型':' 3D model','下載 GLB':'Download GLB','身份檔案':'Identity profile','人物立繪':'character artwork','身份牌背面':'Identity card back','身份牌':' identity card',
+'關閉 ×':'Close ×','收起 ×':'Close ×','相鄰暗牌':'Adjacent hidden rooms','相鄰格沒有普通房間牌':'No ordinary rooms are adjacent.',
+'你只獲得情報；房間牌仍保持背面，進入時才翻開。':'For your eyes only. The rooms remain hidden until a player enters.',
+'重新抽身份 · 再來一局':'Draw new identities · Play again',
+'新局開始，次序：':'New game. Order: ',
+'冒險家查看了周圍最多四間房，暗牌仍保持原樣。':'Adventurer inspected adjacent rooms. The cards remain hidden.',
+'小丑使用改骰，將點數改為 ':'Clown changed the die to ',
+'冒險家取消了 ':'Adventurer ignored the effect of ',' 對自己的效果。':' on themself.',
+'池核高點效果被取消。':'Poolrooms high effect cancelled.','池核高點：':'Poolrooms high: ',' 獲得下次免擲骰高點狀態。':' gains an automatic high result for their next room.',
+'池核低點：所有棋子向下強制移動。':'Poolrooms low: all players move down.',
+'Y2K 高點：額外移動已用過。':'Y2K high: extra move already used.','Y2K 高點效果被冒險家取消。':'Y2K high effect cancelled by Adventurer.',
+'Y2K 回退效果被冒險家取消。':'Y2K return cancelled by Adventurer.','Y2K 高點：':'Y2K high: ',' 獲得一次額外移動。':' gains an extra move.',
+'Y2K 低點：':'Y2K low: ',' 強制回到上個正常回合結束格。':' returns to their previous turn’s ending space.',
+'怪談高點：':'Urban Legend high: ',' 下個正常回合留在房間重擲。':' must stay and roll in their room next turn.',
+'怪談低點：所有棋子向左強制移動。':'Urban Legend low: all players move left.',
+'賽博朋克高點：':'Cyberpunk high: ',' 下個正常回合只能向下。':' can only move down next turn.',
+'賽博朋克下墜被冒險家取消。':'Cyberpunk fall cancelled by Adventurer.','賽博朋克低點：自己向下強制移動。':'Cyberpunk low: move yourself down.',
+'復古未來：':'Retrofuture: ',' 的身份能力封禁兩個正常回合。':' has their abilities disabled for two normal turns.','復古未來封禁被冒險家取消。':'Retrofuture disable cancelled by Adventurer.',
+'鎖匠下個正常回合開始，解除 ':'Locksmith’s turn begins. Unlocked: ',' 的鎖。':'.','鎖匠鎖住 ':'Locksmith locked ',
+'，持續至下個鎖匠正常回合開始。':', until the start of their next normal turn.',
+'淘金客花 4 金幣，強制 ':'Prospector spent 4 coins to move ','移動一格。':' one space.',
+' 同時抵達出口':' reached the exit together','率先抵達出口，遊戲結束。':' reached the exit first. Game over.',
+'率先抵達出口':' reached the exit first','結算完成。':'Resolved. ','獲勝。':' wins.',
+'5 行 5 列房間棋盤':'5 by 5 room board','棋盤':'Board','入口':'Entrance','出口':'Exit','未知空間':'Unknown room','房間卡':'room card',
+'避險剩餘 ':'Evades left: ','剩餘 ':'Uses left: ',' 金幣':' coins',' 次':'',' 回合':' turns',' 點':'',' 分':' pts',
+' 向':' toward ','：':': ','（':' (','）':')','。':'.',
+'上':'Up','下':'Down','左':'Left','右':'Right'
+};
+const translatedPhrases=Object.keys(englishCopy).sort((a,b)=>b.length-a.length);
+function translateUI(value){
+ if(uiLanguage!=='en'||!/[\u3400-\u9fff]/.test(value))return value;
+ if(Object.hasOwn(englishCopy,value))return englishCopy[value];
+ let text=value.replace(/第\s*(\d+)\s*輪/g,'Round $1').replace(/(\d+)\s*行\s*(\d+)\s*列/g,'Row $1 · Col $2');
+ // Long phrases take precedence; replacements do not change internal game objects.
+ for(const phrase of translatedPhrases)text=text.split(phrase).join(englishCopy[phrase]);
+ return text;
+}
+const languageBar=document.createElement('div');languageBar.className='language-switch';languageBar.setAttribute('role','group');languageBar.dataset.i18nIgnore='true';
+languageBar.innerHTML='<button type="button" data-language="zh" lang="zh-Hant">繁體中文</button><button type="button" data-language="en" lang="en">English</button>';
+document.querySelector('.intro-inner').prepend(languageBar);
+const originalText=new WeakMap(),originalAttributes=new WeakMap();
+function localizeText(node){if(node.parentElement?.closest('script,style,[data-i18n-ignore]'))return;const previous=originalText.get(node);const source=previous&&node.nodeValue===previous.output?previous.source:node.nodeValue;const output=translateUI(source);if(node.nodeValue!==output)node.nodeValue=output;originalText.set(node,{source,output});}
+function localizeElement(el){if(el.closest('[data-i18n-ignore]'))return;let records=originalAttributes.get(el)||{};for(const attr of ['aria-label','alt','title']){if(!el.hasAttribute(attr))continue;const value=el.getAttribute(attr),prev=records[attr],source=prev&&value===prev.output?prev.source:value,output=translateUI(source);if(value!==output)el.setAttribute(attr,output);records[attr]={source,output}}originalAttributes.set(el,records);}
+function localizeTree(root){if(root.nodeType===Node.TEXT_NODE){localizeText(root);return}if(root.nodeType!==Node.ELEMENT_NODE||root.matches('script,style,[data-i18n-ignore]'))return;localizeElement(root);const walker=document.createTreeWalker(root,NodeFilter.SHOW_ELEMENT|NodeFilter.SHOW_TEXT);while(walker.nextNode()){const n=walker.currentNode;if(n.nodeType===Node.TEXT_NODE)localizeText(n);else localizeElement(n)}}
+const uiObserver=new MutationObserver(records=>{uiObserver.disconnect();for(const record of records){if(record.type==='characterData')localizeText(record.target);else if(record.type==='attributes')localizeElement(record.target);else for(const node of record.addedNodes)localizeTree(node)}observeUI();});
+function observeUI(){uiObserver.observe(document.body,{subtree:true,childList:true,characterData:true,attributes:true,attributeFilter:['aria-label','alt','title']});}
+function setUILanguage(language){uiLanguage=language==='en'?'en':'zh';try{localStorage.setItem('thresholds.language',uiLanguage)}catch{}uiObserver.disconnect();languageBar.setAttribute('aria-label',uiLanguage==='en'?'Language':'語言');document.documentElement.lang=uiLanguage==='en'?'en':'zh-Hant';document.title=uiLanguage==='en'?'Between Thresholds — ESCAPE':'ESCAPE — 閾限之間';languageBar.querySelectorAll('button').forEach(button=>button.setAttribute('aria-pressed',String(button.dataset.language===uiLanguage)));localizeTree(document.body);observeUI();}
+languageBar.addEventListener('click',event=>{const button=event.target.closest('[data-language]');if(button)setUILanguage(button.dataset.language)});
+get('newGameCompact').onclick=()=>{if(confirm(translateUI('結束當前對局並重新抽取身份？')))get('resetPawn').click()};
+setUILanguage(uiLanguage);
+
+
+const horrorControlTargets=':is(.deal-actions,.identity-actions,.dice-actions,.gambler-controls,.adventurer-controls) button, .model-close, #takeExtraMove, #endTurn, #playAgain';
+document.querySelectorAll(horrorControlTargets).forEach(control=>control.classList.add('horror-control'));
+
+const impactTimers=new WeakMap();
+document.addEventListener('click',event=>{
+ const target=event.target.closest?.('button.horror-control:not(:disabled)');
+ if(!target||motionPreference.matches)return;
+ clearTimeout(impactTimers.get(target));
+ target.classList.remove('control-impact');
+ void target.offsetWidth;
+ target.classList.add('control-impact');
+ impactTimers.set(target,setTimeout(()=>target.classList.remove('control-impact'),160));
+},true);
+
+// Decorative effects never intercept board or model interactions.
+const mapSurface=board.closest('.boardwrap');
+const fragmentLayer=document.createElement('div');
+fragmentLayer.className='map-fragments';
+fragmentLayer.setAttribute('aria-hidden','true');
+
+// Uneven sizes and phases follow the scuffed ink and dust in the board art.
+for(let i=0;i<28;i++){
+ const shard=document.createElement('i');
+ const dust=i%3!==0;
+ const duration=(dust?18:13)+(i*7)%11;
+ const size=dust?2+(i*13)%4:5+(i*13)%5;
+ const opacity=dust ? .36+(i%4)*.07 : .56;
+ shard.className='map-fragment';
+ shard.dataset.tone=dust?(i%5===0?'chalk':'ash'):'oxide';
+ shard.style.cssText=`
+  --start:${(i*37)%101-2}%;
+  --duration:${duration}s;
+  --delay:${-(i*7.35%duration)}s;
+  --drift:${22+(i*43)%86}px;
+  --size:${size}px;
+  --roll:${(i*61)%140-70}deg;
+  --ink-opacity:${opacity};`;
+ fragmentLayer.append(shard);
+}
+mapSurface.append(fragmentLayer);
+
+let mapOnScreen=false;
+function syncMapMotion(){mapSurface.classList.toggle('map-motion-paused',!mapOnScreen||document.hidden)}
+syncMapMotion();
+new IntersectionObserver(([entry])=>{
+ mapOnScreen=entry.isIntersecting;
+ syncMapMotion();
+}).observe(mapSurface);
+document.addEventListener('visibilitychange',syncMapMotion);
+
+const displacedFlecks=[[17,-18,3],[34,-9,4],[38,10,5],[21,21,3],[9,-26,3],[27,27,2]];
+board.addEventListener('click',event=>{
+ const tile=event.target.closest('.cell.can-move');
+ if(!tile||tile.disabled||motionPreference.matches)return;
+ const from=players[active].pos,to=Array.prototype.indexOf.call(board.children,tile);
+ const across=Math.sign(to%5-from%5),down=Math.sign(Math.floor(to/5)-Math.floor(from/5));
+ const tileBox=tile.getBoundingClientRect(),surfaceBox=mapSurface.getBoundingClientRect();
+ const x=tileBox.left-surfaceBox.left+tileBox.width*.5;
+ const y=tileBox.top-surfaceBox.top+tileBox.height*.7;
+ const scale=Math.max(.72,Math.min(1.2,tileBox.width/102));
+ displacedFlecks.forEach(([forward,side,size],i)=>{
+  const dx=(forward*across-side*down)*scale;
+  const dy=(forward*down+side*across)*scale;
+  const fleck=document.createElement('i');
+  fleck.className='map-fleck';
+  fleck.dataset.tone=i%2===0?'oxide':'chalk';
+  fleck.style.cssText=`left:${x+dx*.15}px;top:${y+dy*.15}px;--size:${size*scale}px`;
+  fragmentLayer.append(fleck);
+  const flight=fleck.animate([
+   {transform:'translate(0,0) rotate(-14deg)',opacity:0},
+   {opacity:.84,offset:.23},
+   {transform:`translate(${dx}px,${dy}px) rotate(${31+i*11}deg)`,opacity:0}
+  ],{delay:pawnTravelMs-118+i*6,duration:215+i*18,easing:'cubic-bezier(.18,.58,.35,1)'});
+  const remove=()=>fleck.remove();
+  flight.finished.then(remove,remove);
+ });
+},true);
+function chainArtwork(className,portrait=false){
+ const svg=document.createElementNS(svgNS,'svg');
+ svg.setAttribute('viewBox',portrait?'0 0 100 178':'0 0 100 100');
+ svg.setAttribute('preserveAspectRatio',portrait?'xMidYMid meet':'none');
+ svg.setAttribute('class',className);
+ svg.setAttribute('aria-hidden','true');
+ const centerY=portrait?102:50;
+ const reach=portrait?110:72;
+ const scale=portrait?.64:1;
+ for(const angle of portrait?[36,-31]:[38,-38]){
+  const strand=document.createElementNS(svgNS,'g');
+  strand.setAttribute('transform',`translate(50 ${centerY}) rotate(${angle}) scale(${scale})`);
+  if(portrait)strand.setAttribute('opacity','.78');
+  for(let x=-reach,i=0;x<=reach;x+=10,i++){
+   const link=document.createElementNS(svgNS,'rect');
+   link.setAttribute('x',x);
+   link.setAttribute('y',i%2?-2.4:-3.4);
+   link.setAttribute('width','15');
+   link.setAttribute('height',i%2?'4.8':'6.8');
+   link.setAttribute('rx','3.1');
+   link.setAttribute('fill','#17191ac9');
+   link.setAttribute('stroke',i%2?'#787b79':'#bbb5a7');
+   link.setAttribute('stroke-width','1.6');
+   strand.append(link);
+  }
+  svg.append(strand);
+ }
+ const lock=document.createElementNS(svgNS,'g');
+ lock.innerHTML='<path d="M43 47v-7a7 7 0 0 1 14 0v7" fill="none" stroke="#c6b99b" stroke-width="4"/><rect x="39" y="46" width="22" height="20" rx="2" fill="#292923" stroke="#ad9873" stroke-width="2"/><circle cx="50" cy="54" r="2.5" fill="#d3c6a9"/><path d="M50 56v4" stroke="#d3c6a9" stroke-width="2"/>';
+ if(portrait)lock.setAttribute('transform',`translate(50 ${centerY}) scale(.84) translate(-50 -50)`);
+ svg.append(lock);
+ return svg;
+}
+const portraitCover=document.createElement('span');portraitCover.className='portrait-restraint';get('activePortrait').before(portraitCover);portraitCover.append(get('activePortrait'),chainArtwork('portrait-chain',true));
+get('characterModel').append(chainArtwork('detail-chain',true));
+for(const piece of pieces){
+ const artwork=chainArtwork('pawn-chain');
+ artwork.setAttribute('x','11');artwork.setAttribute('y','17');
+ artwork.setAttribute('width','32');artwork.setAttribute('height','42');
+ piece.querySelector('.pawn-number').before(artwork);
+}
+function hasSkillSeal(p){return !!p&&p.disableUntil>0&&p.turns<=p.disableUntil}
+function syncRestraints(){
+ portraitCover.classList.toggle('ability-bound',hasSkillSeal(players[active]));
+ pieces.forEach((piece,id)=>piece.classList.toggle('ability-bound',hasSkillSeal(players[id])));
+ for(const tile of board.querySelectorAll('.cell')){const sealed=tile.classList.contains('locked');if(sealed&&!tile.querySelector('.room-chain'))tile.append(chainArtwork('room-chain'));if(!sealed)tile.querySelector('.room-chain')?.remove();}
+}
+const syncBeforeAtmosphere=syncMovement;
+syncMovement=function(note){
+ const previous=pieces.find(piece=>piece.dataset.active==='true');
+ const next=winners.length?null:pieces[active];
+ const switching=previous!==next;
+ const settling=switching&&mapOnScreen&&!motionPreference.matches
+  ? previous?.querySelector('.pawn-face') : null;
+ const drift=settling&&getComputedStyle(settling).transform;
+ if(switching){
+  next?.querySelector('.pawn-face').getAnimations().find(animation=>animation.id==='pawn-land')?.cancel();
+ }
+ syncBeforeAtmosphere(note);
+ // Preserve the live bob offset while the just-released chip returns to the board.
+ if(drift&&drift!=='none'){
+  settling.animate([{transform:drift},{transform:'translateY(0)'}],{
+   id:'pawn-land',duration:250,easing:'cubic-bezier(.19,.76,.32,1)'
+  });
+ }
+ syncRestraints();
+};
+const characterBeforeRestraints=openCharacter;openCharacter=function(id,trigger){characterBeforeRestraints(id,trigger);get('characterModel').classList.toggle('ability-bound',!mainRoot.hidden&&hasSkillSeal(players[id]));};
+
+// The title bar moves only the encounter window; WebGL controls keep their gestures.
+const dragHead=dialog.querySelector('.model-head');dragHead.classList.add('drag-handle');
+const windowControls=document.createElement('div');windowControls.className='window-controls';
+const dragNote=document.createElement('span');dragNote.textContent='拖曳標題列查看地圖';
+const centerButton=document.createElement('button');centerButton.type='button';centerButton.className='center-window';centerButton.textContent='↺';centerButton.title='視窗回到中央';centerButton.setAttribute('aria-label','視窗回到中央');windowControls.append(dragNote,centerButton);dragHead.append(windowControls);
+function placeEncounter(x,y){const r=dialog.getBoundingClientRect();dialog.style.left=Math.max(100-r.width,Math.min(innerWidth-100,x))+'px';dialog.style.top=Math.max(0,Math.min(innerHeight-48,y))+'px';}
+function centerEncounter(){if(!dialog.open)return;dialog.classList.add('window-positioned');const r=dialog.getBoundingClientRect();placeEncounter((innerWidth-r.width)/2,Math.max(10,(innerHeight-r.height)/2))}
+centerButton.onclick=centerEncounter;
+let dragSession=null;
+dragHead.addEventListener('pointerdown',event=>{if(event.button!==0||event.target.closest('button,a,input,select'))return;const r=dialog.getBoundingClientRect();dragSession={id:event.pointerId,x:event.clientX,y:event.clientY,left:r.left,top:r.top};dragHead.setPointerCapture(event.pointerId);dialog.classList.add('window-dragging');event.preventDefault()});
+dragHead.addEventListener('pointermove',event=>{if(!dragSession||event.pointerId!==dragSession.id)return;placeEncounter(dragSession.left+event.clientX-dragSession.x,dragSession.top+event.clientY-dragSession.y)});
+function endWindowDrag(event){if(!dragSession||event.pointerId!==dragSession.id)return;dragSession=null;dialog.classList.remove('window-dragging');if(dragHead.hasPointerCapture(event.pointerId))dragHead.releasePointerCapture(event.pointerId)}
+for(const eventName of ['pointerup','pointercancel','lostpointercapture'])dragHead.addEventListener(eventName,endWindowDrag);
+dragHead.addEventListener('dblclick',event=>{if(!event.target.closest('button'))centerEncounter()});
+const openBeforeDragging=openRoomModel;openRoomModel=function(...args){const wasOpen=dialog.open;openBeforeDragging(...args);if(!wasOpen&&dialog.open)centerEncounter()};
+dialog.addEventListener('close',()=>{dragSession=null;dialog.classList.remove('window-dragging','window-positioned');dialog.style.removeProperty('left');dialog.style.removeProperty('top')});
+window.addEventListener('resize',()=>{if(dialog.open)centerEncounter()});
+
+// Tilt only the artwork; the pointer target and identity caption remain stable.
+const tiltDeck=get('roleDeck');
+function prepareIdentityTilt(){
+ for(const card of tiltDeck.querySelectorAll('.identity-card:not([data-tilt-ready])')){
+  card.dataset.tiltReady='true';
+  const surface=document.createElement('span');surface.className='identity-tilt-surface';
+  surface.append(...card.querySelectorAll('.card-face'));card.prepend(surface);
+  let frame=0,px=0,py=0;
+  function resetTilt(){cancelAnimationFrame(frame);frame=0;card.classList.remove('tilt-tracking');surface.style.removeProperty('--tilt-x');surface.style.removeProperty('--tilt-y')}
+  card.addEventListener('pointermove',event=>{
+   if(event.pointerType!=='mouse'||motionPreference.matches||document.querySelector('dialog[open]'))return;
+   const rect=card.getBoundingClientRect();
+   px=Math.max(-1,Math.min(1,2*(event.clientX-rect.left)/rect.width-1));
+   py=Math.max(-1,Math.min(1,2*(event.clientY-rect.top)/rect.height-1));
+   if(frame)return;
+   frame=requestAnimationFrame(()=>{frame=0;if(!card.isConnected)return;card.classList.add('tilt-tracking');surface.style.setProperty('--tilt-x',(-py*14).toFixed(2)+'deg');surface.style.setProperty('--tilt-y',(px*18).toFixed(2)+'deg')});
+  });
+  for(const name of ['pointerleave','pointercancel','click','blur'])card.addEventListener(name,resetTilt);
+ }
+}
+prepareIdentityTilt();
+new MutationObserver(prepareIdentityTilt).observe(tiltDeck,{childList:true});
+function clearIdentityTilts(){for(const card of tiltDeck.querySelectorAll('.tilt-tracking'))card.dispatchEvent(new Event('pointerleave'))}
+window.addEventListener('blur',clearIdentityTilts);
+motionPreference.addEventListener('change',clearIdentityTilts);
+
+
+</script></body></html>

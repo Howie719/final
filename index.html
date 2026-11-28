@@ -1,0 +1,402 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Escape is a tabletop and browser game about what happens when a familiar square holds a different room.">
+  <meta name="theme-color" content="#141012">
+  <title>Escape · Liminal Archive</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="notes.js" defer></script>
+  <script src="game.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#slide-content">Skip to presentation</a>
+  <header class="site-header">
+    <a href="#1" class="brand" aria-label="Escape, first page"><span class="brand-mark" aria-hidden="true"></span> Escape</a>
+    <span class="edition">SM6311B / FINAL PROJECT</span>
+    <div class="toolbar">
+      <a class="button quiet" href="#11" data-prototype-open>B2 demo</a>
+      <button class="quiet" id="full" type="button">Fullscreen <span aria-hidden="true">↗</span></button>
+    </div>
+  </header>
+
+  <main id="slide-content" tabindex="-1">
+    <section class="slide hero" data-page="1" data-title="Escape" aria-labelledby="title-1">
+      <div class="hero-copy">
+        <p class="eyebrow">Tabletop and browser game / Up to four players</p>
+        <h1 id="title-1">Escape</h1>
+        <p class="lead">What happens when a familiar square can contain a different room?</p>
+        <div class="actions">
+          <a class="button primary" href="#2">Begin presentation <span aria-hidden="true">→</span></a>
+          <a class="button" href="game/">Play the full game</a>
+          <a class="button" href="#11" data-prototype-open>Try the B2 sequence</a>
+        </div>
+      </div>
+      <figure class="intro-media" data-interactive>
+        <figcaption id="intro-title"><span>Game introduction</span><span>01:48</span></figcaption>
+        <video id="intro" width="1080" height="1080" controls playsinline preload="metadata" poster="assets/intro-poster.jpg" aria-labelledby="intro-title">
+          <source src="assets/introduction.mp4" type="video/mp4">
+          <a href="assets/introduction.mp4">Open the introduction video</a>
+        </video>
+      </figure>
+      <div class="key-art" aria-label="Game key art">
+        <figure><img src="assets/key-art-square.webp" alt="Red escape signage crosses a dark collage of concrete passageways" width="1560" height="1560"><figcaption>Key art 01</figcaption></figure>
+        <figure><img src="assets/key-art-portrait.webp" alt="Layered black typography and a silhouetted face on a red poster" width="896" height="1600"><figcaption>Key art 02</figcaption></figure>
+      </div>
+    </section>
+
+    <section class="slide" data-page="2" data-title="Nøtel" aria-labelledby="title-2" hidden>
+      <div class="split case-layout">
+        <div>
+          <p class="eyebrow">A / Case study</p>
+          <h2 id="title-2">Nøtel</h2>
+          <p class="subtitle">Lawrence Lek with Kode9</p>
+          <p class="lead">A luxury hotel runs on automated decisions.</p>
+          <p>Lek built a game environment, architecture and video for the fictional hotel. Kode9 made its sound and music. The installation surrounds visitors with the promise of hospitality while the hotel’s systems collect guest data.</p>
+          <div class="annotation"><span class="label">Design translation</span><p>A doorway stays where you remember it. The system can change the room behind it.</p></div>
+          <a class="source" href="https://www.lawrencelek.com/works/notel" target="_blank" rel="noopener">Artist’s project page ↗</a>
+        </div>
+        <figure class="case-figure">
+          <img src="assets/notel.jpg" alt="A green-lit Nøtel installation with a circular structure and hotel screens">
+          <figcaption>Lawrence Lek with Kode9, <cite>Nøtel</cite> (2018–). Installation image from the artist’s project page.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="slide" data-page="3" data-title="Who can see the room?" aria-labelledby="title-3" hidden>
+      <div class="split board-layout">
+        <div>
+          <p class="eyebrow">A / Rules and spatial uncertainty</p>
+          <h2 id="title-3">Who can see<br>the room?</h2>
+          <p class="lead">Twenty-three ordinary rooms start face down.</p>
+          <ul class="line-list">
+            <li><strong>Normal move.</strong> Take one orthogonal step. Entering an ordinary room makes it public and normally calls for a die roll.</li>
+            <li><strong>Private knowledge.</strong> The Adventurer can look at adjacent cards before moving.</li>
+            <li><strong>Exit.</strong> The first pawn to reach E5 wins. Start stays at A1.</li>
+          </ul>
+          <p class="reading">Bogna Konior’s <cite>The Dark Forest Theory of the Internet</cite> (2020, pp. 10, 14–16) frames exposure as a risk. Here, a public reveal gives rival players information too. <a href="https://bognamk.com/research" target="_blank" rel="noopener">Author’s reading list ↗</a></p>
+          <button class="quiet" type="button" data-open="rules">Tabletop rules and roles <span aria-hidden="true">↗</span></button>
+        </div>
+        <figure class="board-figure">
+          <div id="setup-board" class="board" role="group" aria-label="Initial five by five board, columns A to E and rows 1 to 5"></div>
+          <figcaption id="map-info" aria-live="polite">A1 is the start. E5 is the exit. Select a square to inspect its starting state.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="slide" data-page="4" data-title="When B2 changes" aria-labelledby="title-4" hidden>
+      <p class="eyebrow">A / Occupancy and refresh</p>
+      <h2 id="title-4">When B2 changes</h2>
+      <p class="lead">Two pawns share a revealed Poolcore card at B2.</p>
+      <div class="actions refresh-controls" role="group" aria-label="Inspect the B2 refresh sequence" data-interactive>
+        <button type="button" class="quiet" data-refresh-step="0" aria-pressed="true">Two pawns</button>
+        <button type="button" class="quiet" data-refresh-step="1" aria-pressed="false">First departure</button>
+        <button type="button" class="quiet" data-refresh-step="2" aria-pressed="false">Last departure</button>
+      </div>
+      <ol class="refresh-steps">
+        <li>
+          <div class="room-stamp pool-stamp" aria-hidden="true"><span>B2</span><strong>Poolcore</strong><div><b class="pawn adventurer">A</b><b class="pawn locksmith">L</b></div></div>
+          <div><span class="label">01 / Shared room</span><h3>Two pawns at B2</h3><p>Both players see the same room.</p></div>
+        </li>
+        <li>
+          <div class="room-stamp pool-stamp" aria-hidden="true"><span>B2</span><strong>Poolcore</strong><div><b class="pawn locksmith">L</b></div></div>
+          <div><span class="label">02 / First departure</span><h3>One pawn remains</h3><p>The Adventurer moves to B3. Poolcore stays at B2.</p></div>
+        </li>
+        <li>
+          <div class="room-stamp covered-stamp" aria-hidden="true"><span>B2</span><span class="door-mark"></span><strong>Face down</strong></div>
+          <div><span class="label">03 / Last departure</span><h3>B2 gets a new card</h3><p>The Locksmith moves to C2. Discard the old card and deal a replacement face down.</p></div>
+        </li>
+      </ol>
+      <p id="refresh-status" class="sequence-status" aria-live="polite">B2 / Two pawns remain. Poolcore is public.</p>
+      <div class="slide-bottom"><p>For simultaneous movement, check occupancy after every pawn has moved. Can players still plan a route when their room knowledge expires?</p><a class="button" href="#11" data-prototype-open>Open the B2 demo <span aria-hidden="true">→</span></a></div>
+    </section>
+
+    <section class="slide" data-page="5" data-title="Shanzhai Archeology" aria-labelledby="title-5" hidden>
+      <div class="split case-layout">
+        <div>
+          <p class="eyebrow">B / Visual and physical design / Case study</p>
+          <h2 id="title-5">Shanzhai<br>Archeology</h2>
+          <p class="subtitle">DISNOVATION.ORG, Clément Renaud &amp; Yuan Qu</p>
+          <p>The team researched electronics markets in Huaqiangbei and exhibited a collection of modified phones. One handset uses a powerful speaker for outdoor dancing.</p>
+          <div class="annotation"><span class="label">Design translation</span><p>Keep the doorway recognizable across cards. Give each face a different function in play.</p></div>
+          <a class="source" href="https://disnovation.org/shanzhai.php" target="_blank" rel="noopener">Project and field research ↗</a>
+        </div>
+        <figure class="case-figure">
+          <img src="assets/shanzhai-archeology.jpg" alt="Shanzhai Archeology exhibition with a brightly lit cabinet displaying modified phones">
+          <figcaption><cite>Shanzhai Archeology</cite> (2015–2018). Exhibition view from 2019, DISNOVATION.ORG.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="slide" data-page="6" data-title="Reusing familiar forms" aria-labelledby="title-6" hidden>
+      <p class="eyebrow">B / Card language</p>
+      <h2 id="title-6">Reusing familiar forms</h2>
+      <p class="lead">Recognize the visual cue, then read what it does in the game.</p>
+      <div id="room-selector" class="room-selector" role="group" aria-label="Choose a room card"></div>
+      <div id="room-detail" class="room-detail" aria-live="polite"></div>
+      <p class="reading">Byung-Chul Han reads shanzhai through variation and recombination. Lena Scheen’s discussion of copying also asks what gets lost when novelty becomes the test of a copy’s value. In our cards, a familiar sign is useful if it helps a player act. <a href="https://mitpress.mit.edu/9780262534369/shanzhai/" target="_blank" rel="noopener">Han, <cite>Shanzhai</cite> (2017) ↗</a></p>
+    </section>
+
+    <section class="slide" data-page="7" data-title="A paper room refresh" aria-labelledby="title-7" hidden>
+      <p class="eyebrow">B / Paper prototype</p>
+      <h2 id="title-7">A paper room refresh</h2>
+      <div class="split kit-layout">
+        <div>
+          <div class="kit-count"><span>23</span><small>on the board</small><span>+</span><span>7</span><small>in the refresh pile</small></div>
+          <p class="lead">Thirty ordinary cards, six of each type, with identical opaque backs. The exit has its own card.</p>
+          <p>Print the 5 × 5 grid at A3 with squares around 50 mm. Cut the room cards slightly smaller so a player can lift one without shifting nearby pawns.</p>
+          <p class="reading">Kit includes four pawns and matching role cards, one six-sided die and markers or a record sheet for coins, locks, ability uses and temporary effects.</p>
+        </div>
+        <div>
+          <p class="label roster-label">Four identity cards</p>
+          <div class="role-deck">
+            <figure class="prospector"><img src="assets/role-prospector.webp" alt="Prospector in a hat and suit on yellow"><figcaption><b>Prospector</b><span>Earn coins</span></figcaption></figure>
+            <figure class="gambler"><img src="assets/role-gambler.webp" alt="Gambler in a spotted cloak on green"><figcaption><b>Gambler</b><span>Change a roll</span></figcaption></figure>
+            <figure class="locksmith"><img src="assets/role-locksmith.webp" alt="Locksmith holding a tool case on blue"><figcaption><b>Locksmith</b><span>Lock a room</span></figcaption></figure>
+            <figure class="adventurer"><img src="assets/role-adventurer.webp" alt="Adventurer in a wide-brimmed hat on red"><figcaption><b>Adventurer</b><span>Peek at cards</span></figcaption></figure>
+          </div>
+          <button class="quiet role-rules" type="button" data-open="rules">Read the role abilities <span aria-hidden="true">↗</span></button>
+        </div>
+      </div>
+      <figure class="marker-figure">
+        <img src="assets/status-markers.png" alt="Marker studies for locks, coins, guaranteed high roll, staying in place, moving down, remaining uses and extra moves">
+        <figcaption>Marker studies from the group presentation. In the first paper test, check whether players can see the replacement and lift the old card cleanly.</figcaption>
+      </figure>
+    </section>
+
+    <section class="slide uncanny-slide" data-page="8" data-title="Cards and uncanny aesthetics" aria-labelledby="title-8" hidden>
+      <p class="eyebrow">B / Card design and the uncanny</p>
+      <h2 id="title-8">Cards and uncanny aesthetics</h2>
+      <p class="lead">Familiar places and objects become difficult to trust.</p>
+      <div class="uncanny-grid" aria-label="How the five card types express our theme">
+        <article class="uncanny-card">
+          <div class="uncanny-card-images"><img class="uncanny-place" src="assets/pool.jpg" alt="Empty tiled pools"><img class="uncanny-symbol" src="assets/card-pool.png" alt="Poolcore room card"></div>
+          <div class="uncanny-card-copy"><h3>Poolcore</h3><p class="label">Empty leisure</p><p>The pool sign names a place for leisure. An empty setting unsettles that expectation.</p></div>
+        </article>
+        <article class="uncanny-card">
+          <div class="uncanny-card-images"><img class="uncanny-place" src="assets/y2k.jpg" alt="An empty shopping mall"><img class="uncanny-symbol" src="assets/card-y2k.png" alt="Y2K room card"></div>
+          <div class="uncanny-card-copy"><h3>Y2K</h3><p class="label">Displaced time</p><p>The old window interface makes familiar technology feel out of its time.</p></div>
+        </article>
+        <article class="uncanny-card">
+          <div class="uncanny-card-images"><img class="uncanny-place" src="assets/uncanny.jpg" alt="An empty retail interior"><img class="uncanny-symbol" src="assets/card-urban.png" alt="Urban Legend room card"></div>
+          <div class="uncanny-card-copy"><h3>Urban Legend</h3><p class="label">Hidden warning</p><p>An ordinary notice suggests that a familiar place has a warning we cannot fully explain.</p></div>
+        </article>
+        <article class="uncanny-card">
+          <div class="uncanny-card-images"><img class="uncanny-place" src="assets/cyber.jpg" alt="Neon signs over a city street"><img class="uncanny-symbol" src="assets/card-cyber.png" alt="Cyberpunk room card"></div>
+          <div class="uncanny-card-copy"><h3>Cyberpunk</h3><p class="label">Uneasy control</p><p>Circuit traces suggest systems operating around us, beyond our control.</p></div>
+        </article>
+        <article class="uncanny-card">
+          <div class="uncanny-card-images"><img class="uncanny-place" src="assets/retro.jpg" alt="A curved space-age interior"><img class="uncanny-symbol" src="assets/card-retro.png" alt="Retrofuturism room card"></div>
+          <div class="uncanny-card-copy"><h3>Retrofuturism</h3><p class="label">A lost future</p><p>The orbit symbol recalls a promised future that now feels like a remnant.</p></div>
+        </article>
+      </div>
+      <p class="theme-link">In Escape, returning to a changed room turns that visual unease into an experience: the place is recognisable, but our knowledge of it may no longer hold.</p>
+      <p class="reading">Our design interpretation of the five visual styles. Spatial photograph credits are available in Sources.</p>
+    </section>
+
+    <section class="slide" data-page="9" data-title="Image Objects" aria-labelledby="title-9" hidden>
+      <div class="split case-layout">
+        <div>
+          <p class="eyebrow">C / Experience across formats / Case study</p>
+          <h2 id="title-9">Image Objects</h2>
+          <p class="subtitle">Artie Vierkant</p>
+          <p class="lead">One work is encountered as an object, an image and an altered record.</p>
+          <p>Vierkant’s series connects physical works with their circulating images. The form we encounter shapes what we can see.</p>
+          <div class="annotation"><span class="label">Our question for Escape</span><p>How does the screen change what players notice and remember?</p></div>
+          <a class="source" href="https://www.artievierkant.com/2018_perrotin_ny.php" target="_blank" rel="noopener">View the 2018 exhibition ↗</a>
+        </div>
+        <figure class="case-figure portrait-case">
+          <img src="assets/image-objects.jpg" alt="A suspended collage beside a wall print surrounded by pink and cyan digital alterations">
+          <figcaption>Harm van den Dorpel, <cite>Assemblage</cite>, and Artie Vierkant, <cite>Image Object Monday 26 March 2012 10:45AM</cite> (2012). Vierkant’s altered installation view, Moss, fig. 1.3.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="slide" data-page="10" data-title="From table to screen" aria-labelledby="title-10" hidden>
+      <p class="eyebrow">C / Experience across formats</p>
+      <h2 id="title-10">From table to screen</h2>
+      <p class="lead">The format gives a change a different presence.</p>
+      <div class="edition-compare format-compare">
+        <article><span class="label">Table</span><h3>Follow the action</h3><p>A hand lifts and replaces a card. Attention follows a physical gesture.</p></article>
+        <article><span class="label">Screen</span><h3>Follow the record</h3><p>A marker and a written event can remain visible after the change.</p></article>
+      </div>
+      <div class="annotation"><span class="label">A design choice</span><p>How much of the change should remain visible?</p></div>
+      <p class="reading">Ceci Moss, <cite>Expanded Internet Art</cite> (2019), introduction and ch. 1. Her discussion of art across online and offline forms informs our comparison. The effect on player memory is our design hypothesis. <a href="https://www.bloomsbury.com/us/expanded-internet-art-9781501347764/" target="_blank" rel="noopener">Book ↗</a></p>
+    </section>
+
+    <section class="slide trace-slide" data-page="11" data-title="What the screen keeps" aria-labelledby="title-11" hidden>
+      <p class="eyebrow">C / A brief feedback comparison</p>
+      <h2 id="title-11">What the screen keeps</h2>
+      <div class="trace-controls actions" role="group" aria-label="Compare moments after a card change" data-interactive>
+        <button class="quiet" type="button" data-trace-moment="now" aria-pressed="true">At the change</button>
+        <button class="quiet" type="button" data-trace-moment="later" aria-pressed="false">A moment later</button>
+      </div>
+      <div class="trace-comparison" id="trace-comparison" data-moment="now">
+        <article class="trace-scene">
+          <span class="label">Table / Physical action</span>
+          <div class="trace-visual"><div class="trace-card paper-back" role="img" aria-label="B2 face-down room card"><span>B2</span><strong>?</strong><small>Room hidden</small></div></div>
+          <p class="trace-message" id="paper-now">A hand replaces the card.</p>
+          <p class="trace-message" id="paper-later" hidden>The action has ended. The card is face down.</p>
+        </article>
+        <article class="trace-scene">
+          <span class="label">Screen / Persistent record</span>
+          <div class="trace-visual"><div class="trace-card screen-back" role="img" aria-label="B2 face-down room card with a refresh marker"><span>B2 <em>↻</em></span><strong>?</strong><small>Room hidden</small></div></div>
+          <p class="trace-message trace-log"><span aria-hidden="true">↳</span> B2 changed. New room hidden.</p>
+        </article>
+      </div>
+      <p id="trace-status" class="reading" aria-live="polite">At the change, both formats give a visible cue. This is an illustrated comparison.</p>
+      <details id="optional-prototype" class="optional-prototype" data-interactive>
+        <summary>Optional playable B2 prototype</summary>
+        <p class="reading">Explore after the presentation. The short comparison above is all that the C talk requires.</p>
+      <div class="demo-heading">
+        <div><p class="eyebrow">Optional / Playable B2 sequence</p><h3 id="prototype-title">Explore the full prototype</h3></div>
+        <button class="quiet" id="reset-demo" type="button">Reset sequence <span aria-hidden="true">↺</span></button>
+      </div>
+      <div class="split demo-layout" data-interactive>
+        <div class="board-figure demo-board-figure">
+          <div id="demo-board" class="board" role="group" aria-label="Interactive B2 board, columns A to E and rows 1 to 5"></div>
+          <div class="board-key" aria-label="Pawn and board legend"><span><b class="pawn adventurer" aria-hidden="true">A</b> Adventurer</span><span><b class="pawn locksmith" aria-hidden="true">L</b> Locksmith</span><span><i class="refresh-key" aria-hidden="true"></i> Refreshed</span></div>
+        </div>
+        <div class="demo-panel">
+          <div id="demo-status" class="demo-status" aria-live="polite">
+            <span id="demo-step" class="label"></span>
+            <h3 id="demo-instruction"></h3>
+            <p id="demo-effect"></p>
+          </div>
+          <div id="demo-actions" class="actions"></div>
+          <button id="peek-open" class="quiet" type="button" hidden>Private peek <span aria-hidden="true">↗</span></button>
+          <div class="event-panel">
+            <h3>Public event log</h3>
+            <ol id="demo-log" role="log" aria-live="polite" aria-relevant="additions" aria-label="Public event log"></ol>
+          </div>
+          <p class="reading">Three-turn prototype with fixed cards and die outcomes. Other role abilities are described in the rules. Pause projection before a private peek.</p>
+        </div>
+      </div>
+      <noscript><p>Enable JavaScript to run the B2 sequence.</p></noscript>
+
+      <details class="facilitator"><summary>Facilitator setup / contains room identities</summary><p>From B2, the Adventurer enters Poolcore at B3 and rolls 5. The Locksmith enters Retrofuturism at C2 and rolls 2. Replace B2 with a face-down Urban Legend card. The Adventurer uses the carried high result upon returning to B2. In the browser, C3 is the alternate Cyberpunk route.</p></details>
+      </details>
+    </section>
+
+    <section class="slide" data-page="12" data-title="Testing what remains" aria-labelledby="title-12" hidden>
+      <p class="eyebrow">C / Planned comparison</p>
+      <h2 id="title-12">Testing what remains</h2>
+      <p class="lead">Does a visible record change how uncertainty feels?</p>
+      <div class="edition-compare format-compare">
+        <article><span class="label">Notice</span><h3>What changed?</h3><p>Ask what drew the player’s attention.</p></article>
+        <article><span class="label">Recall</span><h3>What do you remember?</h3><p>Ask again after a short delay.</p></article>
+      </div>
+      <p class="comparison-plan">Show the same card change in both formats and vary which comes first. Use the observations to decide how much history Escape should display.</p>
+      <div class="slide-bottom"><p class="reading">Planned test · No results yet</p><a class="button" href="#11">Review the comparison <span aria-hidden="true">↺</span></a></div>
+    </section>
+  </main>
+
+  <footer class="site-footer" aria-label="Presentation controls">
+    <div class="footer-tools">
+      <button class="quiet" id="contents" type="button" data-open="menu">Contents</button>
+      <button class="quiet" id="notes-open" type="button" data-open="speaker-notes">Page script</button>
+      <button class="quiet credits-button" type="button" data-open="credits">Sources</button>
+    </div>
+    <p id="chapter" class="chapter" aria-live="polite"></p>
+    <div class="page-controls">
+      <button id="prev" type="button" aria-label="Previous page">←</button>
+      <span id="count" aria-label="Page count"></span>
+      <button id="next" type="button" aria-label="Next page">→</button>
+    </div>
+  </footer>
+
+  <dialog id="menu" aria-labelledby="menu-title">
+    <form method="dialog"><button class="dialog-close quiet" type="submit" aria-label="Close contents">Close ×</button></form>
+    <p class="eyebrow">Website presentation / About 10:15 speaking + 1:48 video</p>
+    <h2 id="menu-title">Contents</h2>
+    <nav id="links" class="contents-nav" aria-label="Presentation chapters"></nav>
+    <a class="button" href="manuscript.html" target="_blank" rel="noopener">Full website script <span aria-hidden="true">↗</span></a>
+    <button class="quiet" type="button" data-open="credits">Readings and image credits <span aria-hidden="true">↗</span></button>
+  </dialog>
+
+  <dialog id="speaker-notes" aria-labelledby="notes-title">
+    <form method="dialog"><button class="dialog-close quiet" type="submit" aria-label="Close page script">Close ×</button></form>
+    <p class="eyebrow" id="notes-meta"></p>
+    <h2 id="notes-title">Page script</h2>
+    <div id="notes-text" class="notes-text"></div>
+    <p id="notes-next" class="script-next"></p>
+    <div class="actions script-actions">
+      <a class="button" id="full-script-link" href="manuscript.html" target="_blank" rel="noopener">Full website script <span aria-hidden="true">↗</span></a>
+      <a class="button" href="Escape_Speaker_B_Revised_EN.docx" download>Download B script · Word</a>
+      <a class="button" href="Escape_Speaker_C_Concise_EN.docx" download>Download C script · Word</a>
+      <a class="button quiet" href="Escape_Website_Script_EN.txt" download="Escape_Website_Script_EN.txt">Download English script</a>
+    </div>
+  </dialog>
+
+  <dialog id="peek" aria-labelledby="peek-title">
+    <form method="dialog"><button class="dialog-close quiet" type="submit" aria-label="Close private view">Close ×</button></form>
+    <p class="eyebrow">Adventurer / Private view</p>
+    <h2 id="peek-title">Adjacent rooms</h2>
+    <div id="peek-gate">
+      <p>Pause projection or turn the device to the Adventurer before revealing the cards.</p>
+      <button class="primary" id="peek-reveal" type="button">Reveal privately</button>
+    </div>
+    <div id="peek-results" hidden>
+      <ul id="peek-cards" class="peek-cards"></ul>
+      <p>Close this view before sharing the screen again. These identities stay out of the public log.</p>
+    </div>
+  </dialog>
+
+  <dialog id="rules" aria-labelledby="rules-title">
+    <form method="dialog"><button class="dialog-close quiet" type="submit" aria-label="Close rules">Close ×</button></form>
+    <p class="eyebrow">Tabletop edition</p>
+    <h2 id="rules-title">Rules and roles</h2>
+    <h3>Set up and take a turn</h3>
+    <p>Choose one distinct identity each. Set a turn order and place all pawns at A1. Shuffle the thirty ordinary cards, deal twenty-three face down and set seven aside for refreshes. Place the exit at E5.</p>
+    <p>On a normal turn, move one square up, down, left or right. Reveal and roll on any ordinary room you enter, including one already revealed. If a restriction prevents movement, resolve the room you occupy. A1 never calls for a roll. Use at most one extra move in the same turn and resolve its destination. An extra move earns no further extra move and advances no normal-turn timers.</p>
+    <h3>Refresh, force movement and finish</h3>
+    <p>When the last pawn leaves a room, discard the current card and replace it face down. Reshuffle discards when the refresh pile runs out. Forced movement skips destination reveals and rolls and bypasses locks. Resolve a group move simultaneously before checking for empty rooms. A1 and E5 never refresh.</p>
+    <p>The game ends when a pawn reaches E5 by any movement. Pawns that arrive in the same effect tie for first. Rank others by row number plus column number, with A = 1 and E = 5. Higher scores rank higher and ties share a rank.</p>
+    <h3>Identities</h3>
+    <dl class="rules-list">
+      <dt class="adventurer">Adventurer</dt><dd>Before a normal move, inspect up to four adjacent rooms privately, twice per game. Once per game cancel an incoming room effect on yourself. The effect still applies to other pawns.</dd>
+      <dt class="gambler">Gambler</dt><dd>Twice per game, change your own or another player’s roll before it resolves. A roll can change once.</dd>
+      <dt class="locksmith">Locksmith</dt><dd>After a normal move, lock the ordinary room you left, up to three times per game. Only one lock can be active. It blocks other players’ voluntary entry until your next normal turn begins. Pawns inside can still leave.</dd>
+      <dt class="prospector">Prospector</dt><dd>Earn one coin per square actually moved. During your normal turn, outside effect resolution, spend four coins to force another pawn one orthogonal step or eight for one extra move. Choose one purchase per normal turn.</dd>
+    </dl>
+    <h3>Statuses</h3>
+    <p>Identical restrictions never stack or extend. A ban blocks identity abilities, including earning and spending Prospector coins. Existing locks and resolved effects still apply. “Previous position” means the end of your last normal turn. Use A1 until you have completed one.</p>
+    <a class="button" href="#6">Inspect the five room cards <span aria-hidden="true">→</span></a>
+  </dialog>
+
+  <dialog id="credits" aria-labelledby="credits-title">
+    <form method="dialog"><button class="dialog-close quiet" type="submit" aria-label="Close sources">Close ×</button></form>
+    <p class="eyebrow">SM6311B / Research and practice</p>
+    <h2 id="credits-title">Readings and image credits</h2>
+    <h3>Rules and spatial uncertainty</h3>
+    <ul class="source-list">
+      <li>Lawrence Lek with Kode9, <cite>Nøtel</cite> (2018–). Game and multimedia installation. Installation image from the artist. <a href="https://www.lawrencelek.com/works/notel" target="_blank" rel="noopener">Project ↗</a></li>
+      <li>Bogna Konior, <cite>The Dark Forest Theory of the Internet</cite>, Flugschriften 6 (2020), pp. 10, 14–16. Course reading. <a href="https://bognamk.com/research" target="_blank" rel="noopener">Author ↗</a></li>
+    </ul>
+    <h3>Visual and physical design</h3>
+    <ul class="source-list">
+      <li>DISNOVATION.ORG, Clément Renaud &amp; Yuan Qu, <cite>Shanzhai Archeology</cite> (2015–2018). Exhibition image from 2019. <a href="https://disnovation.org/shanzhai.php" target="_blank" rel="noopener">Project ↗</a></li>
+      <li>Byung-Chul Han, <cite>Shanzhai: Deconstruction in Chinese</cite> (MIT Press, 2017), “Shanzhai: Fake.” Course reading. <a href="https://mitpress.mit.edu/9780262534369/shanzhai/" target="_blank" rel="noopener">Publisher ↗</a></li>
+      <li>Lena Scheen, “Isn’t That Funny? The Unsettling Effect of Shanzhai Products,” in <cite>Boredom, Shanzhai, and Digitisation in the Time of Creative China</cite> (2019), pp. 211–216. Course reading.</li>
+      <li>L. Tu, <cite>Internet Aesthetics</cite> (2026), slide 9. Course lecture. Card faces and marker studies come from the revised group presentation.</li>
+    </ul>
+    <h3>Experience across formats</h3>
+    <ul class="source-list">
+      <li>Artie Vierkant, <cite>Image Objects</cite> (2011–ongoing). <cite>Rooms Greet People By Name</cite>, Perrotin, New York (2018). <a href="https://www.artievierkant.com/2018_perrotin_ny.php" target="_blank" rel="noopener">Artist’s exhibition page ↗</a></li>
+      <li>Ceci Moss, <cite>Expanded Internet Art: Twenty-First-Century Artistic Practice and the Informational Milieu</cite> (Bloomsbury Academic, 2019), introduction and ch. 1, p. 22. Course reading. The 2012 altered installation view comes from fig. 1.3, p. 20.</li>
+    </ul>
+    <h3>Spatial references</h3>
+    <ul class="source-list">
+      <li>The introduction video, two cover images and four role portraits are supplied project artwork.</li>
+      <li>Jared Pike, <cite>Dream Pools</cite>. Poolcore reference. © Jared Pike. <a href="https://www.jaredpike.art/projects/dream-pools/" target="_blank" rel="noopener">Artist ↗</a> · <a href="https://theinspirationgrid.com/dream-pools-liminal-space-artworks-by-jared-pike/" target="_blank" rel="noopener">Image publication ↗</a></li>
+      <li>BornToZucc, <cite>Empty Mall store cincinnati</cite>, CC BY-SA 4.0. Y2K reference. <a href="https://commons.wikimedia.org/wiki/File:Empty_Mall_store_cincinnati.jpg" target="_blank" rel="noopener">Image ↗</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">License ↗</a></li>
+      <li>chrstphre, <cite>Empty Retail Space</cite>, CC BY 2.0. Urban Legend reference. <a href="https://commons.wikimedia.org/wiki/File:Empty_Retail_Space_-_2322544254.jpg" target="_blank" rel="noopener">Image ↗</a> · <a href="https://creativecommons.org/licenses/by/2.0/" target="_blank" rel="noopener">License ↗</a></li>
+      <li>Odessa3, <cite>Nathan Road at night</cite>, Public Domain. Cyberpunk reference. <a href="https://commons.wikimedia.org/wiki/File:Nathan_Road_at_night.JPG" target="_blank" rel="noopener">Image ↗</a></li>
+      <li>Tungsten, <cite>TWA Flight Center interior view</cite>, CC0. Retrofuturism reference. <a href="https://commons.wikimedia.org/wiki/File:TWA_Flight_Center_interior_view.jpg" target="_blank" rel="noopener">Image ↗</a></li>
+    </ul>
+    <p class="reading">Spatial reference photographs use display crops. The Empty Mall display adaptation retains CC BY-SA 4.0.</p>
+  </dialog>
+</body>
+</html>

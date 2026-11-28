@@ -1,0 +1,4 @@
+.identity-card[data-tilt-ready]{perspective:650px;border-color:transparent;background:transparent;box-shadow:none}
+.identity-tilt-surface{position:absolute;inset:-1px;display:block;border:1px solid #d29a72;background:#090908;box-shadow:0 14px 36px #000a;transform-style:preserve-3d;transform:translateY(var(--tilt-lift,0px)) rotateX(var(--tilt-x,0deg)) rotateY(var(--tilt-y,0deg)) scale(var(--tilt-scale,1));transition:transform .6s cubic-bezier(.2,.75,.25,1),box-shadow .4s ease}
+.tilt-tracking>.identity-tilt-surface{--tilt-lift:-8px;--tilt-scale:1.035;transition-duration:.14s,.3s;will-change:transform;box-shadow:0 28px 42px #000c,0 2px 7px #0009}
+@media(prefers-reduced-motion:reduce){.identity-tilt-surface{transform:none!important;transition:none!important}}

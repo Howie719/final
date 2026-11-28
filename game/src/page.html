@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ESCAPE — 閾限之間 · 5×5 棋盤</title>
+<style>/*__STYLES__*/</style></head><body><section class="identity-intro" id="identityIntro" aria-labelledby="introTitle">
+ <div class="intro-inner">
+  <h1 id="introTitle">閾限之間</h1>
+  <p class="intro-sub">洗牌決定這一局的行動順序。翻牌後，點選身份牌查看能力。</p>
+  <div class="deal-table"><div class="card-deck" id="roleDeck" aria-live="polite"></div>
+   <svg class="deal-hand" viewBox="0 0 250 180" aria-hidden="true"><path d="M18 147c22-10 38-24 50-43l15-25c5-8 16-4 13 5l-11 22 29-42c7-10 19-3 12 7l-25 42 41-48c8-9 19 1 11 10l-34 47 40-37c9-8 18 4 9 12l-36 37c17-8 33-19 43-26 10-7 18 5 8 13-23 20-40 42-68 51-29 10-54 4-78-1l-24-6z" fill="#d8c7aa" stroke="#111" stroke-width="5" stroke-linejoin="round"/><path d="M37 144c25 9 45 12 63 9" fill="none" stroke="#695d4c" stroke-width="4" stroke-linecap="round"/></svg>
+  </div>
+  <p class="deal-status" id="dealStatus" role="status"></p>
+  <div class="deal-actions"><button id="dealRoles" type="button">洗牌並翻開身份牌</button><button id="enterBoard" type="button" hidden>按此順序進入棋盤 ↗</button></div>
+ </div>
+</section>
+<main class="wrap" id="gameMain" hidden>
+<header class="mast"><h1>閾限之間</h1><p>5 × 5 房間棋盤</p></header>
+<div class="tools" aria-label="棋盤視圖"><button id="show" aria-pressed="true">示例房間佈局</button><button id="hide" aria-pressed="false">隨機抽牌 · 走棋</button><button id="print">列印目前棋盤</button></div>
+
+<section class="room-gallery" aria-labelledby="roomGalleryTitle">
+ <h2 id="roomGalleryTitle">房間牌</h2>
+ <div class="room-card-row" id="roomCardRow"></div>
+</section>
+<div class="layout"><section class="plate" aria-label="棋盤平面圖"><div class="boardwrap"><div class="board" id="board" tabindex="-1" aria-label="5 行 5 列房間棋盤"></div></div><p class="caption" id="caption"></p>
+<section class="move-panel" aria-label="遊戲操作">
+ <div class="demo-title" lang="en">YOUR TURN / YOUR MOVE</div>
+ <p id="pawnStatus" class="pawn-status" role="status"></p>
+ <p id="moveNote" class="move-caption" role="status"></p>
+ <div class="move-controls">
+  <button type="button" id="peekAdjacent">冒險家 · 查看相鄰暗牌 0/2</button>
+  <button type="button" id="lockDeparture">鎖匠 · 鎖住剛離開的房間 0/3</button>
+  <label>強制移動目標 <select id="goldTarget"></select></label>
+  <label>方向 <select id="goldDir"><option value="up">上</option><option value="down">下</option><option value="left">左</option><option value="right">右</option></select></label>
+  <button type="button" id="takeExtraMove">使用已獲得的額外移動</button>
+  <button type="button" id="goldForce">淘金客 · 花 4 金幣強制移動</button>
+  <button type="button" id="goldExtra">淘金客 · 花 8 金幣額外移動</button>
+  <button type="button" id="endTurn">結束回合</button>
+  <label><input type="checkbox" id="previewRooms">示例佈局預覽</label>
+  <button type="button" id="resetPawn">重新發牌 / 開始新局</button>
+ </div>
+ <p id="abilityStatus" class="ability-status"></p>
+ <div id="playerSummary" class="player-summary" aria-label="玩家狀態"></div>
+ <details><summary>房間牌與局勢記錄</summary><div id="eventLog" class="event-log"></div></details>
+ <details><summary>完整規則</summary>
+  <div class="rules-copy">
+   <p>四種身份分別為冒險家、淘金客、鎖匠和小丑（對應原規則中的賭博客）。每輪行動次序重新隨機洗出，同一輪依次行動。</p>
+   <p>每回合正常移動一格，只能上下左右，不能斜走或主動停留。進入普通房間揭卡並擲骰：1–3 為低點，4–6 為高點。重復進入已翻開的房間也要重新擲骰。額外移動每個正常回合最多一次，且額外移動不能再觸發額外移動。</p>
+   <p><b>池核：</b>低點全員向下強制一格；高點讓自己下一次普通房間結算免擲骰，直接使用高點效果。</p>
+   <p><b>Y2K：</b>低點強制回到上個正常回合結束格；高點獲得一次當輪額外移動。</p>
+   <p><b>怪談：</b>低點全員向左強制一格；高點指定一人，其下個正常回合留在屆時房間重擲結算。</p>
+   <p><b>賽博朋克：</b>低點自己向下強制一格；高點指定一人，其下個正常回合只能向下走，無法向下則留在原房間重擲。</p>
+   <p><b>復古未來：</b>低點封禁自己身份能力，持續接下來兩個正常回合；高點封禁指定其他玩家同樣時長。封禁不疊加或延長。</p>
+   <p><b>冒險家：</b>正常移動前最多兩次查看相鄰最多四格暗牌；整局一次取消房間效果對自己的影響。<b>小丑：</b>每局最多兩次，在任意玩家擲骰後、結算前改成指定點數。<b>鎖匠：</b>每局最多三次，可鎖住正常移動前所在房間；鎖持續到鎖匠下個正常回合開始，同一時刻最多一把。<b>淘金客：</b>每實際移動一格獲一枚金幣（強制移動也算）；每個正常回合可花 4 金幣強制一名其他玩家走一格，或花 8 金幣獲得額外移動，二選一。</p>
+   <p>強制移動不揭示也不結算目的地房間，可進入上鎖房間。所有人強制移動視為同時發生，再刷新無人停留的房間。離開普通房間且無人留下時，棄置並補一張暗牌。入口安全固定在左下，出口固定在右上；任何人到出口即結束。其餘排名按當前位置從下向上的行數與從左向右的列數之和計算。</p>
+  </div>
+ </details>
+</section><p class="printnote" id="printnote"></p></section>
+<aside class="side">
+<section class="turn-panel" aria-label="隨機回合順序">
+ <div class="demo-title" lang="en">ROUND ORDER / 隨機行動順序</div>
+ <p id="roundLabel" class="round-label">等待身份牌翻開</p>
+ <div id="turnOrder" class="turn-order"></div>
+ <p id="sideTurn" class="side-turn" role="status">亮起的棋子正在行動</p>
+</section><div class="mono" id="coordinate"></div><h2 id="roomtitle"></h2><div id="detail" aria-live="polite"></div><div class="legend" id="legend" aria-label="示例佈局房間數量"></div><details class="rules" open><summary>棋盤規則</summary><p>每輪重新隨機行動順序；正常回合只走上下左右相鄰一格。進入房間後，點開房間卡進入模型並擲骰，1–3 為低點、4–6 為高點。</p><p>強制移動不揭開目的地卡牌；離開後無人停留的房間會補入一張暗牌。入口在左下，出口在右上。</p></details><details class="rules"><summary>示例佈局為什麼這樣排</summary><p>23 格按 5 / 5 / 5 / 4 / 4 分配。同類房間不在上下左右相鄰格重復，入口的兩條起步路線分別通向千禧年和賽博朋克，出口前的兩格也屬於不同類型。</p><p>這套排布供展示和講解。實玩時五類房間牌盡量等量混合，再隨機暗置。</p></details></aside></div></main>
+<dialog class="model-dialog" id="room3d" aria-labelledby="modelTitle">
+ <div class="model-head"><div><div class="mono">BETWEEN THRESHOLDS / ROOM VIEW</div><h2 id="modelTitle"></h2></div><form method="dialog"><button class="model-close" autofocus>關閉 ×</button></form></div>
+ <div class="model-stage" id="modelStage"></div>
+ <section class="room-roll-console" id="roomRollConsole" aria-label="房間骰子與規則">
+  <div class="room-roll-row"><div class="dice-stage" aria-hidden="true"><canvas class="dice-cube" id="diceCube" aria-hidden="true"></canvas></div>
+   <div class="room-roll-copy"><div class="demo-title" lang="en">ROLL FOR THE ROOM</div><p id="diceResult" class="dice-result" role="status">進入房間後點選擲骰子</p>
+    <div class="demo-actions"><button id="rollDice" type="button">擲骰子</button><button id="executeEffect" type="button" hidden>執行這個效果</button><button id="returnBoard" type="button" hidden>返回棋盤</button></div>
+   </div></div>
+  <div id="roomRuleReveal" class="room-rule-reveal" hidden aria-live="polite"></div>
+  <div id="roomTargetControls" class="effect-controls" hidden><label>指定玩家 <select id="roomTarget"></select></label></div>
+  <div class="gambler-controls" id="gamblerControls" hidden><span>小丑改骰</span><label>改為 <select id="gamblerValue"><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option></select> 點</label><button id="changeDice" type="button">使用一次改骰</button><small id="gamblerUses"></small></div>
+  <div class="adventurer-controls" id="adventurerControls" hidden><button id="cancelEffect" type="button">冒險家：取消本次效果對自己生效</button><small id="cancelStatus"></small></div>
+ </section>
+ <div class="model-foot" id="modelFoot"></div>
+</dialog>
+
+<dialog class="draw-dialog" id="drawDialog" aria-labelledby="drawTitle">
+ <header class="draw-header">
+  <div><p id="drawCoordinate"></p><h2 id="drawTitle"></h2></div>
+  <form method="dialog"><button type="submit" class="model-close" autofocus>回棋盤</button></form>
+ </header>
+ <button type="button" class="draw-hit" id="drawScene"><img id="drawArt" alt=""><span>點選卡牌查看 3D 房間 · 擲骰並結算 ↗</span></button>
+</dialog>
+
+<dialog class="character-dialog" id="characterDialog" aria-labelledby="characterName">
+ <div class="character-head"><div><p id="characterOrder"></p><h2 id="characterName"></h2></div><form method="dialog"><button class="model-close">關閉 ×</button></form></div>
+ <div class="character-model" id="characterModel"><img id="characterArt" alt=""></div>
+ <div class="character-info"><p id="characterAbility"></p></div>
+</dialog>
+<dialog class="peek-dialog" id="peekDialog" aria-labelledby="peekTitle"><div class="character-head"><div><p>ADVENTURER / SECRET LOOK</p><h2 id="peekTitle">相鄰暗牌</h2></div><form method="dialog"><button class="model-close">收起 ×</button></form></div><div id="peekCards" class="peek-cards"></div><p class="peek-note">你只獲得情報；房間牌仍保持背面，進入時才翻開。</p></dialog>
+<dialog class="winner-dialog" id="winnerDialog" aria-labelledby="winnerTitle">
+ <img id="winnerArt" class="winner-art" alt="">
+ <p id="winnerIdentity" class="winner-identity"></p><h2 id="winnerTitle">WINNER</h2><p id="winnerSub"></p>
+ <ol id="finalRanking" class="final-ranking"></ol><button id="playAgain" type="button">重新抽身份 · 再來一局</button>
+</dialog>
+
+<script>/*__GAME_SCRIPT__*/</script></body></html>
