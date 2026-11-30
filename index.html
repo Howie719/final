@@ -7,7 +7,6 @@
   <meta name="theme-color" content="#141012">
   <title>Escape · Liminal Archive</title>
   <link rel="stylesheet" href="style.css">
-  <script src="notes.js" defer></script>
   <script src="game.js" defer></script>
   <script src="app.js" defer></script>
 </head>
@@ -249,7 +248,6 @@
       <p id="trace-status" class="reading" aria-live="polite">At the change, both formats give a visible cue. This is an illustrated comparison.</p>
       <details id="optional-prototype" class="optional-prototype" data-interactive>
         <summary>Optional playable B2 prototype</summary>
-        <p class="reading">Explore after the presentation. The short comparison above is all that the C talk requires.</p>
       <div class="demo-heading">
         <div><p class="eyebrow">Optional / Playable B2 sequence</p><h3 id="prototype-title">Explore the full prototype</h3></div>
         <button class="quiet" id="reset-demo" type="button">Reset sequence <span aria-hidden="true">↺</span></button>
@@ -296,7 +294,6 @@
   <footer class="site-footer" aria-label="Presentation controls">
     <div class="footer-tools">
       <button class="quiet" id="contents" type="button" data-open="menu">Contents</button>
-      <button class="quiet" id="notes-open" type="button" data-open="speaker-notes">Page script</button>
       <button class="quiet credits-button" type="button" data-open="credits">Sources</button>
     </div>
     <p id="chapter" class="chapter" aria-live="polite"></p>
@@ -309,25 +306,10 @@
 
   <dialog id="menu" aria-labelledby="menu-title">
     <form method="dialog"><button class="dialog-close quiet" type="submit" aria-label="Close contents">Close ×</button></form>
-    <p class="eyebrow">Website presentation / About 10:15 speaking + 1:48 video</p>
+    <p class="eyebrow">Website presentation</p>
     <h2 id="menu-title">Contents</h2>
     <nav id="links" class="contents-nav" aria-label="Presentation chapters"></nav>
-    <a class="button" href="manuscript.html" target="_blank" rel="noopener">Full website script <span aria-hidden="true">↗</span></a>
     <button class="quiet" type="button" data-open="credits">Readings and image credits <span aria-hidden="true">↗</span></button>
-  </dialog>
-
-  <dialog id="speaker-notes" aria-labelledby="notes-title">
-    <form method="dialog"><button class="dialog-close quiet" type="submit" aria-label="Close page script">Close ×</button></form>
-    <p class="eyebrow" id="notes-meta"></p>
-    <h2 id="notes-title">Page script</h2>
-    <div id="notes-text" class="notes-text"></div>
-    <p id="notes-next" class="script-next"></p>
-    <div class="actions script-actions">
-      <a class="button" id="full-script-link" href="manuscript.html" target="_blank" rel="noopener">Full website script <span aria-hidden="true">↗</span></a>
-      <a class="button" href="Escape_Speaker_B_Revised_EN.docx" download>Download B script · Word</a>
-      <a class="button" href="Escape_Speaker_C_Concise_EN.docx" download>Download C script · Word</a>
-      <a class="button quiet" href="Escape_Website_Script_EN.txt" download="Escape_Website_Script_EN.txt">Download English script</a>
-    </div>
   </dialog>
 
   <dialog id="peek" aria-labelledby="peek-title">

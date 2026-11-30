@@ -270,15 +270,9 @@ dialog p + p { margin-top: .65rem; }
 .dialog-close { float: right; margin: 0 0 .4rem .5rem; }
 .contents-nav { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .8rem; margin-bottom: 1rem; }
 .contents-group h3 { min-height: 2.5em; font-size: 1.16rem; }
-.contents-group .label { display: block; margin-bottom: .35rem; }
 .contents-group a { display: flex; gap: .5rem; color: var(--ink); text-decoration: none; font-size: .85rem; padding: .55rem .25rem; border-top: 1px solid var(--soft-line); }
 .contents-group a span { color: var(--red); font-family: var(--mono); }
 .contents-group a[aria-current], .contents-group a:hover { background: #382024; }
-.notes-text { line-height: 1.65; color: var(--muted); }
-.notes-text section + section { margin-top: 1.4rem; }
-.script-cue { color: var(--red); font-size: .82rem; line-height: 1.5; }
-.script-next { border-top: 1px solid var(--line); padding-top: .85rem; margin-top: 1.4rem; font-size: .85rem; }
-.script-actions { margin-top: 1rem; flex-wrap: wrap; }
 .refresh-controls { flex-wrap: wrap; }
 .refresh-controls [aria-pressed="true"] { border-color: var(--red); background: #3d2227; }
 .refresh-steps > li.current-step { border-color: var(--red); box-shadow: inset 0 2px var(--red); }

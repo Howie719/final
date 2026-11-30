@@ -3,11 +3,10 @@
   const $ = selector => document.querySelector(selector);
   const $$ = selector => [...document.querySelectorAll(selector)];
   const slides = $$('.slide');
-  const notes = window.presentationNotes;
   const chapters = [
-    { id: 'A', title: 'Rules and spatial uncertainty' },
-    { id: 'B', title: 'Visual and physical design' },
-    { id: 'C', title: 'Experience across formats' }
+    { id: 'A', title: 'Rules and spatial uncertainty', firstPage: 1, lastPage: 4 },
+    { id: 'B', title: 'Visual and physical design', firstPage: 5, lastPage: 8 },
+    { id: 'C', title: 'Experience across formats', firstPage: 9, lastPage: 12 }
   ];
   const count = $('#count');
   const prev = $('#prev');
@@ -54,14 +53,9 @@
     showSlide(number, true);
   }
 
-  function timeLabel(seconds) {
-    return `${Math.floor(seconds / 60)}:${twoDigits(seconds % 60)}`;
-  }
-
   $('#links').innerHTML = chapters.map(chapter => {
-    const pages = slides.filter((_, index) => notes[index].speaker === chapter.id);
-    const seconds = pages.reduce((total, page) => total + notes[Number(page.dataset.page) - 1].seconds, 0);
-    return `<div class="contents-group"><h3>${chapter.id} / ${chapter.title}</h3><span class="label">Speaker ${chapter.id} · ${timeLabel(seconds)}</span>
+    const pages = slides.slice(chapter.firstPage - 1, chapter.lastPage);
+    return `<div class="contents-group"><h3>${chapter.id} / ${chapter.title}</h3>
       ${pages.map(page => `<a href="#${page.dataset.page}"><span>${twoDigits(page.dataset.page)}</span>${page.dataset.title}</a>`).join('')}</div>`;
   }).join('');
 
@@ -77,25 +71,6 @@
     if (dialogButton) {
       const dialog = document.getElementById(dialogButton.dataset.open);
       document.querySelector('dialog[open]')?.close();
-      if (dialog.id === 'speaker-notes') {
-        const note = notes[current];
-        const chapter = chapters.find(item => item.id === note.speaker);
-        $('#notes-meta').textContent = `Page ${twoDigits(note.page)} / Speaker ${note.speaker} / Target ${timeLabel(note.seconds)}`;
-        $('#notes-title').textContent = slides[current].dataset.title;
-        $('#notes-text').replaceChildren();
-        note.beats.forEach((beat, index) => {
-          const section = document.createElement('section');
-          const cue = document.createElement('p');
-          cue.className = 'script-cue';
-          cue.textContent = `Action ${index + 1} / ${beat.action}`;
-          const speech = document.createElement('p');
-          speech.textContent = beat.speech;
-          section.append(cue, speech);
-          $('#notes-text').append(section);
-        });
-        $('#notes-next').textContent = `Next / ${note.next}`;
-        $('#full-script-link').href = `manuscript.html#page-${note.page}`;
-      }
       dialog.showModal();
       return;
     }
